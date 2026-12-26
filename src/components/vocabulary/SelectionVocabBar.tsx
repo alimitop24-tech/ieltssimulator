@@ -118,41 +118,45 @@ export const SelectionVocabBar: React.FC<SelectionVocabBarProps> = ({
       {feedback && (
         <div
           role="status"
-          className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 sm:bottom-6 z-40 rounded-lg bg-slate-900 dark:bg-slate-800 text-white border border-white/10 shadow-lg px-3.5 py-2 text-xs flex items-center gap-2 max-w-md"
+          className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 sm:bottom-6 z-40 max-w-md pointer-events-none"
         >
-          <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
-          <span className="truncate">{feedback}</span>
+          <div className="anim-pop-bar rounded-lg bg-slate-900 dark:bg-slate-800 text-white border border-white/10 shadow-lg px-3.5 py-2 text-xs flex items-center gap-2 pointer-events-auto">
+            <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
+            <span className="truncate">{feedback}</span>
+          </div>
         </div>
       )}
 
       {selection && (
-        <div className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:min-w-[320px] sm:max-w-lg bottom-16 sm:bottom-5 z-40 rounded-xl bg-slate-900/95 dark:bg-slate-800/95 text-white shadow-xl border border-white/10 p-2 flex items-center justify-between gap-2 backdrop-blur-md">
-          <span className="text-xs text-slate-300 truncate pl-1.5 min-w-0 flex-1">
-            &ldquo;{snippet}&rdquo;
-          </span>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              disabled={saving}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => void handleSave()}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-60 whitespace-nowrap shrink-0"
-            >
-              <BookmarkPlus className="w-3.5 h-3.5" />
-              <span>{saving ? 'Saving...' : 'Save Word'}</span>
-            </button>
-            <button
-              type="button"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                window.getSelection()?.removeAllRanges();
-                setSelection(null);
-              }}
-              aria-label="Dismiss selection bar"
-              className="inline-flex items-center justify-center min-w-[36px] min-h-[40px] rounded-lg text-slate-400 hover:text-white hover:bg-white/10 shrink-0"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
+        <div className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:min-w-[320px] sm:max-w-lg bottom-16 sm:bottom-5 z-40">
+          <div className="anim-pop-bar rounded-xl bg-slate-900/95 dark:bg-slate-800/95 text-white shadow-xl border border-white/10 p-2 flex items-center justify-between gap-2 backdrop-blur-md">
+            <span className="text-xs text-slate-300 truncate pl-1.5 min-w-0 flex-1">
+              &ldquo;{snippet}&rdquo;
+            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                disabled={saving}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => void handleSave()}
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-60 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
+              >
+                <BookmarkPlus className="w-3.5 h-3.5" />
+                <span>{saving ? 'Saving...' : 'Save Word'}</span>
+              </button>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  window.getSelection()?.removeAllRanges();
+                  setSelection(null);
+                }}
+                aria-label="Dismiss selection bar"
+                className="inline-flex items-center justify-center min-w-[36px] min-h-[40px] rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-[color,background-color,transform] active:scale-95 shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       )}

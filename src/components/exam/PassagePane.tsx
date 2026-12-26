@@ -139,7 +139,7 @@ function renderTextWithHighlights(
     nodes.push(
       <mark
         key={h.id}
-        className={`exam-highlight ${readOnly ? 'cursor-text' : ''}`}
+        className={`exam-highlight ${readOnly ? 'exam-highlight-static cursor-text' : ''}`}
         title={readOnly ? 'Highlighted during exam' : 'Click to remove or manage highlight'}
         onClick={
           readOnly
@@ -573,7 +573,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={handleHighlightSelection}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:bg-amber-900/30 dark:border-amber-700 dark:text-amber-200 dark:hover:bg-amber-900/50 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:bg-amber-900/30 dark:border-amber-700 dark:text-amber-200 dark:hover:bg-amber-900/50 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
                 >
                   <Highlighter className="w-3.5 h-3.5" />
                   <span>Highlight</span>
@@ -584,7 +584,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => void handleSaveWordSelection()}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded border border-[#1e3a5f]/30 bg-slate-50 text-[#1e3a5f] hover:bg-slate-100 dark:bg-sky-950/50 dark:border-sky-700 dark:text-sky-300 dark:hover:bg-sky-900/40 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded border border-[#1e3a5f]/30 bg-slate-50 text-[#1e3a5f] hover:bg-slate-100 dark:bg-sky-950/50 dark:border-sky-700 dark:text-sky-300 dark:hover:bg-sky-900/40 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
                 >
                   <BookmarkPlus className="w-3.5 h-3.5" />
                   <span>Save Word</span>
@@ -639,7 +639,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
 
       {/* Hint bar */}
       {leftTab === 'passage' && highlightHint && (
-        <div className="px-4 py-1.5 bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-900 text-xs text-amber-900 dark:text-amber-200 shrink-0">
+        <div className="anim-fade-in px-4 py-1.5 bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-900 text-xs text-amber-900 dark:text-amber-200 shrink-0">
           {highlightHint}
         </div>
       )}
@@ -669,7 +669,10 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
               </p>
             </div>
           ) : activePassage ? (
-            <article className="max-w-[68ch] mx-auto font-serif text-slate-800 dark:text-slate-200 space-y-5 selection:bg-amber-200/80 dark:selection:bg-amber-600/50">
+            <article
+              key={activePassage.id}
+              className="anim-fade-in max-w-[68ch] mx-auto font-serif text-slate-800 dark:text-slate-200 space-y-5 selection:bg-amber-200/80 dark:selection:bg-amber-600/50"
+            >
               <header className="space-y-2 pb-4 border-b border-slate-200 dark:border-slate-800">
                 <p className="font-sans text-xs text-slate-500 dark:text-slate-400 italic">
                   {activePassage.instruction}
@@ -787,7 +790,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
 
         {/* Mobile thumb-zone floating selection / highlight toolbar */}
         {((selectedSnippet && (!readOnly || Boolean(onSaveWord))) || (!readOnly && tappedHighlight)) && activePassage && (
-          <div className="lg:hidden absolute inset-x-3 bottom-3 z-20 rounded-xl bg-slate-900/95 dark:bg-slate-800/95 text-white shadow-xl border border-white/10 p-2 flex items-center justify-between gap-2 backdrop-blur-md">
+          <div className="lg:hidden anim-pop-bar absolute inset-x-3 bottom-3 z-20 rounded-xl bg-slate-900/95 dark:bg-slate-800/95 text-white shadow-xl border border-white/10 p-2 flex items-center justify-between gap-2 backdrop-blur-md">
             <span className="text-xs text-slate-300 truncate pl-1.5 min-w-0 flex-1">
               &ldquo;
               {selectedSnippet ||
@@ -805,7 +808,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={handleHighlightSelection}
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-amber-300 text-slate-950 whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-amber-300 text-slate-950 transition-transform active:scale-95 whitespace-nowrap shrink-0"
                     >
                       <Highlighter className="w-3.5 h-3.5" />
                       <span>Highlight</span>
@@ -816,7 +819,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => void handleSaveWordSelection()}
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-sky-400 text-slate-950 whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-sky-400 text-slate-950 transition-transform active:scale-95 whitespace-nowrap shrink-0"
                     >
                       <BookmarkPlus className="w-3.5 h-3.5" />
                       <span>Save</span>
@@ -828,7 +831,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={handleDeletePopupHighlight}
                       aria-label="Delete selected highlight"
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-500 text-white hover:bg-rose-400 whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-500 text-white hover:bg-rose-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Delete</span>
@@ -844,7 +847,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => void handleSaveTappedHighlight()}
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-sky-400 text-slate-950 whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-sky-400 text-slate-950 transition-transform active:scale-95 whitespace-nowrap shrink-0"
                     >
                       <BookmarkPlus className="w-3.5 h-3.5" />
                       <span>Save</span>
@@ -855,7 +858,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={handleDeletePopupHighlight}
                     aria-label="Delete highlight"
-                    className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-500 text-white hover:bg-rose-400 whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-500 text-white hover:bg-rose-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Delete</span>
@@ -869,7 +872,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
                         setTappedHighlight(null);
                       }}
                       aria-label="Clear all highlights in passage"
-                      className="inline-flex items-center min-h-[40px] px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap shrink-0"
+                      className="inline-flex items-center min-h-[40px] px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white/10 text-slate-200 hover:bg-white/20 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
                     >
                       Clear all
                     </button>
@@ -879,7 +882,7 @@ export const PassagePane: React.FC<PassagePaneProps> = ({
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setTappedHighlight(null)}
                     aria-label="Close highlight bar"
-                    className="inline-flex items-center justify-center min-w-[36px] min-h-[40px] rounded-lg text-slate-400 hover:text-white hover:bg-white/10 shrink-0"
+                    className="inline-flex items-center justify-center min-w-[36px] min-h-[40px] rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-[color,background-color,transform] active:scale-95 shrink-0"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>

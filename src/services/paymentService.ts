@@ -147,11 +147,17 @@ export function formatPrice(priceCents: number): string {
   return `$${(priceCents / 100).toFixed(2)}`;
 }
 
-export async function evaluateWritingWithAi(user: User, task1?: string, task2?: string) {
+export async function evaluateWritingWithAi(
+  user: User,
+  task1?: string,
+  task2?: string,
+  attemptId?: string,
+  testId?: TestId
+) {
   const res = await fetch('/api/writing/evaluate-ai', {
     method: 'POST',
     headers: await authHeaders(user),
-    body: JSON.stringify({ task1, task2 }),
+    body: JSON.stringify({ task1, task2, attemptId, testId }),
   });
   if (!res.ok) {
     const errBody = (await res.json().catch(() => ({}))) as { error?: string };

@@ -213,7 +213,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         hasLockedTests &&
         attempts.length > 0 &&
         recommendedNext && (
-          <section className="bg-white dark:bg-slate-900 border border-[#1e3a5f]/25 dark:border-sky-500/30 rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <section className="anim-fade-in bg-white dark:bg-slate-900 border border-[#1e3a5f]/25 dark:border-sky-500/30 rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-0.5 min-w-0">
               <p className="text-xs font-semibold text-[#1e3a5f] dark:text-sky-400">
                 Continue your preparation · {completedUniqueTests.size} of {TEST_CATALOG.length} tests completed
@@ -276,7 +276,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#1e3a5f] dark:bg-sky-400 transition-all duration-300"
+                className="h-full rounded-full bg-[#1e3a5f] dark:bg-sky-400 anim-bar-grow transition-all duration-300"
                 style={{ width: `${Math.max(readinessPercent, completedUniqueTests.size > 0 ? 6 : 0)}%` }}
               />
             </div>
@@ -320,7 +320,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* Referral Qualification Notice */}
       {referralNotice && (
-        <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl px-5 py-3.5 flex items-center justify-between gap-4">
+        <div className="anim-fade-in bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl px-5 py-3.5 flex items-center justify-between gap-4">
           <p className="inline-flex items-center gap-2 text-xs font-medium text-emerald-900 dark:text-emerald-200">
             <Gift className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span>{referralNotice}</span>
@@ -447,7 +447,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {visibleCatalog.map((test) => {
+          {visibleCatalog.map((test, idx) => {
             const drafts = draftStatusByTest[test.id];
             const hasAnyDraft = drafts.listening || drafts.reading || drafts.writing;
             const isFree = FREE_TEST_IDS.has(test.id);
@@ -458,13 +458,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               recommendedNext?.id === test.id &&
               !isUnlocked;
             const priceLabel = `${formatPrice(priceCents)} CAD`;
+            const staggerClass =
+              idx < 6
+                ? `stagger-${idx + 1}`
+                : '';
             return (
               <div
-                key={test.id}
-                className={`bg-white dark:bg-slate-900 rounded-xl p-6 flex flex-col justify-between gap-5 border ${
+                key={`${bookFilter}-${test.id}`}
+                className={`anim-fade-up ${staggerClass} bg-white dark:bg-slate-900 rounded-xl p-6 flex flex-col justify-between gap-5 border transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-sm ${
                   isRecommended
-                    ? 'border-[#1e3a5f]/50 dark:border-sky-400/50'
-                    : 'border-slate-200 dark:border-slate-800'
+                    ? 'border-[#1e3a5f]/50 dark:border-sky-400/50 hover:border-[#1e3a5f]/70 dark:hover:border-sky-400/70'
+                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="space-y-3">
@@ -543,7 +547,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onStartExam(test.id, 'full')}
-                        className="px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] hover:bg-[#162d4b] text-white dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0"
+                        className="px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] hover:bg-[#162d4b] text-white dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
                       >
                         Start Full Exam
                       </button>
@@ -580,7 +584,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         type="button"
                         disabled={entitlementsLoading}
                         onClick={() => onUnlockTest(test.id, 'full')}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] hover:bg-[#162d4b] text-white dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] hover:bg-[#162d4b] text-white dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0 disabled:opacity-50"
                       >
                         {(referralSummary?.usableCredits ?? 0) > 0 ? (
                           <>

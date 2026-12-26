@@ -78,6 +78,8 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
   const [orderIds, setOrderIds] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [hasFlipped, setHasFlipped] = useState(false);
+  const [slideDir, setSlideDir] = useState<'next' | 'prev' | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [reviewedCount, setReviewedCount] = useState(0);
   const [masteredThisSession, setMasteredThisSession] = useState(0);
@@ -138,11 +140,18 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     setOrderIds(doShuffle ? shuffleIds(ids) : ids);
     setIndex(0);
     setFlipped(false);
+    setHasFlipped(false);
+    setSlideDir(null);
     setShowHint(false);
     setReviewedCount(0);
     setMasteredThisSession(0);
     setSessionDone(false);
   }, [deckFilter, items]);
+
+  const toggleFlip = useCallback(() => {
+    setHasFlipped(true);
+    setFlipped((f) => !f);
+  }, []);
 
   const handleRate = useCallback(
     async (nextStatus: VocabularyStatus) => {
@@ -157,6 +166,8 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           setMasteredThisSession((c) => c + 1);
         }
         setFlipped(false);
+        setHasFlipped(false);
+        setSlideDir('next');
         setShowHint(false);
         if (safeIndex + 1 >= deckItems.length) {
           setSessionDone(true);
@@ -174,6 +185,8 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     if (deckItems.length === 0) return;
     setSessionDone(false);
     setFlipped(false);
+    setHasFlipped(false);
+    setSlideDir('prev');
     setShowHint(false);
     setIndex((prev) => (prev - 1 + deckItems.length) % deckItems.length);
   }, [deckItems.length]);
@@ -182,6 +195,8 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     if (deckItems.length === 0) return;
     setSessionDone(false);
     setFlipped(false);
+    setHasFlipped(false);
+    setSlideDir('next');
     setShowHint(false);
     setIndex((prev) => (prev + 1) % deckItems.length);
   }, [deckItems.length]);
@@ -202,7 +217,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
 
       if (e.code === 'Space' || e.key === 'Enter') {
         e.preventDefault();
-        setFlipped((f) => !f);
+        toggleFlip();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goPrev();
@@ -219,7 +234,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeCard, flipped, sessionDone, goPrev, goNext, handleRate]);
+  }, [activeCard, flipped, sessionDone, goPrev, goNext, handleRate, toggleFlip]);
 
   const counts = useMemo(
     () => ({
@@ -293,7 +308,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           </button>
         </section>
       ) : sessionDone ? (
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-10 text-center space-y-5 max-w-xl mx-auto">
+        <section className="anim-fade-up bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-10 text-center space-y-5 max-w-xl mx-auto">
           <div className="space-y-1.5">
             <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
               Review session complete
@@ -345,10 +360,11 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
 
           {/* Interactive Card */}
           <div
+            key={activeCard.id}
             role="button"
             tabIndex={0}
             aria-label={flipped ? 'Show word front' : 'Flip card to see meaning and context'}
-            onClick={() => setFlipped((f) => !f)}
+            onClick={toggleFlip}
             onTouchStart={(e) => {
               if (e.touches.length !== 1) return;
               touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -369,10 +385,16 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
             onKeyDown={(e) => {
               if (e.key === ' ' || e.key === 'Enter') {
                 e.preventDefault();
-                setFlipped((f) => !f);
+                toggleFlip();
               }
             }}
-            className={`min-h-[260px] sm:min-h-[340px] rounded-xl border p-5 sm:p-9 flex flex-col justify-between cursor-pointer select-none transition-all duration-200 ${
+            className={`min-h-[260px] sm:min-h-[340px] rounded-xl border p-5 sm:p-9 flex flex-col justify-between cursor-pointer select-none transition-colors duration-200 ${
+              slideDir === 'next'
+                ? 'anim-flashcard-next'
+                : slideDir === 'prev'
+                ? 'anim-flashcard-prev'
+                : 'anim-fade-up'
+            } ${
               flipped
                 ? 'bg-slate-50 dark:bg-slate-900 border-[#1e3a5f]/40 dark:border-sky-500/40'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
@@ -390,7 +412,10 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
             </div>
 
             {!flipped ? (
-              <div className="py-8 text-center space-y-5">
+              <div
+                key="front"
+                className={`py-8 text-center space-y-5 ${hasFlipped ? 'anim-flashcard-flip' : ''}`}
+              >
                 <h2 className="text-3xl sm:text-4xl font-bold font-serif tracking-tight text-slate-900 dark:text-slate-100 break-words">
                   {activeCard.word}
                 </h2>
@@ -418,7 +443,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                       )}
                     </button>
                     {showHint && (
-                      <p className="text-sm font-serif leading-relaxed text-slate-600 dark:text-slate-300">
+                      <p className="anim-fade-in text-sm font-serif leading-relaxed text-slate-600 dark:text-slate-300">
                         {renderContextWithTarget(activeCard.context, activeCard.word, true)}
                       </p>
                     )}
@@ -426,7 +451,11 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                 )}
               </div>
             ) : (
-              <div className="py-5 space-y-5" onClick={(e) => e.stopPropagation()}>
+              <div
+                key="back"
+                className="py-5 space-y-5 anim-flashcard-flip"
+                onClick={(e) => e.stopPropagation()}
+              >
                 <div className="space-y-1">
                   <p className="text-lg font-bold font-serif text-slate-900 dark:text-slate-100">
                     {activeCard.word}
@@ -473,12 +502,12 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
             <div className="sm:order-2 w-full sm:w-auto">
               {flipped ? (
-                <div className="grid grid-cols-2 sm:flex items-center gap-2.5">
+                <div className="grid grid-cols-2 sm:flex items-center gap-2.5 anim-fade-in">
                   <button
                     type="button"
                     disabled={saving}
                     onClick={() => void handleRate('learning')}
-                    className="min-h-[44px] sm:min-h-0 px-4 py-2 text-xs font-semibold rounded-lg sm:rounded-md border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50 disabled:opacity-50 transition-colors whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-0 px-4 py-2 text-xs font-semibold rounded-lg sm:rounded-md border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50 disabled:opacity-50 transition-[background-color,transform] active:scale-95 whitespace-nowrap"
                   >
                     Still learning
                   </button>
@@ -486,7 +515,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleRate('mastered')}
-                    className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg sm:rounded-md bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 disabled:opacity-50 transition-colors whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg sm:rounded-md bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 disabled:opacity-50 transition-[background-color,transform] active:scale-95 whitespace-nowrap"
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span>Mastered</span>
@@ -495,8 +524,8 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
               ) : (
                 <button
                   type="button"
-                  onClick={() => setFlipped(true)}
-                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-5 py-2 text-xs font-semibold rounded-lg sm:rounded-md bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors whitespace-nowrap"
+                  onClick={toggleFlip}
+                  className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-5 py-2 text-xs font-semibold rounded-lg sm:rounded-md bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap"
                 >
                   Show Answer
                 </button>
@@ -508,7 +537,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                 type="button"
                 onClick={goPrev}
                 disabled={deckItems.length <= 1}
-                className="sm:order-1 min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg sm:rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors"
+                className="sm:order-1 min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg sm:rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-[background-color,transform] active:scale-95"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Prev</span>
@@ -518,7 +547,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                 type="button"
                 onClick={goNext}
                 disabled={deckItems.length <= 1}
-                className="sm:order-3 min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg sm:rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors"
+                className="sm:order-3 min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg sm:rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-[background-color,transform] active:scale-95"
               >
                 <span>Next</span>
                 <ChevronRight className="w-4 h-4" />

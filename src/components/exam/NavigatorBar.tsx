@@ -75,7 +75,7 @@ export const NavigatorBar: React.FC<NavigatorBarProps> = ({
                   key={g.part}
                   type="button"
                   onClick={() => onSelectPart(g.part)}
-                  className={`min-h-[34px] px-2 sm:px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 flex items-center gap-1 ${
+                  className={`min-h-[34px] px-2 sm:px-2.5 py-1.5 text-xs font-medium rounded-md transition-[background-color,color,transform] active:scale-95 whitespace-nowrap shrink-0 flex items-center gap-1 ${
                     active
                       ? 'bg-[#1e3a5f]/10 text-[#1e3a5f] font-semibold dark:bg-sky-500/20 dark:text-sky-300'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -97,7 +97,7 @@ export const NavigatorBar: React.FC<NavigatorBarProps> = ({
               type="button"
               onClick={() => onToggleFlag(activeQuestion)}
               aria-label={isCurrentFlagged ? 'Remove flag' : 'Flag for review'}
-              className={`inline-flex items-center justify-center min-w-[34px] min-h-[34px] p-1.5 rounded-md border transition-colors ${
+              className={`inline-flex items-center justify-center min-w-[34px] min-h-[34px] p-1.5 rounded-md border transition-[background-color,border-color,color,transform] active:scale-95 ${
                 isCurrentFlagged
                   ? 'bg-amber-50 border-amber-400 text-amber-800 dark:bg-amber-900/40 dark:border-amber-600 dark:text-amber-200'
                   : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -110,7 +110,7 @@ export const NavigatorBar: React.FC<NavigatorBarProps> = ({
               onClick={() => handleStep(-1)}
               disabled={activeQuestion <= 1}
               aria-label="Previous question"
-              className="inline-flex items-center justify-center min-w-[34px] min-h-[34px] p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 disabled:opacity-40"
+              className="inline-flex items-center justify-center min-w-[34px] min-h-[34px] p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition-transform active:scale-95 disabled:opacity-40"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -119,7 +119,7 @@ export const NavigatorBar: React.FC<NavigatorBarProps> = ({
               onClick={() => handleStep(1)}
               disabled={activeQuestion >= 40}
               aria-label="Next question"
-              className="inline-flex items-center justify-center min-w-[34px] min-h-[34px] p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 disabled:opacity-40"
+              className="inline-flex items-center justify-center min-w-[34px] min-h-[34px] p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition-transform active:scale-95 disabled:opacity-40"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -139,7 +139,7 @@ export const NavigatorBar: React.FC<NavigatorBarProps> = ({
                 type="button"
                 onClick={() => onSelectQuestion(num)}
                 aria-label={`Question ${num}${answered ? ', answered' : ''}${isFlag ? ', flagged' : ''}`}
-                className={`relative w-8 h-8 md:w-7 md:h-7 text-xs font-mono font-medium rounded transition-colors tabular-nums shrink-0 ${
+                className={`relative w-8 h-8 md:w-7 md:h-7 text-xs font-mono font-medium rounded transition-[background-color,color,box-shadow,transform] active:scale-95 tabular-nums shrink-0 ${
                   isCurrent
                     ? 'bg-[#1e3a5f] text-white ring-2 ring-[#1e3a5f]/40 dark:bg-sky-500 dark:text-slate-950 dark:ring-sky-400/50'
                     : answered
@@ -164,7 +164,7 @@ export const NavigatorBar: React.FC<NavigatorBarProps> = ({
           <button
             type="button"
             onClick={() => onToggleFlag(activeQuestion)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-md border transition-[background-color,border-color,color,transform] active:scale-95 whitespace-nowrap shrink-0 ${
               isCurrentFlagged
                 ? 'bg-amber-50 border-amber-400 text-amber-800 dark:bg-amber-900/40 dark:border-amber-600 dark:text-amber-200'
                 : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -179,7 +179,7 @@ export const NavigatorBar: React.FC<NavigatorBarProps> = ({
             onClick={() => handleStep(-1)}
             disabled={activeQuestion <= 1}
             aria-label="Previous question"
-            className="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors"
+            className="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-[background-color,transform] active:scale-95"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -188,7 +188,7 @@ export const NavigatorBar: React.FC<NavigatorBarProps> = ({
             onClick={() => handleStep(1)}
             disabled={activeQuestion >= 40}
             aria-label="Next question"
-            className="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors"
+            className="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition-[background-color,transform] active:scale-95"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

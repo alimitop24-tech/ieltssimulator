@@ -214,7 +214,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             <button
               type="button"
               onClick={onReviewInWorkspace}
-              className="flex-1 sm:flex-none min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-md bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 transition-colors whitespace-nowrap shrink-0"
+              className="flex-1 sm:flex-none min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-md bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
             >
               <span>Review in Test Workspace</span>
             </button>
@@ -223,7 +223,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
           <button
             type="button"
             onClick={() => onRetake(attempt.scope)}
-            className="flex-1 sm:flex-none min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0"
+            className="flex-1 sm:flex-none min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Retake {attempt.scope === 'full' ? 'Full Exam' : attempt.scope}</span>
@@ -256,7 +256,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       )}
 
       {/* Band Score Summary */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-8">
+      <section className="anim-fade-up bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
           <div className="space-y-2">
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -339,7 +339,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
       {/* Personalized Next Step Card */}
       {recommendedNext && (
-        <section className="bg-white dark:bg-slate-900 border border-[#1e3a5f]/25 dark:border-sky-500/30 rounded-xl p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5">
+        <section className="anim-fade-up stagger-2 bg-white dark:bg-slate-900 border border-[#1e3a5f]/25 dark:border-sky-500/30 rounded-xl p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5">
           <div className="space-y-1.5">
             <p className="text-xs font-semibold text-[#1e3a5f] dark:text-sky-400">
               Recommended next step · {recommendedNext.book}
@@ -366,7 +366,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   onUnlockNextTest?.(recommendedNext.id, 'full');
                 }
               }}
-              className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors text-center sm:whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 text-center sm:whitespace-nowrap shrink-0"
             >
             {recommendedUnlocked ? (
               <>
@@ -409,7 +409,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
       {/* Writing Review */}
       {selectedModule === 'writing' && (
-        <div className="space-y-6">
+        <div key="writing-review" className="anim-fade-in space-y-6">
           {evaluation ? (
             <div className="space-y-3">
               <EvaluationReportCard evaluation={evaluation} />
@@ -544,7 +544,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
           </div>
 
           {showPassageReview && (
-            <>
+            <div className="anim-fade-in">
               {readingHighlights.length > 0 && (
                 <div className="px-4 sm:px-5 py-2.5 bg-slate-50/70 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                   {readingHighlights.map((h) => {
@@ -591,14 +591,14 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   onSaveWord={onSaveWord}
                 />
               </div>
-            </>
+            </div>
           )}
         </section>
       )}
 
       {/* Breakdown by Question Type */}
       {activeResult && (
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section key={`${selectedModule}-breakdown`} className="anim-fade-in grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               Accuracy by question type
@@ -614,7 +614,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   </div>
                   <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-300 ${
+                      className={`h-full rounded-full anim-bar-grow transition-all duration-300 ${
                         item.accuracy >= 75
                           ? 'bg-emerald-600 dark:bg-emerald-500'
                           : item.accuracy >= 50

@@ -1670,7 +1670,13 @@ function SimulatorApp() {
     setAiEvaluating(true);
     setReviewError(null);
     try {
-      const res = await evaluateWritingWithAi(user, attempt.writingTask1, attempt.writingTask2);
+      const res = await evaluateWritingWithAi(
+        user,
+        attempt.writingTask1,
+        attempt.writingTask2,
+        attempt.id,
+        attempt.testId
+      );
       const evalId = `eval-ai-${attempt.id}`;
       const aiEval: EvaluationRecord = {
         id: evalId,
@@ -1708,7 +1714,7 @@ function SimulatorApp() {
       await createWritingCheckoutSession(user);
     } catch (err) {
       // If Stripe not configured, log or continue to queue submission directly
-      console.log('Stripe checkout not active, submitting directly to examiner queue:', err);
+      console.warn('Stripe checkout not active, submitting directly to examiner queue:', err);
     }
 
     try {
@@ -3159,15 +3165,6 @@ function SimulatorApp() {
                       .slice(0, 1)
                       .toUpperCase()}
                   </span>
-                )}
-                {((referralSummary?.usableCredits ?? 0) > 0 ||
-                  hasPendingReferral ||
-                  emailPrefNotice?.kind === 'error' ||
-                  isStaff) && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#ff2d55] ring-2 ring-[#16191d]"
-                  />
                 )}
               </span>
             </button>

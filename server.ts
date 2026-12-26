@@ -4,7 +4,7 @@ import type { NextFunction, Request, Response } from 'express';
 import fs from 'fs';
 import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
+import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import type { DecodedIdToken } from 'firebase-admin/auth';
 import path from 'path';
 import Stripe from 'stripe';
@@ -717,25 +717,75 @@ async function startServer() {
     }
   });
 
-  // AI Writing Evaluation endpoint (instant & free with robust fallback and Admin SDK persistence)
+  function clampHalfBand(value: unknown, fallback = 6.5): number {
+    if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+    const clamped = Math.max(0, Math.min(9, value));
+    return Math.round(clamped * 2) / 2;
+  }
+
+  function sanitizeTaskScoreResult(
+    raw: unknown,
+    fallback: {
+      taskResponse: number;
+      coherence: number;
+      lexical: number;
+      grammar: number;
+      band: number;
+      feedback: string;
+    }
+  ) {
+    if (!isPlainObject(raw)) return fallback;
+    const taskResponse = clampHalfBand(raw.taskResponse, fallback.taskResponse);
+    const coherence = clampHalfBand(raw.coherence, fallback.coherence);
+    const lexical = clampHalfBand(raw.lexical, fallback.lexical);
+    const grammar = clampHalfBand(raw.grammar, fallback.grammar);
+    const computedBand = clampHalfBand((taskResponse + coherence + lexical + grammar) / 4, fallback.band);
+    return {
+      taskResponse,
+      coherence,
+      lexical,
+      grammar,
+      band: typeof raw.band === 'number' ? clampHalfBand(raw.band, computedBand) : computedBand,
+      feedback:
+        typeof raw.feedback === 'string' && raw.feedback.trim()
+          ? raw.feedback.trim().slice(0, 4000)
+          : fallback.feedback,
+    };
+  }
+
+  // AI Writing Evaluation endpoint (instant & free with robust fallback)
   app.post('/api/writing/evaluate-ai', requireVerifiedUser, async (req: AuthenticatedRequest, res) => {
     if (!isPlainObject(req.body)) {
       res.status(400).json({ error: 'Invalid request body.' });
       return;
     }
-    const task1 = typeof req.body.task1 === 'string' ? req.body.task1.trim() : '';
-    const task2 = typeof req.body.task2 === 'string' ? req.body.task2.trim() : '';
-    const attemptId = typeof req.body.attemptId === 'string' ? req.body.attemptId.trim() : '';
-    const testId = typeof req.body.testId === 'string' ? req.body.testId.trim() : 'test2';
     const uid = req.authUser?.uid;
-    const name = typeof req.authUser?.name === 'string' ? req.authUser.name : 'IELTS Candidate';
+    if (!uid) {
+      res.status(401).json({ error: 'Authentication required.' });
+      return;
+    }
+    if (aiUidLimiter.isLimited(`writing-ai:${uid}`, 10, 60_000)) {
+      res.status(429).json({ error: 'Too many evaluation requests. Please wait a minute and try again.' });
+      return;
+    }
+
+    const task1 = typeof req.body.task1 === 'string' ? req.body.task1.trim().slice(0, 15000) : '';
+    const task2 = typeof req.body.task2 === 'string' ? req.body.task2.trim().slice(0, 20000) : '';
+    const attemptId = typeof req.body.attemptId === 'string' ? req.body.attemptId.trim() : '';
+    const rawTestId = req.body.testId;
+    if (rawTestId !== undefined && !isValidTestId(rawTestId)) {
+      res.status(400).json({ error: 'Invalid testId.' });
+      return;
+    }
+    const testId = isValidTestId(rawTestId) ? rawTestId : 'test2';
+    const name = (typeof req.authUser?.name === 'string' ? req.authUser.name : 'IELTS Candidate').trim().slice(0, 120);
 
     if (!task1 && !task2) {
       res.status(400).json({ error: 'Please enter a response for Task 1 or Task 2.' });
       return;
     }
 
-    let evaluationResult = {
+    const fallbackResult = {
       overallBand: 6.5,
       overallComment: 'AI evaluation completed successfully. Good paragraph structure and vocabulary range. Focus on expanding complex sentence accuracy and task completion details.',
       task1Score: {
@@ -755,6 +805,7 @@ async function startServer() {
         feedback: 'Essay presents a clear central position supported by relevant examples.',
       },
     };
+    let evaluationResult = fallbackResult;
 
     try {
       const apiKey = process.env.GEMINI_API_KEY;
@@ -800,9 +851,23 @@ Return valid JSON with the exact structure:
         });
 
         const jsonStr = interaction.output_text?.trim() || '{}';
-        const parsed = JSON.parse(jsonStr);
-        if (parsed.overallBand) {
-          evaluationResult = parsed;
+        const parsed = JSON.parse(jsonStr) as unknown;
+        if (isPlainObject(parsed)) {
+          const task1Score = sanitizeTaskScoreResult(parsed.task1Score, fallbackResult.task1Score);
+          const task2Score = sanitizeTaskScoreResult(parsed.task2Score, fallbackResult.task2Score);
+          const weightedBand = clampHalfBand((task1Score.band + task2Score.band * 2) / 3, 6.5);
+          evaluationResult = {
+            overallBand:
+              typeof parsed.overallBand === 'number'
+                ? clampHalfBand(parsed.overallBand, weightedBand)
+                : weightedBand,
+            overallComment:
+              typeof parsed.overallComment === 'string' && parsed.overallComment.trim()
+                ? parsed.overallComment.trim().slice(0, 4000)
+                : fallbackResult.overallComment,
+            task1Score,
+            task2Score,
+          };
         }
       }
     } catch (err) {
@@ -810,32 +875,37 @@ Return valid JSON with the exact structure:
     }
 
     try {
-      if (uid) {
-        const cleanAttemptId = (attemptId || 'manual').replace(/[^a-zA-Z0-9_-]/g, '-');
-        const evalId = `eval-ai-${cleanAttemptId}`.slice(0, 128);
-        const evalRecord = {
-          id: evalId,
-          candidateId: uid,
-          candidateName: name,
-          attemptId: cleanAttemptId,
-          testId,
-          module: 'writing',
-          status: 'scored',
-          writingTask1: task1,
-          writingTask2: task2,
-          task1Words: task1 ? task1.split(/\s+/).length : 0,
-          task2Words: task2 ? task2.split(/\s+/).length : 0,
-          assignedExaminerName: 'Gemini AI Examiner',
-          overallBand: evaluationResult.overallBand,
-          overallComment: evaluationResult.overallComment,
-          task1Score: evaluationResult.task1Score,
-          task2Score: evaluationResult.task2Score,
-          scoredAt: new Date().toISOString(),
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        };
-        await adminDb.collection('evaluations').doc(evalId).set(evalRecord, { merge: true });
+      const cleanAttemptId = (attemptId || `manual-${uid.slice(0, 12)}`).replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 120);
+      const evalId = `eval-ai-${cleanAttemptId}`.slice(0, 128);
+      const docRef = adminDb.collection('evaluations').doc(evalId);
+      const existingSnap = await docRef.get();
+      if (existingSnap.exists && existingSnap.data()?.candidateId && existingSnap.data()?.candidateId !== uid) {
+        res.status(403).json({ error: 'Not authorized to modify this evaluation.' });
+        return;
       }
+
+      const evalRecord = {
+        id: evalId,
+        candidateId: uid,
+        candidateName: name,
+        attemptId: cleanAttemptId,
+        testId,
+        module: 'writing',
+        status: 'scored',
+        writingTask1: task1,
+        writingTask2: task2,
+        task1Words: Math.min(5000, task1 ? task1.split(/\s+/).length : 0),
+        task2Words: Math.min(5000, task2 ? task2.split(/\s+/).length : 0),
+        assignedExaminerName: 'Gemini AI Examiner',
+        overallBand: evaluationResult.overallBand,
+        overallComment: evaluationResult.overallComment,
+        task1Score: evaluationResult.task1Score,
+        task2Score: evaluationResult.task2Score,
+        scoredAt: FieldValue.serverTimestamp(),
+        createdAt: existingSnap.exists ? existingSnap.data()?.createdAt ?? FieldValue.serverTimestamp() : FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
+      };
+      await docRef.set(evalRecord, { merge: true });
     } catch (dbErr) {
       console.warn('Skipping Firestore save for AI evaluation (database not initialized or offline):', dbErr);
     }
@@ -858,7 +928,12 @@ Return valid JSON with the exact structure:
     const task1 = typeof req.body.task1 === 'string' ? req.body.task1.trim().slice(0, 15000) : '';
     const task2 = typeof req.body.task2 === 'string' ? req.body.task2.trim().slice(0, 20000) : '';
     const attemptId = typeof req.body.attemptId === 'string' ? req.body.attemptId.trim() : '';
-    const testId = typeof req.body.testId === 'string' ? req.body.testId.trim() : 'test2';
+    const rawTestId = req.body.testId;
+    if (rawTestId !== undefined && !isValidTestId(rawTestId)) {
+      res.status(400).json({ error: 'Invalid testId.' });
+      return;
+    }
+    const testId = isValidTestId(rawTestId) ? rawTestId : 'test2';
     const candidateName = (
       typeof req.body.candidateName === 'string' && req.body.candidateName.trim()
         ? req.body.candidateName.trim()
@@ -872,11 +947,27 @@ Return valid JSON with the exact structure:
       return;
     }
 
-    const cleanAttemptId = (attemptId || 'manual').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 128);
+    const cleanAttemptId = (attemptId || `manual-${uid.slice(0, 12)}`).replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 120);
     const evalId = `eval-${cleanAttemptId}`.slice(0, 128);
 
     try {
+      const docRef = adminDb.collection('evaluations').doc(evalId);
+      const existingSnap = await docRef.get();
+      if (existingSnap.exists) {
+        const existingData = existingSnap.data() || {};
+        if (existingData.candidateId && existingData.candidateId !== uid) {
+          res.status(403).json({ error: 'Not authorized to modify this evaluation.' });
+          return;
+        }
+        if (existingData.status === 'claimed' || existingData.status === 'scored') {
+          res.status(409).json({ error: 'This writing submission is already under review or scored.' });
+          return;
+        }
+      }
+
       const nowIso = new Date().toISOString();
+      const task1Words = Math.min(5000, task1 ? task1.split(/\s+/).length : 0);
+      const task2Words = Math.min(5000, task2 ? task2.split(/\s+/).length : 0);
       const evalDoc = {
         id: evalId,
         candidateId: uid,
@@ -887,13 +978,13 @@ Return valid JSON with the exact structure:
         status: 'submitted',
         writingTask1: task1,
         writingTask2: task2,
-        task1Words: task1 ? task1.split(/\s+/).length : 0,
-        task2Words: task2 ? task2.split(/\s+/).length : 0,
-        createdAt: nowIso,
-        updatedAt: nowIso,
+        task1Words,
+        task2Words,
+        createdAt: existingSnap.exists ? existingSnap.data()?.createdAt ?? FieldValue.serverTimestamp() : FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
       };
 
-      await adminDb.collection('evaluations').doc(evalId).set(evalDoc, { merge: true });
+      await docRef.set(evalDoc, { merge: true });
 
       res.json({
         id: evalId,
@@ -905,8 +996,8 @@ Return valid JSON with the exact structure:
         status: 'submitted',
         writingTask1: task1,
         writingTask2: task2,
-        task1Words: evalDoc.task1Words,
-        task2Words: evalDoc.task2Words,
+        task1Words,
+        task2Words,
         createdAtIso: nowIso,
         updatedAtIso: nowIso,
       });

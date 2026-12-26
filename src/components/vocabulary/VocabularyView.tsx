@@ -303,7 +303,7 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
           <button
             type="button"
             onClick={openAddModal}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 sm:px-4 py-2 text-xs font-semibold rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 sm:px-4 py-2 text-xs font-semibold rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Word</span>
@@ -351,7 +351,7 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
         </div>
         <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
           <div
-            className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-300"
+            className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 anim-bar-grow transition-all duration-300"
             style={{ width: `${counts.masteryPct}%` }}
           />
         </div>
@@ -364,13 +364,15 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
       )}
 
       {tab === 'flashcards' ? (
-        <FlashcardDeck
-          items={items}
-          onReview={onReviewWord}
-          onSwitchToBank={() => setTab('bank')}
-        />
+        <div key="flashcards-tab" className="anim-fade-in">
+          <FlashcardDeck
+            items={items}
+            onReview={onReviewWord}
+            onSwitchToBank={() => setTab('bank')}
+          />
+        </div>
       ) : (
-        <div className="space-y-6">
+        <div key="bank-tab" className="space-y-6 anim-fade-in">
           {/* Import tray for past spelling mistakes */}
           {unimportedSpellingMistakes.length > 0 && (
             <section className="bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-900/50 rounded-xl p-5 space-y-3">
@@ -704,14 +706,14 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
       {/* Add / Edit Word Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4 anim-backdrop-in"
           role="dialog"
           aria-modal="true"
           aria-label={editingItem ? 'Edit vocabulary word' : 'Add vocabulary word'}
         >
           <form
             onSubmit={(e) => void handleSaveForm(e)}
-            className="w-full max-w-md bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-xl p-5 sm:p-6 pb-6 safe-pb shadow-xl space-y-4 max-h-[92dvh] overflow-y-auto"
+            className="w-full max-w-md bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-xl p-5 sm:p-6 pb-6 safe-pb shadow-xl space-y-4 max-h-[92dvh] overflow-y-auto anim-sheet-up sm:anim-modal-in"
           >
             <div className="sm:hidden w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1" aria-hidden="true" />
             <div className="flex items-center justify-between gap-2">
@@ -820,7 +822,7 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full sm:w-auto min-h-[42px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 disabled:opacity-50"
+                className="w-full sm:w-auto min-h-[42px] px-4 py-2 text-xs font-semibold rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 disabled:opacity-50 transition-[background-color,transform] active:scale-95"
               >
                 {submitting ? 'Saving...' : editingItem ? 'Save Changes' : 'Save Word'}
               </button>

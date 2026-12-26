@@ -531,7 +531,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
           )}
         </div>
 
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
+        <section className="anim-fade-up bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
             <div className="space-y-1">
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -611,7 +611,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
               <button
                 type="button"
                 onClick={() => onRetryMissed(missedNumbers)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="w-4 h-4" />
                 Retry {missedNumbers.length} Missed
@@ -621,7 +621,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
               <button
                 type="button"
                 onClick={onNextDrill}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
               >
                 Next Drill (Same Type)
                 <ArrowRight className="w-4 h-4" />
@@ -838,7 +838,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
               )}
 
               {aiAnalysis && (
-                <div className="space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="anim-fade-in space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800">
                   <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
                     {aiAnalysis.summary}
                   </p>
@@ -1022,7 +1022,8 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
       {/* Instant feedback callout */}
       {instantFeedback && instantFeedback.isSubmitted && (
         <div
-          className={`rounded-lg border px-4 py-3 text-xs space-y-1 transition-all ${
+          key={`fb-${instantFeedback.meta.number}-${instantFeedback.isCorrect ? 'ok' : 'err'}`}
+          className={`anim-fade-in rounded-lg border px-4 py-3 text-xs space-y-1 ${
             instantFeedback.isCorrect
               ? 'border-emerald-300 bg-emerald-50/80 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200'
               : 'border-rose-300 bg-rose-50/80 text-rose-900 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200'
@@ -1207,7 +1208,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
             <button
               type="button"
               onClick={() => void handleSubmit()}
-              className="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0"
+              className="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
             >
               Submit Drill
             </button>
@@ -1215,7 +1216,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
         </div>
 
         {showExitConfirm && (
-          <div className="max-w-[1440px] mx-auto mt-2.5 pt-2.5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="anim-fade-in max-w-[1440px] mx-auto mt-2.5 pt-2.5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-slate-700 dark:text-slate-300">
               Leave this drill? Your unsaved answers for this session will be cleared.
             </span>
