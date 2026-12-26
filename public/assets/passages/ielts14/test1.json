@@ -1,0 +1,193 @@
+[
+  {
+    "id": "c14t1_transition_care",
+    "section": 1,
+    "questionRange": [1, 6],
+    "title": "Transition care for the elderly",
+    "subtitle": "Structured study summary of a short-term recovery care guide",
+    "instruction": "Read the text below and answer Questions 1–6.",
+    "pdfPage": 17,
+    "blocks": [
+      {
+        "type": "subheading_inline",
+        "text": "Overview of transition care"
+      },
+      {
+        "type": "paragraph",
+        "text": "Transition care supports older adults who have completed medical treatment yet still require additional recovery support and time to decide on long-term living arrangements. Entry is permitted exclusively directly from a hospital setting."
+      },
+      {
+        "type": "paragraph",
+        "text": "Support centres on personalised goals and therapies and is strictly time-limited rather than permanent. Available services may cover low-intensity physiotherapy (strength, balance, exercise, mobility) and podiatry, consultation with a social worker, clinical nursing (such as wound management), and personal care assistance."
+      },
+      {
+        "type": "subheading_inline",
+        "text": "Service providers and fees"
+      },
+      {
+        "type": "paragraph",
+        "text": "Non-government providers typically deliver these programmes with government subsidies. People are expected to help pay for their care only if their financial circumstances allow it. Each provider sets its daily fee, explains charges beforehand, and records the agreed daily amount in a written agreement."
+      },
+      {
+        "type": "subheading_inline",
+        "text": "Care locations and existing places"
+      },
+      {
+        "type": "paragraph",
+        "text": "Care may take place in the recipient's home or in a live-in facility such as an aged-care residence or a dedicated hospital wing. If someone already holds a subsidised residential aged-care place and temporarily relocates for transition care, that residential place is kept reserved until they come back."
+      }
+    ]
+  },
+  {
+    "id": "c14t1_cabin_bags",
+    "section": 1,
+    "questionRange": [7, 14],
+    "title": "Cabin bags for air travel",
+    "subtitle": "Structured study summary comparing five wheeled carry-on suitcases",
+    "instruction": "Read the text below and answer Questions 7–14.",
+    "pdfPage": 19,
+    "blocks": [
+      {
+        "type": "section",
+        "label": "A",
+        "title": "Flyer B3",
+        "text": "This very light carry-on withstands rough transit handling without splitting or ripping its nylon-polyester shell. Its drawbacks all concern the handles: the telescoping pull handle feels flimsy and narrow, the upper carry handle is rigid and flat, and the side handle is awkward to hold."
+      },
+      {
+        "type": "section",
+        "label": "B",
+        "title": "Lightglide",
+        "text": "Two exterior pockets come with lockable zips, while the interior pocket has no zip. Rain testing showed items stayed completely dry even next to the seams and zips. Users can adjust the pull handle to two heights, and its smooth plastic grip avoids hand discomfort. Cloth carry handles sit on the top and side."
+      },
+      {
+        "type": "section",
+        "label": "C",
+        "title": "Foxton",
+        "text": "Steering across varied floors is effortless, yet the zips frequently snag at corners and require firm pulling when packed tightly. Water easily penetrates during heavy rain, so papers inside pockets should be stored in waterproof sleeves."
+      },
+      {
+        "type": "section",
+        "label": "D",
+        "title": "Skybag",
+        "text": "Equipped with one zipped outer pocket and a single zipped pocket inside the lid, plus twin adjustable clothing straps. Its zips glide smoothly and feel easy to hold. However, testers noted it felt somewhat heavy and awkward to manoeuvre on rough surfaces compared with rival models."
+      },
+      {
+        "type": "section",
+        "label": "E",
+        "title": "Travelsure 35",
+        "text": "Sold in a wide selection of patterned fabrics, including animal prints and playful motifs. Its padded pull handle stays at one fixed height. Inside the lid are two zipped pockets rather than a divider. Impact testing showed a hard drop tore a corner severely enough to ruin the case, so owners must handle it gently."
+      }
+    ]
+  },
+  {
+    "id": "c14t1_parking_policy",
+    "section": 2,
+    "questionRange": [15, 20],
+    "title": "College car parking policy – staff",
+    "subtitle": "Structured study summary of campus parking rules and enforcement",
+    "instruction": "Read the text below and answer Questions 15–20.",
+    "pdfPage": 21,
+    "blocks": [
+      {
+        "type": "subheading_inline",
+        "text": "Permits and term dates"
+      },
+      {
+        "type": "paragraph",
+        "text": "Motor vehicles parked on campus Monday to Friday, 8.30 am–4.30 pm during term time need staff permits (excluding motorcycles in cycle bays). Annual permits are sold by the Hospitality Department, with application forms online. Windscreens must display valid permits or tickets on the term dates listed in the academic calendar. Registration updates go to the Services Administrator on ext. 406. Annual permits go on sale from 20th September and cover the academic year from 1st October until 30th June."
+      },
+      {
+        "type": "subheading_inline",
+        "text": "Enforcement and fines"
+      },
+      {
+        "type": "paragraph",
+        "text": "The nominated contractor hands out Penalty Charge Notices (PCNs) whenever vehicles lack a visible valid permit/ticket, occupy yellow lines, or use disabled bays without a blue disabled permit. Standard fines are £30, rising to £60 after seven days. That contractor also chases unpaid fines and handles any appeals directly rather than the college. Campus space can be temporarily reduced for maintenance or recruitment events."
+      },
+      {
+        "type": "subheading_inline",
+        "text": "Disabled spaces, visitors and nursery drop-off"
+      },
+      {
+        "type": "paragraph",
+        "text": "Disabled bays require both a blue disabled permit and a standard pay-and-display or annual permit; availability problems should be reported to Domestic Services. Guests may park with pre-arranged permits displayed in their vehicles via the Hospitality Department, and Open Days may reserve areas for visitors. Two ten-minute drop-off/pick-up spaces for nursery parents sit outside Concorde Building; nursery staff bays are strictly off-limits."
+      }
+    ]
+  },
+  {
+    "id": "c14t1_maternity_benefits",
+    "section": 2,
+    "questionRange": [21, 27],
+    "title": "Maternity benefits",
+    "subtitle": "Structured study summary of four financial support schemes for new parents",
+    "instruction": "Read the text below and answer Questions 21–27.",
+    "pdfPage": 24,
+    "blocks": [
+      {
+        "type": "subheading_inline",
+        "text": "Statutory Maternity Pay (SMP)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Employers pay SMP weekly for up to 39 weeks to help staff stop work around childbirth. Eligibility requires working for the same employer for a minimum of 26 weeks by the end of the 15th week before the due date, earning at least £87 weekly on average before tax. Payment equals 90% of average weekly earnings for six weeks, then £112.75 weekly for the other 33 weeks."
+      },
+      {
+        "type": "subheading_inline",
+        "text": "Maternity Allowance (MA)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Workers or self-employed people who do not qualify for SMP may claim MA if they have worked at least 26 weeks within the 66 weeks prior to the due date, even across multiple employers or part weeks. MA runs for at most 39 weeks at whichever rate is lower: the standard SMP rate or average weekly pay. Application forms are stocked in antenatal clinics nationwide."
+      },
+      {
+        "type": "subheading_inline",
+        "text": "Child Tax Credit and Sure Start Maternity Payments"
+      },
+      {
+        "type": "paragraph",
+        "text": "Low-income caregivers over 16 responsible for at least one child may receive Child Tax Credit, calculated from both income and personal circumstances (child benefit, maintenance, and MA are excluded from income). People receiving low-income benefits or Child Tax Credit may also qualify for Sure Start Maternity Payments, which are one-off grants helping cover initial baby expenses."
+      }
+    ]
+  },
+  {
+    "id": "c14t1_papyrus",
+    "section": 3,
+    "questionRange": [28, 40],
+    "title": "Papyrus",
+    "subtitle": "Structured study summary on the history, making, preservation and uses of papyrus",
+    "instruction": "Read the text below and answer Questions 28–40.",
+    "pdfPage": 27,
+    "blocks": [
+      {
+        "type": "section",
+        "label": "A",
+        "title": "Written records and early surfaces",
+        "text": "Archives and libraries connect knowledge across generations, while written records underpin governments, commerce, and individual identity from birth to death. Historical recording methods varied: Sumerians around 5,000 years ago pressed marks into baked mud blocks that resisted fire yet were awkward to store, whereas other societies chose flexible materials such as wood strips and animal skins that wore out quickly. Papyrus greatly shaped western record-keeping and can be carbon-dated to determine exact text ages."
+      },
+      {
+        "type": "section",
+        "label": "B",
+        "title": "Manufacturing sheets from sedge",
+        "text": "Though iconic in Egypt, papyrus served civilisations throughout the Mediterranean. Harvested from shallow Nile marshlands, the inner pith of the tall sedge stem was sliced into strips laid side by side, topped by a perpendicular second layer, wetted, and hammered so the layers bonded together. The resulting sheet was pressed to remove moisture, dried, polished, and then joined into rolled scrolls or folded books."
+      },
+      {
+        "type": "section",
+        "label": "C",
+        "title": "Survival and deliberate destruction",
+        "text": "Damp climates ruined cellulose-based papyrus through mould growth and holes chewed by insects, yet arid regions preserved it remarkably well. The oldest surviving roll turned up inside a 5,000-year-old Egyptian tomb near Memphis. Nearly 2,000 scrolls in Herculaneum survived under volcanic ash after Vesuvius erupted in 79 CE, while desert sands buried rubbish dumps at Oxyrhynchus containing centuries of discarded tax records and letters. Conversely, rulers and conquerors often burned libraries—most famously Alexandria's Great Library—to suppress unwelcome ideas and erase cultures."
+      },
+      {
+        "type": "section",
+        "label": "D",
+        "title": "Everyday and ecological uses",
+        "text": "Beyond writing, Mediterranean communities turned papyrus stems into food, baskets, sails, ropes, and boats. In 1969, explorer Thor Heyerdahl sailed the Atlantic from Morocco aboard Ra, a vessel constructed from papyrus bundles modelled on ancient Egyptian craft, demonstrating that long ocean crossings were achievable. Ecologically, the plant curbs soil erosion and shows promise for filtering sewage and purifying water."
+      },
+      {
+        "type": "section",
+        "label": "E",
+        "title": "Replacement by true paper",
+        "text": "True paper developed in first-century China using tough, flexible mulberry fibres that folded and compressed far better than papyrus. Once western cultures adopted it, papyrus quickly lost practical relevance. Today it serves mainly as a tourist souvenir, remembered chiefly as the historic surface preserving ancient science, literature, and daily life."
+      }
+    ]
+  }
+]

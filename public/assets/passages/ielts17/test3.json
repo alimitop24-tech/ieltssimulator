@@ -1,0 +1,151 @@
+[
+  {
+    "id": "c17t3_countryside_walks",
+    "section": 1,
+    "questionRange": [1, 6],
+    "title": "Local countryside walks",
+    "subtitle": "Structured study summary of five marked walking trails, A–E",
+    "instruction": "Read the text below and answer Questions 1–6.",
+    "pdfPage": 62,
+    "blocks": [
+      {
+        "type": "section",
+        "label": "A",
+        "title": "Grove Mill",
+        "text": "Walkers choose between the yellow path or blue path—both matched in difficulty and ending at the Old Water Mill. Dogs can paddle in a shallow stream beside the yellow trail while leafy trees provide cool shade."
+      },
+      {
+        "type": "section",
+        "label": "B",
+        "title": "Blackhill Trail",
+        "text": "Dense woodland hides confusing junctions where missed marker posts easily lengthen the walk. Even under sunny skies, damp undergrowth demands sturdy hiking boots, and small dogs are unsuitable here."
+      },
+      {
+        "type": "section",
+        "label": "C",
+        "title": "Fern Way",
+        "text": "A winding yet mostly level trail requiring no special gear starts through a bolted gate enclosing sheep and cows. Lined with firs and 19th-century redwoods, it features benches along the route for resting and taking in the scenery."
+      },
+      {
+        "type": "section",
+        "label": "D",
+        "title": "Bay Red Valley",
+        "text": "Expect demanding uphill and downhill stretches suited to reasonably fit hikers. A raised viewing platform rewards the climb with sweeping valley views and occasional sightings of roaming herds of deer."
+      },
+      {
+        "type": "section",
+        "label": "E",
+        "title": "Brownwater Trail",
+        "text": "A circular walk winds past botanical gardens tended by volunteers; dogs must remain on a lead to protect delicate shrubs, and walkers need a sun hat because the open path offers almost no shade."
+      }
+    ]
+  },
+  {
+    "id": "c17t3_poppi_properties",
+    "section": 1,
+    "questionRange": [7, 14],
+    "title": "Poppi Properties",
+    "subtitle": "Structured study summary of a tenant review by Sally Hanugoldi",
+    "instruction": "Read the text below and answer Questions 7–14.",
+    "pdfPage": 64,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Ex-tenant Sally Hanugoldi urges renters and buyers to avoid Poppi Properties. Shown a flat near her workplace before work by co-manager Lillee Eggerton, she quickly paid a deposit and two months' rent because of the handy location—despite being surprised the apartment sat up on the 12th floor rather than lower down. Friendly and encouraging before signing, Lillee became distant and unreachable once Sally moved in."
+      },
+      {
+        "type": "paragraph",
+        "text": "At move-in, expected standards fell short: carpets had not even been vacuumed—forcing Sally to vacuum them herself after no cleaner arrived—and a filthy oven smelled terrible when turned on, so she never used it. Requests to contact the landlord directly were refused, making Poppi Properties' steep rents feel unjustifiable."
+      }
+    ]
+  },
+  {
+    "id": "c17t3_complaint_procedure",
+    "section": 2,
+    "questionRange": [15, 21],
+    "title": "Procedure for making a complaint at work",
+    "subtitle": "Structured study summary on raising a formal grievance",
+    "instruction": "Read the text below and answer Questions 15–21.",
+    "pdfPage": 66,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Staff with workplace complaints can raise a grievance—starting first with an informal meeting with their immediate manager. If unresolved, check the formal grievance rules in the Company Handbook, HR/Personnel manual, or staff intranet."
+      },
+      {
+        "type": "paragraph",
+        "text": "Next, send a dated formal letter stating the complaint and proposing a practical solution if possible, keeping a personal copy. Your employer must schedule a grievance meeting where you may bring a work colleague or trade union representative, followed by a written outcome decision."
+      },
+      {
+        "type": "paragraph",
+        "text": "Dissatisfied employees may submit a written appeal for a second meeting—ideally chaired by a more senior manager. Remaining disputes can be settled through internal or external mediation, or brought before an employment tribunal within three months (3 months) of the incident."
+      }
+    ]
+  },
+  {
+    "id": "c17t3_taxi_driving",
+    "section": 2,
+    "questionRange": [22, 27],
+    "title": "Driving a taxi or private hire vehicle",
+    "subtitle": "Structured study summary of duties, conditions and licensing",
+    "instruction": "Read the text below and answer Questions 22–27.",
+    "pdfPage": 68,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Licensed taxis wait at ranks, take bookings, or pick up street hails, whereas private hire drivers carry only passengers pre-booked through their operator. Daily duties span receiving radio or computer dispatches, stowing luggage, helping passengers with physical mobility difficulties, handling fares, cleaning the vehicle, and keeping self-employed accounts."
+      },
+      {
+        "type": "subheading_inline",
+        "title": "Working conditions and skills",
+        "text": "While hours are flexible—typically 40 to 60 weekly full time—busiest demand falls during the evenings. Across the UK, 66% of drivers are self-employed (versus 17% full-time and 17% part-time employees). Drivers need patience, tact, time management and numeracy."
+      },
+      {
+        "type": "subheading_inline",
+        "title": "Requirements",
+        "text": "Local councils license drivers usually aged 21+ with at least 12 months of clean driving history and often require a test of local geography. Additional qualifications such as Advanced Driving Test training or basic mechanical skills (e.g., RQF level 4) are welcomed by employers."
+      }
+    ]
+  },
+  {
+    "id": "c17t3_forced_rhubarb",
+    "section": 3,
+    "questionRange": [28, 40],
+    "title": "Forced rhubarb",
+    "subtitle": "Structured study summary of sections A–F",
+    "instruction": "Read the text below and answer Questions 28–40.",
+    "pdfPage": 71,
+    "blocks": [
+      {
+        "type": "section",
+        "label": "A",
+        "text": "Cold winters delight Yorkshire grower David Westwood, whose family has cultivated dark-grown pink 'forced rhubarb' stems—or petioles—for six generations. Having worked the sheds for 62 years alongside his son Jonathan, Westwood insists nowhere grows finer rhubarb."
+      },
+      {
+        "type": "section",
+        "label": "B",
+        "text": "Westwood farms inside Yorkshire's historic 'Rhubarb Triangle' between Wakefield, Bradford and Leeds. Rich clay-loam soil suits rhubarb crowns, and during its Victorian heyday nearby coal mines supplied cheap heating fuel plus nutrient-rich ash and atmospheric soot."
+      },
+      {
+        "type": "section",
+        "label": "C",
+        "text": "Unlike coarse green outdoor stalks that put people off rhubarb in school pies, slender magenta forced spears boast a sherbet-tangy flavour and tender texture. Once down to only 12 Yorkshire farms from a high of 200, forced rhubarb is enjoying a lively revival among chefs and food writers."
+      },
+      {
+        "type": "section",
+        "label": "D",
+        "text": "While Dutch growers force early stems using gibberellic acid hormones, Yorkshire crowns endure two outdoor summers and early third-winter frost before being lifted in November into heated, pitch-black sheds. Rapidly surging buds produce gentle popping sounds, ready to harvest roughly three weeks later."
+      },
+      {
+        "type": "section",
+        "label": "E",
+        "text": "Harvesting relies on experienced teams called pullers working inside blacked-out 1920s sheds by flickering candle light (since electric bulbs spoil the vibrant pink tint). Bending across 40-metre beds, pullers carefully select only stems as long as a human arm, explaining forced rhubarb's high retail price."
+      },
+      {
+        "type": "section",
+        "label": "F",
+        "text": "Tradition holds the cold-dark-heat technique began accidentally in Victorian times when a gardener tossed an unwanted rhubarb crown onto a steaming stable manure heap, surprising a stable boy weeks later with tender pink shoots pushing through the warm muck."
+      }
+    ]
+  }
+]

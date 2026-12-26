@@ -1,0 +1,179 @@
+[
+  {
+    "id": "c16t4_boots",
+    "section": 1,
+    "questionRange": [1, 8],
+    "title": "The best hiking boots",
+    "subtitle": "Structured study summary of seven boot reviews",
+    "instruction": "Read the text below and answer Questions 1–8.",
+    "pdfPage": 82,
+    "blocks": [
+      {
+        "type": "section",
+        "label": "A",
+        "title": "Hanwag Tatra Boots",
+        "text": "Expensive yet built to last a lifetime. Wide-fitting with firm ankle support, they stay reliably waterproof on long rainy hikes, though they feel somewhat heavy."
+      },
+      {
+        "type": "section",
+        "label": "B",
+        "title": "Scarpa Peak Gore-tex Boots",
+        "text": "Dependable all-rounders that keep feet dry in rain, snow and mud. Warm and comfortable immediately out of the box—no breaking-in period needed—and durable over long distances."
+      },
+      {
+        "type": "section",
+        "label": "C",
+        "title": "Keen Terradora Ethos",
+        "text": "Designed for warm spring and summer trails and lightweight enough to pack easily in a backpack. Strong sole grip; although not waterproof, they dry quickly after getting wet."
+      },
+      {
+        "type": "section",
+        "label": "D",
+        "title": "Danner Jag",
+        "text": "Heavier retro-styled boots that take a week or two to break in, yet prove waterproof in heavy rain. Ideal for style-conscious hikers wanting smart looks alongside trail capability."
+      },
+      {
+        "type": "section",
+        "label": "E",
+        "title": "Merrell Siren Sport Q2 Mid Boots",
+        "text": "Comfortable even in freezing weather. Because the ankle area runs wide, pull the laces tightly before setting off."
+      },
+      {
+        "type": "section",
+        "label": "F",
+        "title": "Teva Arrowood Mid WP",
+        "text": "Very comfortable, though soft leather may struggle on extreme terrain. Waterproofing wore off after roughly 20 wet outings, though protective spray can restore it."
+      },
+      {
+        "type": "section",
+        "label": "G",
+        "title": "Regatta Clydebank Mid Boots",
+        "text": "Reasonably priced and effective in heavy rain. Less grippy and warm than pricier rivals, making them best suited for budget-friendly spring and summer country walks."
+      }
+    ]
+  },
+  {
+    "id": "c16t4_bees",
+    "section": 1,
+    "questionRange": [9, 14],
+    "title": "Beekeeping workshop at Elm Farm",
+    "subtitle": "Structured study summary of a one-day course notice",
+    "instruction": "Read the text below and answer Questions 9–14.",
+    "pdfPage": 84,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Designed for both complete beginners and curious enthusiasts, this interactive one-day workshop teaches everything needed to start keeping bees and producing honey."
+      },
+      {
+        "type": "paragraph",
+        "text": "The session covers honeybee history, beekeeping equipment, hive types, colony life cycles, disease prevention, and harvesting honey for home use or sale. Later, attendees put on beekeeping suits to inspect live hives, spot the queen and observe bee behaviour."
+      },
+      {
+        "type": "paragraph",
+        "text": "Included in the fee are unlimited organic tea and coffee, wood-fired oven lunch, beekeeping suits for the day, wildflower seeds, and a 25% discount voucher for BJ Sherriff clothing. Attendees only need to bring their own pair of thick boots."
+      },
+      {
+        "type": "paragraph",
+        "text": "Because places are limited, bookings are non-refundable if you cannot attend (though a friend or colleague may take your spot). However, if after completing the workshop you feel it did not deliver what it promised, a full refund is offered."
+      }
+    ]
+  },
+  {
+    "id": "c16t4_cv",
+    "section": 2,
+    "questionRange": [15, 20],
+    "title": "Should you pay someone to write your CV?",
+    "subtitle": "Structured study summary of career advice",
+    "instruction": "Read the text below and answer Questions 15–20.",
+    "pdfPage": 86,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Writing your own CV is not always easy: many jobseekers struggle to structure it clearly or decide which relevant strengths to highlight."
+      },
+      {
+        "type": "paragraph",
+        "text": "A professional writer brings objectivity, tailoring content to the target role, removing irrelevant details and sharpening wording to help candidates stand out."
+      },
+      {
+        "type": "paragraph",
+        "text": "Choose a writer familiar with your industry—experienced HR staff and recruiters offer sharp insights into employer expectations. Always request samples of previous work or trusted recommendations before hiring."
+      },
+      {
+        "type": "paragraph",
+        "text": "Expect to start with a thorough interview or email questionnaire. Taking time to list your career goals, achievements and strengths helps ensure accuracy—fast turnarounds rarely yield the strongest results. Staying involved in drafting keeps the final CV sounding authentic during job interviews."
+      }
+    ]
+  },
+  {
+    "id": "c16t4_newjob",
+    "section": 2,
+    "questionRange": [21, 27],
+    "title": "Starting a new job",
+    "subtitle": "Structured study summary of first-day and onboarding tips",
+    "instruction": "Read the text below and answer Questions 21–27.",
+    "pdfPage": 88,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Strong first impressions matter when beginning a new role. Treat your start date as a fresh reset: eating breakfast or exercising before work establishes a positive routine that lifts overall happiness."
+      },
+      {
+        "type": "paragraph",
+        "text": "Match the office's dress code, erring slightly smarter on day one while staying comfortable. Aim to arrive about 15 minutes early rather than far too early."
+      },
+      {
+        "type": "paragraph",
+        "text": "Accept lunch invitations with colleagues to build personal connections and observe team personalities and work styles. Bring a few conversation starters in case the chat slows down."
+      },
+      {
+        "type": "paragraph",
+        "text": "Early on, reflect on your skills and define clear goals for the new position. Approach everything with an open mind, stay patient while learning current procedures, and wait before suggesting improvements."
+      }
+    ]
+  },
+  {
+    "id": "c16t4_football",
+    "section": 3,
+    "questionRange": [28, 40],
+    "title": "History of women's football in Britain",
+    "subtitle": "Structured study summary of women's football from the 1700s to 1971",
+    "instruction": "Read the text below and answer Questions 28–40.",
+    "pdfPage": 90,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Women's football in Britain dates back centuries. In 18th-century Scotland, single women played annual matches against married women, reportedly watched by bachelors hoping to judge prospective brides by their footballing skill."
+      },
+      {
+        "type": "paragraph",
+        "text": "By the late 1800s women formed formal clubs. Nettie J Honeyball founded the British Ladies' Football Club (BLFC) in 1895 under an alias to avoid publicising her identity. Lady Florence Dixie, an advocate for gender equality, became its president."
+      },
+      {
+        "type": "paragraph",
+        "text": "BLFC North vs South matches raised money for charity and drew decent crowds at first, though one newspaper predicted attendance would fade once novelty wore off. As men's football dominated and women still lacked voting rights, public attention waned until World War I."
+      },
+      {
+        "type": "paragraph",
+        "text": "In 1914, women replaced enlisted men in factories and began playing lunchtime football. Managers initially hesitated but soon saw matches lifted morale and productivity. In Preston, office worker Alfred Frankland spotted talented factory players and formed Dick, Kerr's Ladies, who drew 10,000 spectators on Christmas Day 1917."
+      },
+      {
+        "type": "paragraph",
+        "text": "By 1920 around 150 women's teams existed in England, and Dick, Kerr's Ladies attracted 53,000 fans to Goodison Park. Star player Lily Parr—tall, powerful left-footed—scored roughly 1,000 career goals, including 43 in her first season with the club."
+      },
+      {
+        "type": "paragraph",
+        "text": "Yet the Football Association (FA), worried women's crowds threatened men's Football League attendances, moved decisively. On 5 December 1921, it declared football unsuitable for females, banning clubs from hosting women's matches on FA grounds and barring FA members from serving as referees—effectively outlawing the women's game."
+      },
+      {
+        "type": "paragraph",
+        "text": "Without presenting proof, the FA claimed too little gate money went to charity and too much to expenses—a standard never applied to men's clubs. Players reacted with outrage, calling the decision outdated and pure prejudice against women."
+      },
+      {
+        "type": "paragraph",
+        "text": "Revival began slowly in 1966, and only pressure from UEFA forced the FA to lift its restrictions in 1971—after fifty years of lost progress."
+      }
+    ]
+  }
+]

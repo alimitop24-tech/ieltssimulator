@@ -1,0 +1,878 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net — default deny everything not explicitly matched
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isValidEmailKey(key) {
+      return key is string
+        && key.size() >= 3
+        && key.size() <= 200
+        && key.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    function userEmailLower() {
+      return request.auth.token.email is string ? request.auth.token.email.lower() : '';
+    }
+    function isBootstrappedAdmin() {
+      return isVerified() && userEmailLower() == 'alim.itop24@gmail.com';
+    }
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerified()
+          && exists(/databases/$(database)/documents/staffRoles/$(request.auth.uid))
+          && get(/databases/$(database)/documents/staffRoles/$(request.auth.uid)).data.role == 'admin');
+    }
+    function isExaminer() {
+      return isAdmin()
+        || (isVerified()
+          && exists(/databases/$(database)/documents/staffRoles/$(request.auth.uid))
+          && get(/databases/$(database)/documents/staffRoles/$(request.auth.uid)).data.role == 'examiner');
+    }
+    function isValidTestId(id) {
+      return id in ['test1', 'test2', 'test3', 'test4', 'c16t1', 'c16t2', 'c16t3', 'c16t4', 'c14t1', 'c14t2', 'c14t3', 'c14t4', 'c17t1', 'c17t2', 'c17t3', 'c17t4'];
+    }
+    function isValidCriterionScore(val) {
+      return val is number && val >= 0 && val <= 9;
+    }
+    function isValidTaskScore(score) {
+      return score is map
+        && score.keys().hasAll(['taskResponse', 'coherence', 'lexical', 'grammar', 'band', 'feedback'])
+        && score.keys().hasOnly(['taskResponse', 'coherence', 'lexical', 'grammar', 'band', 'feedback'])
+        && isValidCriterionScore(score.taskResponse)
+        && isValidCriterionScore(score.coherence)
+        && isValidCriterionScore(score.lexical)
+        && isValidCriterionScore(score.grammar)
+        && isValidCriterionScore(score.band)
+        && score.feedback is string && score.feedback.size() <= 4000;
+    }
+
+    // Validation blueprint: UserProfile
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'targetBand', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'targetBand', 'examDate', 'emailRemindersOptIn', 'role', 'status', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && data.targetBand is number && data.targetBand >= 4.0 && data.targetBand <= 9.0
+        && (!('examDate' in data) || (data.examDate is string && data.examDate.size() <= 32))
+        && (!('emailRemindersOptIn' in data) || data.emailRemindersOptIn is bool)
+        && (!('role' in data) || (data.role in ['user', 'admin']))
+        && (!('status' in data) || (data.status in ['active', 'disabled']))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHighlightsList(list) {
+      return list is list
+        && list.size() <= 200
+        && (list.size() == 0 || (
+          list[0] is map
+          && list[0].keys().hasAll(['id', 'passageId', 'blockId', 'start', 'end', 'text'])
+          && list[0].keys().hasOnly(['id', 'passageId', 'blockId', 'start', 'end', 'text'])
+          && list[0].id is string && list[0].id.size() <= 120
+          && list[0].passageId is string && list[0].passageId.size() <= 64
+          && list[0].blockId is string && list[0].blockId.size() <= 64
+          && list[0].start is number && list[0].start >= 0
+          && list[0].end is number && list[0].end >= 0
+          && list[0].text is string && list[0].text.size() <= 1000
+        ));
+    }
+
+    // Validation blueprint: AttemptRecord
+    function isValidAttempt(data, userId, attemptId) {
+      return data.keys().hasAll(['id', 'ownerId', 'testId', 'scope', 'mode', 'dateIso', 'overallBand', 'createdAt'])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'testId', 'scope', 'mode', 'dateIso', 'overallBand',
+          'listeningRaw', 'listeningBand', 'listeningTimeSec',
+          'readingRaw', 'readingBand', 'readingTimeSec',
+          'listeningAnswers', 'readingAnswers',
+          'writingTask1', 'writingTask2',
+          'readingHighlights',
+          'createdAt'
+        ])
+        && data.id is string && data.id == attemptId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && isValidTestId(data.testId)
+        && data.scope in ['full', 'listening', 'reading', 'writing']
+        && data.mode in ['exam', 'practice']
+        && data.dateIso is string && data.dateIso.size() <= 40
+        && data.overallBand is number && data.overallBand >= 0 && data.overallBand <= 9
+        && (!('listeningRaw' in data) || (data.listeningRaw is number && data.listeningRaw >= 0 && data.listeningRaw <= 40))
+        && (!('listeningBand' in data) || (data.listeningBand is number && data.listeningBand >= 0 && data.listeningBand <= 9))
+        && (!('listeningTimeSec' in data) || (data.listeningTimeSec is number && data.listeningTimeSec >= 0 && data.listeningTimeSec <= 86400))
+        && (!('readingRaw' in data) || (data.readingRaw is number && data.readingRaw >= 0 && data.readingRaw <= 40))
+        && (!('readingBand' in data) || (data.readingBand is number && data.readingBand >= 0 && data.readingBand <= 9))
+        && (!('readingTimeSec' in data) || (data.readingTimeSec is number && data.readingTimeSec >= 0 && data.readingTimeSec <= 86400))
+        && (!('listeningAnswers' in data) || (data.listeningAnswers is map && data.listeningAnswers.size() <= 45))
+        && (!('readingAnswers' in data) || (data.readingAnswers is map && data.readingAnswers.size() <= 45))
+        && (!('writingTask1' in data) || (data.writingTask1 is string && data.writingTask1.size() <= 15000))
+        && (!('writingTask2' in data) || (data.writingTask2 is string && data.writingTask2.size() <= 20000))
+        && (!('readingHighlights' in data) || isValidHighlightsList(data.readingHighlights))
+        && data.createdAt is timestamp;
+    }
+
+    // Validation blueprint: TestDraft
+    function isValidDraft(data, userId, testId) {
+      return data.keys().hasAll([
+          'testId', 'ownerId', 'listeningAnswers', 'readingAnswers',
+          'listeningFlags', 'readingFlags', 'readingNotes', 'readingHighlights',
+          'writingTask1', 'writingTask2', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'testId', 'ownerId', 'listeningAnswers', 'readingAnswers',
+          'listeningFlags', 'readingFlags', 'readingNotes', 'readingHighlights',
+          'writingTask1', 'writingTask2', 'updatedAt'
+        ])
+        && isValidTestId(data.testId) && data.testId == testId
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.listeningAnswers is map && data.listeningAnswers.size() <= 45
+        && data.readingAnswers is map && data.readingAnswers.size() <= 45
+        && data.listeningFlags is map && data.listeningFlags.size() <= 45
+        && data.readingFlags is map && data.readingFlags.size() <= 45
+        && data.readingNotes is string && data.readingNotes.size() <= 10000
+        && data.readingHighlights is list && data.readingHighlights.size() <= 200
+        && (data.readingHighlights.size() == 0 || data.readingHighlights[0] is map)
+        && data.writingTask1 is string && data.writingTask1.size() <= 15000
+        && data.writingTask2 is string && data.writingTask2.size() <= 20000
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: VocabularyItem
+    function isValidVocabularyItem(data, userId, wordId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'word', 'meaning', 'context',
+          'status', 'reviewCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'word', 'meaning', 'context',
+          'testId', 'passageTitle',
+          'status', 'reviewCount', 'lastReviewedAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == wordId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.word is string && data.word.size() >= 1 && data.word.size() <= 120
+        && data.meaning is string && data.meaning.size() <= 600
+        && data.context is string && data.context.size() <= 500
+        && (!('testId' in data) || isValidTestId(data.testId))
+        && (!('passageTitle' in data) || (data.passageTitle is string && data.passageTitle.size() <= 160))
+        && data.status in ['learning', 'mastered']
+        && data.reviewCount is number && data.reviewCount >= 0 && data.reviewCount <= 10000
+        && (!('lastReviewedAt' in data) || data.lastReviewedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuestionType(val) {
+      return val in [
+        'Table Completion',
+        'Note Completion',
+        'Sentence Completion',
+        'Multiple Choice',
+        'Map Labelling',
+        'Choose Two',
+        'Matching',
+        'True / False / Not Given',
+        'Matching Information',
+        'Matching Headings',
+        'Summary Completion'
+      ];
+    }
+
+    // Validation blueprint: DrillRecord
+    function isValidDrillRecord(data, userId, drillId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'drillKey', 'testId', 'module', 'part',
+          'questionType', 'sectionLabel', 'rawScore', 'totalQuestions',
+          'accuracyPct', 'timeSpentSeconds', 'timed', 'mode',
+          'completedAtIso', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'drillKey', 'testId', 'module', 'part',
+          'questionType', 'sectionLabel', 'rawScore', 'totalQuestions',
+          'accuracyPct', 'timeSpentSeconds', 'timed', 'mode',
+          'readingHighlights',
+          'completedAtIso', 'createdAt'
+        ])
+        && data.id is string && data.id == drillId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.drillKey is string && data.drillKey.size() >= 1 && data.drillKey.size() <= 120
+        && isValidTestId(data.testId)
+        && data.module in ['listening', 'reading']
+        && data.part is number && data.part >= 1 && data.part <= 4
+        && isValidQuestionType(data.questionType)
+        && data.sectionLabel is string && data.sectionLabel.size() >= 1 && data.sectionLabel.size() <= 160
+        && data.totalQuestions is number && data.totalQuestions >= 1 && data.totalQuestions <= 40
+        && data.rawScore is number && data.rawScore >= 0 && data.rawScore <= data.totalQuestions
+        && data.accuracyPct is number && data.accuracyPct >= 0 && data.accuracyPct <= 100
+        && data.timeSpentSeconds is number && data.timeSpentSeconds >= 0 && data.timeSpentSeconds <= 86400
+        && data.timed is bool
+        && data.mode in ['standard', 'retry_missed']
+        && (!('readingHighlights' in data) || isValidHighlightsList(data.readingHighlights))
+        && data.completedAtIso is string && data.completedAtIso.size() <= 40
+        && data.createdAt is timestamp;
+    }
+
+    // Validation blueprint: StudyPlanProgress
+    function isValidStudyPlanProgress(data, userId, planId) {
+      return data.keys().hasAll(['id', 'ownerId', 'planType', 'completedTasks', 'dayNotes', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'planType', 'completedTasks', 'dayNotes', 'weakestPart', 'day1Score', 'day6Score', 'updatedAt'])
+        && data.id is string && data.id == planId && isValidId(data.id) && data.id.size() <= 64
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.planType in ['listening_10_day', 'reading_10_day']
+        && data.completedTasks is map && data.completedTasks.size() <= 120
+        && data.dayNotes is map && data.dayNotes.size() <= 15
+        && (!('weakestPart' in data) || (data.weakestPart is number && data.weakestPart >= 1 && data.weakestPart <= 4))
+        && (!('day1Score' in data) || (data.day1Score is number && data.day1Score >= 0 && data.day1Score <= 40))
+        && (!('day6Score' in data) || (data.day6Score is number && data.day6Score >= 0 && data.day6Score <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: StaffRole
+    function isValidStaffRole(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'assignedBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'assignedBy', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.role in ['admin', 'examiner']
+        && data.assignedBy is string && data.assignedBy.size() >= 1 && data.assignedBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: RoleInvite
+    function isValidRoleInvite(data, emailKey) {
+      return data.keys().hasAll(['email', 'role', 'status', 'invitedBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'role', 'label', 'status', 'invitedBy', 'claimedByUid', 'createdAt', 'updatedAt'])
+        && data.email is string && data.email == emailKey && isValidEmailKey(data.email)
+        && data.role == 'examiner'
+        && (!('label' in data) || (data.label is string && data.label.size() <= 120))
+        && data.status in ['pending', 'accepted']
+        && data.invitedBy is string && data.invitedBy.size() >= 1 && data.invitedBy.size() <= 128
+        && (!('claimedByUid' in data) || (data.claimedByUid is string && isValidId(data.claimedByUid)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: EvaluationRecord (Writing now, Speaking ready)
+    function isValidEvaluation(data, evalId) {
+      return data.keys().hasAll([
+          'id', 'candidateId', 'candidateName', 'attemptId', 'testId',
+          'module', 'status', 'writingTask1', 'writingTask2',
+          'task1Words', 'task2Words', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'candidateId', 'candidateName', 'attemptId', 'testId',
+          'module', 'status', 'writingTask1', 'writingTask2',
+          'task1Words', 'task2Words',
+          'assignedExaminerId', 'assignedExaminerName',
+          'task1Score', 'task2Score', 'overallBand', 'overallComment',
+          'claimedAt', 'scoredAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == evalId && isValidId(data.id)
+        && data.candidateId is string && isValidId(data.candidateId)
+        && data.candidateName is string && data.candidateName.size() >= 1 && data.candidateName.size() <= 120
+        && data.attemptId is string && isValidId(data.attemptId)
+        && isValidTestId(data.testId)
+        && data.module in ['writing', 'speaking']
+        && data.status in ['submitted', 'claimed', 'scored']
+        && data.writingTask1 is string && data.writingTask1.size() <= 15000
+        && data.writingTask2 is string && data.writingTask2.size() <= 20000
+        && data.task1Words is number && data.task1Words >= 0 && data.task1Words <= 5000
+        && data.task2Words is number && data.task2Words >= 0 && data.task2Words <= 5000
+        && (!('assignedExaminerId' in data) || (data.assignedExaminerId is string && isValidId(data.assignedExaminerId)))
+        && (!('assignedExaminerName' in data) || (data.assignedExaminerName is string && data.assignedExaminerName.size() >= 1 && data.assignedExaminerName.size() <= 120))
+        && (!('task1Score' in data) || isValidTaskScore(data.task1Score))
+        && (!('task2Score' in data) || isValidTaskScore(data.task2Score))
+        && (!('overallBand' in data) || isValidCriterionScore(data.overallBand))
+        && (!('overallComment' in data) || (data.overallComment is string && data.overallComment.size() <= 4000))
+        && (!('claimedAt' in data) || data.claimedAt is timestamp)
+        && (!('scoredAt' in data) || data.scoredAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPaidTestId(id) {
+      return isValidTestId(id) && id != 'test1';
+    }
+
+    function isValidReferralCodeStr(code) {
+      return code is string && code.size() >= 6 && code.size() <= 12 && code.matches('^[A-Z0-9]{6,12}$');
+    }
+
+    function isValidReferralSlotId(slotId) {
+      return slotId in ['slot_1', 'slot_2', 'slot_3'];
+    }
+
+    // Validation blueprint: ReferralCode
+    function isValidReferralCode(data, code) {
+      return data.keys().hasAll(['code', 'ownerId', 'createdAt'])
+        && data.keys().hasOnly(['code', 'ownerId', 'createdAt'])
+        && isValidReferralCodeStr(data.code)
+        && data.code == code
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.createdAt is timestamp;
+    }
+
+    // Validation blueprint: ReferralCodeOwner
+    function isValidReferralCodeOwner(data, uid) {
+      return data.keys().hasAll(['uid', 'code', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'code', 'createdAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && isValidReferralCodeStr(data.code)
+        && data.createdAt is timestamp;
+    }
+
+    // Validation blueprint: ReferralRecord
+    function isValidReferral(data, friendUid) {
+      return data.keys().hasAll(['friendUid', 'referrerUid', 'referralCode', 'status', 'createdAt'])
+        && data.keys().hasOnly(['friendUid', 'referrerUid', 'referralCode', 'status', 'qualifyingAttemptId', 'createdAt', 'qualifiedAt'])
+        && data.friendUid is string && data.friendUid == friendUid && isValidId(data.friendUid)
+        && data.referrerUid is string && isValidId(data.referrerUid) && data.referrerUid != friendUid
+        && isValidReferralCodeStr(data.referralCode)
+        && data.status in ['pending', 'qualified']
+        && (!('qualifyingAttemptId' in data) || (data.qualifyingAttemptId is string && isValidId(data.qualifyingAttemptId)))
+        && data.createdAt is timestamp
+        && (!('qualifiedAt' in data) || data.qualifiedAt is timestamp);
+    }
+
+    // Validation blueprint: ReferralUnlock
+    function isValidReferralUnlock(data, userId, slotId) {
+      return data.keys().hasAll(['slotId', 'ownerId', 'testId', 'rewardType', 'friendUid', 'claimId', 'unlockedAt'])
+        && data.keys().hasOnly(['slotId', 'ownerId', 'testId', 'rewardType', 'friendUid', 'claimId', 'unlockedAt'])
+        && data.slotId is string && data.slotId == slotId && isValidReferralSlotId(data.slotId)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && isValidPaidTestId(data.testId)
+        && data.rewardType in ['referrer', 'friend']
+        && data.friendUid is string && isValidId(data.friendUid)
+        && data.claimId is string && isValidId(data.claimId)
+        && data.unlockedAt is timestamp;
+    }
+
+    // Validation blueprint: ReferralClaim
+    function isValidReferralClaim(data, claimId) {
+      return data.keys().hasAll(['claimId', 'userId', 'friendUid', 'rewardType', 'testId', 'slotId', 'claimedAt'])
+        && data.keys().hasOnly(['claimId', 'userId', 'friendUid', 'rewardType', 'testId', 'slotId', 'claimedAt'])
+        && data.claimId is string && data.claimId == claimId && isValidId(data.claimId)
+        && data.userId is string && isValidId(data.userId)
+        && data.friendUid is string && isValidId(data.friendUid)
+        && data.rewardType in ['referrer', 'friend']
+        && isValidPaidTestId(data.testId)
+        && isValidReferralSlotId(data.slotId)
+        && data.claimedAt is timestamp;
+    }
+
+    // Users collection — PII strictly isolated to owner
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isVerified()
+        && isValidUserProfile(incoming(), userId)
+        && !('role' in incoming())
+        && !('status' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isVerified()
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'targetBand', 'examDate', 'emailRemindersOptIn', 'updatedAt']);
+
+      // Profiles cannot be deleted directly by clients (prevents referral eligibility reset)
+      allow delete: if false;
+
+      // Attempts subcollection — owner-only historical exam records
+      match /attempts/{attemptId} {
+        allow get: if isValidId(userId) && isValidId(attemptId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(attemptId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidAttempt(incoming(), userId, attemptId)
+          && incoming().createdAt == request.time;
+
+        // Attempts are immutable historical records (create or delete only)
+        allow update: if false;
+
+        allow delete: if isValidId(userId)
+          && isValidId(attemptId)
+          && isVerified()
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // Drafts subcollection — strictly owner-only persistence for in-progress exams
+      match /drafts/{testId} {
+        allow get: if isValidId(userId) && isValidTestId(testId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidTestId(testId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidDraft(incoming(), userId, testId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidTestId(testId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidDraft(incoming(), userId, testId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().testId == existing().testId
+          && incoming().updatedAt == request.time;
+
+        allow delete: if isValidId(userId)
+          && isValidTestId(testId)
+          && isOwner(userId)
+          && isVerified()
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // Vocabulary Builder subcollection — strictly owner-only flashcards
+      match /vocabulary/{wordId} {
+        allow get: if isValidId(userId) && isValidId(wordId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(wordId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidVocabularyItem(incoming(), userId, wordId)
+          && incoming().reviewCount == 0
+          && !('lastReviewedAt' in incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(wordId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidVocabularyItem(incoming(), userId, wordId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action: Edit card text
+            incoming().diff(existing()).affectedKeys().hasOnly(['word', 'meaning', 'context', 'updatedAt'])
+            // Action: Record flashcard review / toggle mastery
+            || (
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewCount', 'lastReviewedAt', 'updatedAt'])
+              && (!('lastReviewedAt' in incoming()) || incoming().lastReviewedAt == request.time)
+            )
+            // Action: Add meaning while reviewing
+            || (
+              incoming().diff(existing()).affectedKeys().hasOnly(['meaning', 'status', 'reviewCount', 'lastReviewedAt', 'updatedAt'])
+              && (!('lastReviewedAt' in incoming()) || incoming().lastReviewedAt == request.time)
+            )
+          );
+
+        allow delete: if isValidId(userId)
+          && isValidId(wordId)
+          && isOwner(userId)
+          && isVerified()
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // Quick Practice Drills subcollection — strictly owner-only immutable drill history
+      match /drills/{drillId} {
+        allow get: if isValidId(userId) && isValidId(drillId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(drillId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidDrillRecord(incoming(), userId, drillId)
+          && incoming().createdAt == request.time;
+
+        // Completed drill history records are immutable (create or delete only)
+        allow update: if false;
+
+        allow delete: if isValidId(userId)
+          && isValidId(drillId)
+          && isOwner(userId)
+          && isVerified()
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // Structured Study Plans subcollection — strictly owner-only progress tracking
+      match /studyPlans/{planId} {
+        allow get: if isValidId(userId) && isValidId(planId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(planId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidStudyPlanProgress(incoming(), userId, planId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(planId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidStudyPlanProgress(incoming(), userId, planId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().planType == existing().planType
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['completedTasks', 'dayNotes', 'weakestPart', 'day1Score', 'day6Score', 'updatedAt']);
+
+        allow delete: if isValidId(userId)
+          && isValidId(planId)
+          && isOwner(userId)
+          && isVerified()
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // Referral Unlocks subcollection — owner-only, strictly capped at 3 slots (slot_1..slot_3)
+      match /referralUnlocks/{slotId} {
+        allow get: if isValidId(userId) && isValidReferralSlotId(slotId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidReferralSlotId(slotId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidReferralUnlock(incoming(), userId, slotId)
+          && incoming().unlockedAt == request.time
+          && existsAfter(/databases/$(database)/documents/referralClaims/$(incoming().claimId))
+          && getAfter(/databases/$(database)/documents/referralClaims/$(incoming().claimId)).data.userId == userId
+          && getAfter(/databases/$(database)/documents/referralClaims/$(incoming().claimId)).data.slotId == slotId
+          && getAfter(/databases/$(database)/documents/referralClaims/$(incoming().claimId)).data.testId == incoming().testId
+          && getAfter(/databases/$(database)/documents/referralClaims/$(incoming().claimId)).data.rewardType == incoming().rewardType
+          && getAfter(/databases/$(database)/documents/referralClaims/$(incoming().claimId)).data.friendUid == incoming().friendUid;
+
+        allow update, delete: if false;
+      }
+    }
+
+    // Authoritative staff role records (Admin & Examiner)
+    match /staffRoles/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(uid)
+        && isVerified()
+        && isValidStaffRole(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          // Admin directly creates a role record
+          isAdmin()
+          // Or verified user claims a matching pending invite atomically
+          || (
+            isOwner(uid)
+            && incoming().role == 'examiner'
+            && incoming().email.lower() == userEmailLower()
+            && exists(/databases/$(database)/documents/roleInvites/$(userEmailLower()))
+            && get(/databases/$(database)/documents/roleInvites/$(userEmailLower())).data.status == 'pending'
+            && get(/databases/$(database)/documents/roleInvites/$(userEmailLower())).data.role == 'examiner'
+            && getAfter(/databases/$(database)/documents/roleInvites/$(userEmailLower())).data.status == 'accepted'
+          )
+        );
+
+      allow update: if isValidId(uid)
+        && isAdmin()
+        && isValidStaffRole(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'assignedBy', 'updatedAt']);
+
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // Email-keyed examiner invitations managed by Admin
+    match /roleInvites/{emailKey} {
+      allow get: if isValidEmailKey(emailKey)
+        && (isAdmin() || (isVerified() && userEmailLower() == emailKey));
+      allow list: if isAdmin();
+
+      allow create: if isValidEmailKey(emailKey)
+        && isAdmin()
+        && isValidRoleInvite(incoming(), emailKey)
+        && incoming().status == 'pending'
+        && incoming().invitedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidEmailKey(emailKey)
+        && isValidRoleInvite(incoming(), emailKey)
+        && incoming().email == existing().email
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Admin edits label or resets status
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'status', 'invitedBy', 'claimedByUid', 'updatedAt']))
+          // Invited verified user accepts their own pending invite atomically with staffRoles creation
+          || (
+            isVerified()
+            && userEmailLower() == emailKey
+            && existing().status == 'pending'
+            && incoming().status == 'accepted'
+            && incoming().claimedByUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'claimedByUid', 'updatedAt'])
+            && getAfter(/databases/$(database)/documents/staffRoles/$(request.auth.uid)).data.role == 'examiner'
+          )
+        );
+
+      allow delete: if isValidEmailKey(emailKey) && isAdmin();
+    }
+
+    // Shared evaluation queue (Writing now, Speaking ready) — isolated from user PII
+    match /evaluations/{evalId} {
+      allow get: if isValidId(evalId)
+        && isSignedIn()
+        && resource != null
+        && (
+          existing().candidateId == request.auth.uid
+          || isAdmin()
+          || (isExaminer() && (existing().status == 'submitted' || existing().assignedExaminerId == request.auth.uid))
+        );
+
+      allow list: if isSignedIn()
+        && (
+          resource.data.candidateId == request.auth.uid
+          || isAdmin()
+          || (isExaminer() && (resource.data.status == 'submitted' || resource.data.assignedExaminerId == request.auth.uid))
+        );
+
+      allow create: if isValidId(evalId)
+        && isSignedIn()
+        && isValidEvaluation(incoming(), evalId)
+        && incoming().candidateId == request.auth.uid
+        && incoming().status == 'submitted'
+        && !('assignedExaminerId' in incoming())
+        && !('assignedExaminerName' in incoming())
+        && !('task1Score' in incoming())
+        && !('task2Score' in incoming())
+        && !('overallBand' in incoming())
+        && !('overallComment' in incoming())
+        && !('claimedAt' in incoming())
+        && !('scoredAt' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(evalId)
+        && isVerified()
+        && isValidEvaluation(incoming(), evalId)
+        && incoming().id == existing().id
+        && incoming().candidateId == existing().candidateId
+        && incoming().candidateName == existing().candidateName
+        && incoming().attemptId == existing().attemptId
+        && incoming().testId == existing().testId
+        && incoming().module == existing().module
+        && incoming().writingTask1 == existing().writingTask1
+        && incoming().writingTask2 == existing().writingTask2
+        && incoming().task1Words == existing().task1Words
+        && incoming().task2Words == existing().task2Words
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Examiner claims an unassigned submission (no self-grading for non-admins, allowed for admin testing)
+          (
+            isExaminer()
+            && (existing().candidateId != request.auth.uid || isAdmin())
+            && existing().status == 'submitted'
+            && incoming().status == 'claimed'
+            && incoming().assignedExaminerId == request.auth.uid
+            && incoming().claimedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'assignedExaminerId', 'assignedExaminerName', 'claimedAt', 'updatedAt'])
+          )
+          // Action: Candidate updates their own unclaimed submission text
+          || (
+            isVerified()
+            && existing().candidateId == request.auth.uid
+            && existing().status == 'submitted'
+            && incoming().status == 'submitted'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['writingTask1', 'writingTask2', 'task1Words', 'task2Words', 'updatedAt'])
+          )
+          // Action: Assigned examiner saves mid-grading rubric draft
+          || (
+            isExaminer()
+            && existing().status == 'claimed'
+            && existing().assignedExaminerId == request.auth.uid
+            && incoming().status == 'claimed'
+            && incoming().assignedExaminerId == existing().assignedExaminerId
+            && incoming().diff(existing()).affectedKeys().hasOnly(['task1Score', 'task2Score', 'overallBand', 'overallComment', 'updatedAt'])
+          )
+          // Action: Assigned examiner publishes final score (locks terminal state for non-admins)
+          || (
+            isExaminer()
+            && existing().status == 'claimed'
+            && existing().assignedExaminerId == request.auth.uid
+            && incoming().status == 'scored'
+            && incoming().assignedExaminerId == existing().assignedExaminerId
+            && incoming().scoredAt == request.time
+            && ('task1Score' in incoming())
+            && ('task2Score' in incoming())
+            && ('overallBand' in incoming())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'task1Score', 'task2Score', 'overallBand', 'overallComment', 'scoredAt', 'updatedAt'])
+          )
+          // Action: Assigned examiner releases claim back to shared queue
+          || (
+            isExaminer()
+            && existing().status == 'claimed'
+            && existing().assignedExaminerId == request.auth.uid
+            && incoming().status == 'submitted'
+            && !('assignedExaminerId' in incoming())
+            && !('assignedExaminerName' in incoming())
+            && !('claimedAt' in incoming())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'assignedExaminerId', 'assignedExaminerName', 'claimedAt', 'task1Score', 'task2Score', 'overallBand', 'overallComment', 'updatedAt'])
+          )
+          // Action: Admin override (claim/release/reassign/correct scoring without touching candidate essay)
+          || (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'assignedExaminerId', 'assignedExaminerName', 'claimedAt', 'scoredAt', 'task1Score', 'task2Score', 'overallBand', 'overallComment', 'updatedAt'])
+          )
+        );
+
+      // Candidates may withdraw their own unclaimed submission; Admins may delete any evaluation
+      allow delete: if isValidId(evalId)
+        && (
+          isAdmin()
+          || (isVerified() && existing().candidateId == request.auth.uid && existing().status == 'submitted')
+        );
+    }
+
+    // Immutable referral codes owned by verified users (strictly max 1 per user via referralCodeOwners)
+    match /referralCodes/{code} {
+      allow get: if isValidReferralCodeStr(code) && isVerified();
+      allow list: if isVerified() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isValidReferralCodeStr(code)
+        && isVerified()
+        && isValidReferralCode(incoming(), code)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/referralCodeOwners/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/referralCodeOwners/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/referralCodeOwners/$(request.auth.uid)).data.code == code;
+
+      allow update, delete: if false;
+    }
+
+    // Per-user sentinel enforcing at most one immutable referral code per account
+    match /referralCodeOwners/{uid} {
+      allow get: if isValidId(uid) && isOwner(uid);
+      allow list: if false;
+
+      allow create: if isValidId(uid)
+        && isOwner(uid)
+        && isVerified()
+        && isValidReferralCodeOwner(incoming(), uid)
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/referralCodes/$(incoming().code))
+        && getAfter(/databases/$(database)/documents/referralCodes/$(incoming().code)).data.ownerId == uid;
+
+      allow update, delete: if false;
+    }
+
+    // Invited friend referral lifecycle (1 referral per friend UID, qualified via Listening/Reading attempt)
+    match /referrals/{friendUid} {
+      allow get: if isValidId(friendUid)
+        && isSignedIn()
+        && (request.auth.uid == friendUid || (resource != null && existing().referrerUid == request.auth.uid));
+
+      allow list: if isSignedIn()
+        && (resource.data.referrerUid == request.auth.uid || resource.data.friendUid == request.auth.uid);
+
+      allow create: if isValidId(friendUid)
+        && isVerified()
+        && request.auth.uid == friendUid
+        && isValidReferral(incoming(), friendUid)
+        && incoming().status == 'pending'
+        && !('qualifyingAttemptId' in incoming())
+        && !('qualifiedAt' in incoming())
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/users/$(friendUid))
+        && exists(/databases/$(database)/documents/referralCodes/$(incoming().referralCode))
+        && get(/databases/$(database)/documents/referralCodes/$(incoming().referralCode)).data.ownerId == incoming().referrerUid;
+
+      allow update: if isValidId(friendUid)
+        && isVerified()
+        && request.auth.uid == friendUid
+        && isValidReferral(incoming(), friendUid)
+        && existing().status == 'pending'
+        && incoming().status == 'qualified'
+        && incoming().friendUid == existing().friendUid
+        && incoming().referrerUid == existing().referrerUid
+        && incoming().referralCode == existing().referralCode
+        && incoming().createdAt == existing().createdAt
+        && ('qualifyingAttemptId' in incoming())
+        && incoming().qualifiedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'qualifyingAttemptId', 'qualifiedAt'])
+        && exists(/databases/$(database)/documents/users/$(friendUid)/attempts/$(incoming().qualifyingAttemptId))
+        && get(/databases/$(database)/documents/users/$(friendUid)/attempts/$(incoming().qualifyingAttemptId)).data.scope in ['full', 'listening', 'reading'];
+
+      allow delete: if false;
+    }
+
+    // Single-use reward claim sentinels paired atomically with users/{userId}/referralUnlocks/{slotId}
+    match /referralClaims/{claimId} {
+      allow get: if isValidId(claimId)
+        && isSignedIn()
+        && resource != null
+        && existing().userId == request.auth.uid;
+
+      allow list: if false;
+
+      allow create: if isValidId(claimId)
+        && isVerified()
+        && isValidReferralClaim(incoming(), claimId)
+        && incoming().userId == request.auth.uid
+        && incoming().claimedAt == request.time
+        && exists(/databases/$(database)/documents/referrals/$(incoming().friendUid))
+        && get(/databases/$(database)/documents/referrals/$(incoming().friendUid)).data.status == 'qualified'
+        && (
+          (incoming().rewardType == 'referrer'
+            && claimId == 'ref_' + incoming().friendUid
+            && get(/databases/$(database)/documents/referrals/$(incoming().friendUid)).data.referrerUid == request.auth.uid)
+          || (incoming().rewardType == 'friend'
+            && claimId == 'welcome_' + incoming().friendUid
+            && incoming().friendUid == request.auth.uid)
+        )
+        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/referralUnlocks/$(incoming().slotId))
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/referralUnlocks/$(incoming().slotId)).data.claimId == claimId
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/referralUnlocks/$(incoming().slotId)).data.testId == incoming().testId;
+
+      allow update, delete: if false;
+    }
+  }
+}

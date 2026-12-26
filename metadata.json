@@ -1,0 +1,6 @@
+{
+  "name": "IELTS 15 Test 2 Simulator",
+  "description": "Computer-delivered IELTS General Training exam simulator built from Cambridge IELTS 15 Test 2 with timed Listening and Reading modules, interactive map labeling, text highlighting, and official band score conversion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

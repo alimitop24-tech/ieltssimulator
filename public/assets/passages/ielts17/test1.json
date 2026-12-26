@@ -1,0 +1,168 @@
+[
+  {
+    "id": "c17t1_singapore_arriving",
+    "section": 1,
+    "questionRange": [1, 5],
+    "title": "Arriving in Singapore by plane",
+    "subtitle": "Structured study summary of airport arrival procedures",
+    "instruction": "Read the text below and answer Questions 1–5.",
+    "pdfPage": 16,
+    "blocks": [
+      {
+        "type": "subheading_inline",
+        "title": "Baggage claim",
+        "text": "Flight information television screens on Level Two show which Baggage Claim Belt holds your luggage. Free trolleys stand near every belt, and airport porters assist on request—ask at the Information Desk if you need help carrying bags. Visit the Lost and Found Counter for missing or damaged luggage (such as a split suitcase)."
+      },
+      {
+        "type": "subheading_inline",
+        "title": "Customs clearance",
+        "text": "Walk through the Green Channel if you carry no controlled or prohibited items and remain within your Duty-Free Concession. Use the Red Channel whenever you have goods to declare or feel unsure whether you exceeded the allowance."
+      },
+      {
+        "type": "subheading_inline",
+        "title": "Hotel reservations",
+        "text": "Standard hotel bookings can be arranged at the Hotel Reservation Counter with a S$10.00 deposit deducted from your final hotel bill. Transit hotels are handled separately at the Reception Desk on Level Three."
+      }
+    ]
+  },
+  {
+    "id": "c17t1_singapore_gst",
+    "section": 1,
+    "questionRange": [6, 10],
+    "title": "Singapore Airport",
+    "subtitle": "Structured study summary on Goods and Services Tax (GST) relief",
+    "instruction": "Read the text below and answer Questions 6–10.",
+    "pdfPage": 18,
+    "blocks": [
+      {
+        "type": "subheading_inline",
+        "title": "Goods and Services Tax (GST) relief",
+        "text": "A 3% Goods and Services Tax (GST) applies to goods brought into Singapore, although visitors, returning citizens and permanent residents may qualify for GST relief under specific conditions."
+      },
+      {
+        "type": "subheading_inline",
+        "title": "Tax-free shopping",
+        "text": "Tourists and visitors may claim a refund at Customs of the 3% GST paid on purchases during their stay, provided they shop at outlets showing the 'Tax Free Shopping' logo, spend at least S$100 in a single store and S$300 or more overall, and collect a Global Refund Cheque at the shop."
+      },
+      {
+        "type": "paragraph",
+        "text": "Refunds are issued in cash, by bank cheque, or as a Changi Airport Shopping Voucher worth an extra 10%. An administration handling fee is deducted from the refunded GST."
+      }
+    ]
+  },
+  {
+    "id": "c17t1_orchard_road",
+    "section": 1,
+    "questionRange": [11, 14],
+    "title": "Singapore Guide",
+    "subtitle": "Structured study summary of a walk around the Orchard Road district",
+    "instruction": "Read the text below and answer Questions 11–14.",
+    "pdfPage": 20,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "The walking route starts across from Orchard MRT station at the Singapore Marriott Hotel, an eye-catching landmark with a Chinese-styled green roof and red pillars."
+      },
+      {
+        "type": "paragraph",
+        "text": "In 1958, entrepreneur C. K. Tang predicted the quiet site would flourish as shoppers from Tanglin passed through toward Raffles Place. Ignoring superstition over a nearby cemetery, he built his department store using roof tiles imported from China's Swatow province. When rebuilt in 1982 as today's superstore and tower hotel, the new Tang building kept its unique Chinese architecture."
+      },
+      {
+        "type": "paragraph",
+        "text": "Turning left from Tangs brings visitors to Lucky Plaza, an older mall famous for cosmetics, jewellery, leather goods and hi-fi gear where bargaining helps. Further down Orchard Road, Paragon Shopping Centre offers shops, restaurants, a Singapore Airlines Service Centre with computer terminals for self-booking, and life-sized sculptures outside by Taiwanese artist Sun Yu-li."
+      }
+    ]
+  },
+  {
+    "id": "c17t1_personal_cv",
+    "section": 2,
+    "questionRange": [15, 20],
+    "title": "Writing a personal CV that will attract employers",
+    "subtitle": "Structured study summary on standing out to recruiters",
+    "instruction": "Read the text below and answer Questions 15–20.",
+    "pdfPage": 22,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Every candidate has a distinct career background, yet most CVs rely on standard templates and dry job lists because applicants hesitate to let their real personality show."
+      },
+      {
+        "type": "paragraph",
+        "text": "Conforming to a uniform corporate image makes a CV seem dull, causing employers to skip right over it. Instead, job seekers should define their personal strengths by choosing clear words describing the qualities that make them succeed at work."
+      },
+      {
+        "type": "paragraph",
+        "text": "Evaluating oneself from other people's viewpoints helps highlight character positively—either with a professional CV writer or by asking a trusted colleague how they perceive your strengths."
+      },
+      {
+        "type": "paragraph",
+        "text": "Avoid overused recruitment clichés such as 'good communication' or 'organisational skills'. Thoughtful, original self-description gives recruiters something memorable to engage with."
+      }
+    ]
+  },
+  {
+    "id": "c17t1_organised_work",
+    "section": 2,
+    "questionRange": [21, 27],
+    "title": "The value of being organised at work",
+    "subtitle": "Structured study summary on workspace order and planning",
+    "instruction": "Read the text below and answer Questions 21–27.",
+    "pdfPage": 24,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Good workplace organisation sharpens thinking and helps businesspeople hit targets consistently while reducing wasted time and stress."
+      },
+      {
+        "type": "subheading_inline",
+        "title": "Organise your workspace",
+        "text": "Pare documents and stationery down to daily essentials, and display only one or two personal photos on your desk. Assign logical locations for supplies—for instance spare copy paper near the printer—and keep rarely used items out of immediate reach, returning everything after use."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sort active paperwork using trays or magazine files marked with clear labels like 'In', 'Out' or 'Current Projects'. Discard unnecessary files unless there is a tax or legal requirement to keep them, and never create a vague 'miscellaneous' folder."
+      },
+      {
+        "type": "subheading_inline",
+        "title": "Effective planning",
+        "text": "Consistent planning boosts focus and saves hours of execution. Spend 10 to 15 minutes near the end of each workday wrapping up loose ends and ordering key tasks for the next day, plus a weekly 60-to-90-minute session for broader research and strategic thinking."
+      }
+    ]
+  },
+  {
+    "id": "c17t1_mining_safety",
+    "section": 3,
+    "questionRange": [28, 40],
+    "title": "A significant development in mining safety",
+    "subtitle": "Structured study summary of sections A–E",
+    "instruction": "Read the text below and answer Questions 28–40.",
+    "pdfPage": 27,
+    "blocks": [
+      {
+        "type": "section",
+        "label": "A",
+        "text": "Coal was collected from surface deposits for millennia before European underground mines expanded from the 13th century onward. Shallow pits required candles and oil lamps, yet deeper digging introduced firedamp—explosive methane gas that detonated on contact with naked flames. A Belgian blast killed 99 miners in 1514, and deeper technology magnified this danger."
+      },
+      {
+        "type": "section",
+        "label": "B",
+        "text": "Dividing a single mine shaft into a fresh-air downcast and a foul-air upcast improved ventilation partly, while inventors sought flameless lighting. Early phosphorus from decaying fish skins proved toxic and self-igniting. Around 1750, a flint-and-iron wheel produced sparks thought too cool to ignite firedamp; however, it demanded continuous extra manpower, heavy maintenance, and still triggered explosions."
+      },
+      {
+        "type": "section",
+        "label": "C",
+        "text": "By 1810, fatal explosions became routine yet were widely tolerated as an unavoidable cost of coal mining, since largely illiterate miners relied on owners for wages. Following the 1812 Felling Colliery disaster that killed 92 men and boys in northern England, clergy, doctors and lawyers formed a safety society appealing to scientists for safer lighting."
+      },
+      {
+        "type": "section",
+        "label": "D",
+        "text": "Chemist Sir Humphrey Davy was approached in 1815 and unveiled his safety lamp—surrounding the flame in fine wire mesh too narrow to let fire ignite external firedamp—in November 1815, testing it in January 1816. Weeks earlier, engineer George Stephenson had independently demonstrated an identical-principle lamp, though delays in recognition meant it remained known as the 'Davy lamp'."
+      },
+      {
+        "type": "section",
+        "label": "E",
+        "text": "Credit for the original concept actually belonged to Dr William Reid Clanny, awarded a Royal Society of Arts silver medal in 1813. Although Clanny's first model was bulky, he openly shared improvements with fellow researchers; Stephenson acknowledged his debt and Davy visited Clanny in 1815 before finishing his own lamp, leaving Clanny an overlooked pioneer."
+      }
+    ]
+  }
+]

@@ -1,0 +1,201 @@
+[
+  {
+    "id": "c16t2_builder",
+    "section": 1,
+    "questionRange": [1, 7],
+    "title": "How to choose your builder",
+    "subtitle": "Structured study summary of guidance for homeowners",
+    "instruction": "Read the text below and answer Questions 1–7.",
+    "pdfPage": 38,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Building a new home requires careful preparation. Before approaching builders, set a detailed budget and settle on clear plans. Once you have a home design in mind, narrow your shortlist by verifying qualifications. In Australia, confirm the builder holds a residential building licence through the relevant state building authority."
+      },
+      {
+        "type": "paragraph",
+        "text": "You may also check membership in trade bodies like the Housing Industry Association (HIA) and look for awards. The HIA grants state and national awards, including a category recognising outstanding customer service."
+      },
+      {
+        "type": "paragraph",
+        "text": "Most experts recommend visiting display homes, which let you inspect workmanship closely. Large-scale major project builders typically provide display homes and can offer solid quality and value. Ask staff what is included in the sale price, and speak with other visitors about their impressions."
+      },
+      {
+        "type": "paragraph",
+        "text": "Never sign a building contract before reading and understanding every detail. Request a standard contract compliant with the Domestic Building Contracts Act to ensure fairness. Note that you have five business days after signing during which you may withdraw from the contract."
+      }
+    ]
+  },
+  {
+    "id": "c16t2_island",
+    "section": 1,
+    "questionRange": [8, 14],
+    "title": "Island adventure activities",
+    "subtitle": "Structured study summary of eight outdoor activity listings",
+    "instruction": "Read the text below and answer Questions 8–14.",
+    "pdfPage": 40,
+    "blocks": [
+      {
+        "type": "section",
+        "label": "A",
+        "title": "Rib riding",
+        "text": "Race across rough, choppy seas in a high-speed Rigid Inflatable Boat (RIB). Hold tight as the boat leaps over the wakes of massive cruise liners passing through one of the busiest shipping lanes on earth."
+      },
+      {
+        "type": "section",
+        "label": "B",
+        "title": "Horse riding",
+        "text": "Enjoy calm country lanes and quiet bridleways guided by experts. Even beginners quickly learn to ride comfortably."
+      },
+      {
+        "type": "section",
+        "label": "C",
+        "title": "Kayaking",
+        "text": "Paddle around an abandoned military fort sitting on a rocky sea outcrop, explore lively harbours, then return ashore for a hot shower and tea."
+      },
+      {
+        "type": "section",
+        "label": "D",
+        "title": "Cycling",
+        "text": "Push yourself on the tough hills of the Round the Island Cycle Route in the south, or choose an easier, gentler ride along traffic-free cycle tracks on old railway lines."
+      },
+      {
+        "type": "section",
+        "label": "E",
+        "title": "Segway riding",
+        "text": "Although leaning forward and back to steer these electric scooters sounds simple in theory, you actually need practice before mastering balance and gliding smoothly around the island."
+      },
+      {
+        "type": "section",
+        "label": "F",
+        "title": "Tree climbing",
+        "text": "Climb 25 metres into an oak tree canopy wearing a supplied rope and harness. Walk along narrow branches, swing between limbs, or rest in a treetop hammock admiring sweeping views from above."
+      },
+      {
+        "type": "section",
+        "label": "G",
+        "title": "Coasteering",
+        "text": "Climb coastal cliff rocks above crashing waves, dive through underwater caves and finish on a former smugglers' beach. Thrilling, though not meant to be done alone."
+      },
+      {
+        "type": "section",
+        "label": "H",
+        "title": "Mountain boarding",
+        "text": "Originally created as a summer alternative to winter board sports, mountain boarding matches snowboarding speed but brings harder falls. After some practice and a few bruises, riders master control."
+      }
+    ]
+  },
+  {
+    "id": "c16t2_barrington",
+    "section": 2,
+    "questionRange": [15, 20],
+    "title": "Barrington Music Service: Business and Development Manager",
+    "subtitle": "Structured study summary of a job description",
+    "instruction": "Read the text below and answer Questions 15–20.",
+    "pdfPage": 42,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Barrington Music Service runs music activities for young people across the area. It offers singing and instrumental tuition in schools, owns instruments parents can hire for lessons, organises events like festivals uniting local and visiting school choirs and soloists, and supports the Barrington Youth Orchestra."
+      },
+      {
+        "type": "paragraph",
+        "text": "The Service is recruiting a Business and Development Manager to oversee administration and maintain momentum for young musicians."
+      },
+      {
+        "type": "paragraph",
+        "text": "Key duties include managing administrative and financial systems within the annual £1m budget, leading marketing and income generation, expanding partnerships with schools and community groups, and spearheading fundraising. The post-holder will also strengthen a recent drive toward diversity by bringing more international instruments and musical styles into lessons."
+      },
+      {
+        "type": "paragraph",
+        "text": "The manager must keep activity records accurate and maintain an up-to-date database covering teachers, students and Service instruments."
+      },
+      {
+        "type": "paragraph",
+        "text": "Candidates need supervisory experience, team-motivation skills, non-specialist accounting knowledge, strong IT capability and excellent communication skills. Music-education experience is helpful though not mandatory."
+      }
+    ]
+  },
+  {
+    "id": "c16t2_health",
+    "section": 2,
+    "questionRange": [21, 27],
+    "title": "Health and safety in small businesses",
+    "subtitle": "Structured study summary of workplace safety issues",
+    "instruction": "Read the text below and answer Questions 21–27.",
+    "pdfPage": 44,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Workplace accident rates are almost 75% higher in small firms than large companies, partly because many small-business managers lack sufficient knowledge of health and safety matters."
+      },
+      {
+        "type": "paragraph",
+        "text": "Owners often blame bureaucracy, arguing that countless regulations—spanning tax, wages and safety—complicate their work."
+      },
+      {
+        "type": "paragraph",
+        "text": "Many simply do not fully understand their responsibilities because they are too busy to read manuals, hire consultants or attend seminars, and struggle to find clear guidance."
+      },
+      {
+        "type": "paragraph",
+        "text": "The Federation of Small Businesses urges inspectors to focus on education and compliance rather than pure enforcement—explaining key duties instead of overwhelming employers with stacks of irrelevant leaflets."
+      },
+      {
+        "type": "paragraph",
+        "text": "Conditions are improving. The Health and Safety Executive offers a free guide to essential laws. Every employer needs a health and safety policy statement, and firms with over five employees must put it in writing—setting out strategy, implementation, responsibility and review dates, ideally involving staff."
+      },
+      {
+        "type": "paragraph",
+        "text": "Risk assessment is the starting point. Businesses must train staff and inform others who need the details, including external contractors who often perform the riskiest tasks. Building safe habits helps smaller contractors bid for work with major companies."
+      },
+      {
+        "type": "paragraph",
+        "text": "Additional Executive guidance covers specific workplace challenges such as helping small employers manage work-related stress."
+      }
+    ]
+  },
+  {
+    "id": "c16t2_egypt",
+    "section": 3,
+    "questionRange": [28, 40],
+    "title": "Jobs in ancient Egypt",
+    "subtitle": "Structured study summary of labour and society in ancient Egypt",
+    "instruction": "Read the text below and answer Questions 28–40.",
+    "pdfPage": 46,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Entering ancient Egypt's higher professions required literacy as a scribe. Training took years of memorising hieroglyphic symbols and handwriting practice. Scribes documented daily affairs—from grain stores to tax records—supplying most surviving evidence about Egyptian life. Because the role carried prestige, mainly privileged boys trained as scribes, and artisans seldom secured school places for their sons."
+      },
+      {
+        "type": "paragraph",
+        "text": "Lower classes produced the goods and services sustaining elite life, ensuring abundant employment. Everyday necessities—bowls, brushes, laundry, clothes and papyrus sandals—all demanded hand labour, as did harvesting and turning papyrus into paper. Some tasks were dangerous: reed cutters along the Nile faced potentially deadly wildlife."
+      },
+      {
+        "type": "paragraph",
+        "text": "At the foundation stood farmers, who generally worked land they did not own in exchange for food, tools and housing. Though less glamorous than some occupations, they sustained the entire economy."
+      },
+      {
+        "type": "paragraph",
+        "text": "Medical records, letters, tomb inscriptions and art illustrate ordinary workers' routines and pride. Every trade mattered to the community—potters and amulet-makers were valued alongside scribes and pharmacists."
+      },
+      {
+        "type": "paragraph",
+        "text": "Contrary to the widespread myth that slaves built the pyramids, no evidence supports slave labour. Instead, Egyptian labourers built royal monuments either as paid workers or by contributing time through community service, with people from across society participating."
+      },
+      {
+        "type": "paragraph",
+        "text": "Quarry crews split stone from cliffs with swelling wooden wedges, then pushed blocks onto sleds that slid over shifting sand far better than wheeled carts. Skilled stonemasons shaped blocks using copper chisels and wooden mallets, while dedicated sharpeners constantly maintained dull blades."
+      },
+      {
+        "type": "paragraph",
+        "text": "During the annual Nile flood when farm fields lay underwater, tens of thousands of unskilled labourers—chiefly farmers—gathered for two months to drag quarried stone into position. Overseers divided men into hauling teams. Scribes painted tomb chambers while sculptors carved away surrounding stone."
+      },
+      {
+        "type": "paragraph",
+        "text": "Contributing to public projects reflected ma'at, the cultural ideal of harmony, balance and mutual care for the common good. Recognising how hard citizens laboured, the government staged annual festivals to express gratitude and grant time to rest."
+      }
+    ]
+  }
+]

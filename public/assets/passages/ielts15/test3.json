@@ -1,0 +1,188 @@
+[
+  {
+    "id": "c15t3_fashion",
+    "section": 1,
+    "questionRange": [1, 7],
+    "title": "Young Fashion Designer UK competition",
+    "subtitle": "Structured study summary of competition rules and judging details",
+    "instruction": "Read the text below and answer Questions 1–7.",
+    "pdfPage": 60,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Young Fashion Designer UK is a national competition designed to highlight outstanding coursework produced by students across the UK in textile design, product design and fashion."
+      },
+      {
+        "type": "paragraph",
+        "text": "Rather than creating an entirely new garment specifically for the event, entrants are expected to submit the coursework they are already developing for their studies. Adding extra material to existing coursework is optional and left to the student and teacher."
+      },
+      {
+        "type": "paragraph",
+        "text": "Students may enter on their own or via their school or college by following four steps: submit three A3 colour copies from a design folder showing initial design thoughts and close-up front and back photos of the completed garment; write your name and school on the reverse of each sheet; print and attach a signed registration form; and post the package to the Young Fashion Designer Centre."
+      },
+      {
+        "type": "paragraph",
+        "text": "Once entries close, the judging panel draws up a shortlist of students invited to the Finals—without stipulating a set quota of finalists—and notifies those selected. At the Finals, students bring the original pieces they submitted. Each finalist is allocated a table and tabletop cardboard display panels, and is free to arrange and decorate their stand as imaginatively as they wish. Although some finalists bring tablets or laptops showing extra slideshows or photographs, the organisers stress that additional images do not necessarily boost a student's chances of winning."
+      },
+      {
+        "type": "paragraph",
+        "text": "Judges inspect all work on display, examine supporting material, and discuss the projects with entrants before deliberating on the winners. Entrants are encouraged to take full advantage of having industry experts present by asking the judges questions, though there is no indication this affects results. Every category awards 1st, 2nd and 3rd prizes (a glass trophy and a donor prize), and judges may also grant extra special prizes whenever the quality of submitted work deserves recognition."
+      }
+    ]
+  },
+  {
+    "id": "c15t3_keyboards",
+    "section": 1,
+    "questionRange": [8, 14],
+    "title": "Which keyboard should you buy?",
+    "subtitle": "Structured study summary of six keyboard reviews (A–F)",
+    "instruction": "Read the text below and answer Questions 8–14.",
+    "pdfPage": 62,
+    "blocks": [
+      {
+        "type": "section",
+        "label": "A",
+        "title": "Logitech K120",
+        "text": "The Logitech K120 packs practical features into a budget-friendly package. It resists minor liquid spills via drainage channels, and although the styling is plain, its build feels sturdy. Considering its low cost, it represents strong value for money."
+      },
+      {
+        "type": "section",
+        "label": "B",
+        "title": "Cherry MX 3.0 Keyboard",
+        "text": "Compact and cleanly styled, the Cherry MX 3.0 offers a solid, durable chassis and registers keystrokes without needing full downward travel. Its key action is notably noisy, however, which may bother anyone looking for a quiet workspace."
+      },
+      {
+        "type": "section",
+        "label": "C",
+        "title": "Logitech K780",
+        "text": "Modern and compact, the Logitech K780 includes a built-in cradle designed to hold phones and tablets upright. Typing is quiet, and its round, generously spaced keys are quick to adapt to and accurate to press. Its main drawback for the price is missing backlighting."
+      },
+      {
+        "type": "section",
+        "label": "D",
+        "title": "Microsoft Sculpt Ergonomic",
+        "text": "With its unusual split and curved silhouette, the Sculpt supports the wrists and elevates the forearms into a neutral posture to prevent strain or injury during extended typing sessions. It looks unconventional at first, yet it works remarkably well."
+      },
+      {
+        "type": "section",
+        "label": "E",
+        "title": "Microsoft Universal Bluetooth Keyboard",
+        "text": "Designed for travel, this Bluetooth model folds neatly in half to slip into a pocket or small bag much like a bulky wallet. Keys are roomy (though its split spacebar needs brief adjustment), and one battery charge lasts up to three months."
+      },
+      {
+        "type": "section",
+        "label": "F",
+        "title": "Corsair Strafe RGB Keyboard",
+        "text": "Pricey and bold in appearance, Corsair's flagship keyboard brings programmable keys, vibrant backlighting and textured keycaps aimed squarely at PC gamers. Despite that entertainment focus, quiet switches make it equally practical for office work."
+      }
+    ]
+  },
+  {
+    "id": "c15t3_smallco",
+    "section": 2,
+    "questionRange": [15, 20],
+    "title": "Working for a small company may be better than you think",
+    "subtitle": "Structured study summary on career advantages in smaller firms",
+    "instruction": "Read the text below and answer Questions 15–20.",
+    "pdfPage": 64,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Surveys show most applicants aim for major corporations, yet joining a small or medium-sized firm brings genuine career perks that often go unnoticed."
+      },
+      {
+        "type": "paragraph",
+        "text": "In a compact workforce, newcomers fit in quickly and soon become familiar with colleagues and the departments they work alongside. Because teams sit close together and communicate openly, everyone stays informed and develops a clear sense of how their role supports the whole company."
+      },
+      {
+        "type": "paragraph",
+        "text": "Smaller employers typically offer broader day-to-day variety, letting staff step across different functions and uncover hidden abilities they did not realise they possessed. Trying new tasks can even point toward a fresh career path, while varied responsibilities keep work stimulating and motivating."
+      },
+      {
+        "type": "paragraph",
+        "text": "With fewer employees to compete against, initiative and strong teamwork stand out immediately to senior managers. Because your contribution is visible, management quickly notices your potential, and promotion often arrives sooner than in huge organisations."
+      },
+      {
+        "type": "paragraph",
+        "text": "Finally, well-run small companies tend to be far more flexible than large corporations, adapting rapidly when economic conditions shift—creating direct advantages for your own career growth."
+      }
+    ]
+  },
+  {
+    "id": "c15t3_newjob",
+    "section": 2,
+    "questionRange": [21, 27],
+    "title": "Starting a new job",
+    "subtitle": "Structured study summary of sections A–G",
+    "instruction": "Read the text below and answer Questions 21–27.",
+    "pdfPage": 66,
+    "blocks": [
+      {
+        "type": "section",
+        "label": "A",
+        "text": "Confirm your exact start time, location and reporting contact well in advance. If the commute is unfamiliar, make a trial journey before day one so you arrive calmly—typically for an initial briefing with your manager, where lateness leaves a poor impression. Dress smartly until you gauge office norms."
+      },
+      {
+        "type": "section",
+        "label": "B",
+        "text": "You ought to have a structured induction waiting when you arrive: an ID/security pass, guided tours of key departments, introductions to key stakeholders, and a colleague assigned to explain office logistics alongside the unwritten workplace culture everyone follows."
+      },
+      {
+        "type": "section",
+        "label": "C",
+        "text": "Entering a new workplace often feels overwhelming, leaving newcomers uncertain or confused. When unsettled, resist the urge to talk constantly about how your previous employer operated. Boasting about your old workplace signals arrogance and easily annoys new colleagues."
+      },
+      {
+        "type": "section",
+        "label": "D",
+        "text": "Every organisation revolves around a core product or service paid for by customers. Staff outside that core team exist in supporting roles to serve those producing it. Dividing functions cleanly this way makes clear why seeing the primary product or service firsthand matters so much."
+      },
+      {
+        "type": "section",
+        "label": "E",
+        "text": "During a spell at a television broadcaster, every new employee—regardless of department—was encouraged to visit a studio to watch programmes being filmed. New starters in any field should similarly arrange to observe their employer's core operation in action."
+      },
+      {
+        "type": "section",
+        "label": "F",
+        "text": "Avoid rushing to perform the role too quickly. Even though you were hired to deliver results, your real priority during the opening weeks is listening, observing and learning what the job genuinely entails rather than acting on assumptions."
+      },
+      {
+        "type": "section",
+        "label": "G",
+        "text": "Beginning a new post is a major life transition. Give your onboarding the care it deserves so the effort invested in interviews and selection pays lasting dividends."
+      }
+    ]
+  },
+  {
+    "id": "c15t3_animals",
+    "section": 3,
+    "questionRange": [28, 40],
+    "title": "How animals keep fit",
+    "subtitle": "Structured study summary of biological research on wildlife fitness vs human physiology",
+    "instruction": "Read the text below and answer Questions 28–40.",
+    "pdfPage": 68,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Human athletes would never attempt a 42-kilometre marathon without months of disciplined training—and even well-prepared runners find the race punishing. Yet consider the barnacle goose, which completes a demanding 3,000-kilometre migration every year. Rather than spending months exercising in advance, environmental physiologist Lewis Halsey notes that these geese mostly lounge on the water and eat heavily."
+      },
+      {
+        "type": "paragraph",
+        "text": "Biologists once assumed wildlife remained fit solely through active foraging and escaping predators, questioning whether serious training is truly needed across nature. Halsey doubts that assumption. Domestic cats spend most hours sleeping, yet still sprint explosively over short bursts. Likewise, black and brown bears emerge from months of hibernation with almost zero muscle loss despite lying immobile all winter. Barnacle geese go even further: simply resting and feeding builds stronger hearts and larger flight muscles ahead of a two-day oceanic crossing."
+      },
+      {
+        "type": "paragraph",
+        "text": "Biologically, physical fitness simply means the body has adapted to become stronger and more efficient. In bears, colder temperatures and scarce food appear to trigger molecular cues during hibernation, releasing protective compounds into the blood that circulate throughout the body and block muscle wasting. In barnacle geese, Halsey suggests shifts in ambient temperature act as an environmental signal priming muscle growth before migration—meaning warmer or cooler weather triggers extra strength. Other species respond to light cycles: physiological ecologist Chris Guglielmo found that exposing captive yellow-rumped warblers to altered daylight schedules alone enabled them to fly continuously for 10 hours in an experimental wind tunnel with no flight training."
+      },
+      {
+        "type": "paragraph",
+        "text": "Humans enjoy no such biological shortcut because evolutionary pressures forced us to link fitness tightly to exercise. Evolutionary biologist Daniel Lieberman explains that muscle tissue is metabolically costly: each kilogram burns roughly 10 to 15 kilocalories per day even while resting, so keeping muscle accounts for around 20 per cent of a person's baseline energy budget (since muscles make up roughly 40 per cent of body mass). Early humans evolved mechanisms to shed unnecessary muscle when food ran low and add it only when regular physical demand required it—a distinct evolutionary strategy from most animals."
+      },
+      {
+        "type": "paragraph",
+        "text": "Speed requirements also diverged. Most predators like cheetahs or prey like gazelles only need brief bursts of velocity rather than marathon endurance, whereas early hominins evolved to outlast quarry through slow, sustained long-distance running across African savannahs—an ability maintained today only if we keep training. Finally, exercise physiologist Ross Tucker observes that apart from bred racehorses and greyhounds, wild animals rarely push for peak speeds; barnacle geese only need to cross the Atlantic safely, leaving it unclear whether extra training would even make most animal species faster."
+      }
+    ]
+  }
+]

@@ -1,0 +1,926 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User settings and IELTS preparation preferences stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "User display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified email address (private to owner)."
+        },
+        "targetBand": {
+          "type": "number",
+          "description": "User's target overall IELTS band score (4.0 to 9.0)."
+        },
+        "examDate": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Optional planned exam date in YYYY-MM-DD format."
+        },
+        "emailRemindersOptIn": {
+          "type": "boolean",
+          "description": "Whether the user opted in to study reminder and score summary emails."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "targetBand", "createdAt", "updatedAt"]
+    },
+    "AttemptRecord": {
+      "title": "AttemptRecord",
+      "description": "Completed IELTS mock exam attempt summary owned by a single user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Attempt document identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "testId": {
+          "type": "string",
+          "enum": ["test1", "test2", "test3", "test4", "c16t1", "c16t2", "c16t3", "c16t4", "c14t1", "c14t2", "c14t3", "c14t4", "c17t1", "c17t2", "c17t3", "c17t4"],
+          "description": "Built-in IELTS test identifier."
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["full", "listening", "reading", "writing"],
+          "description": "Which module scope was attempted."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["exam", "practice"],
+          "description": "Timer mode used during the attempt."
+        },
+        "dateIso": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO date string when attempt was completed."
+        },
+        "overallBand": {
+          "type": "number",
+          "description": "Overall or module IELTS band score (0.0 to 9.0)."
+        },
+        "listeningRaw": {
+          "type": "number",
+          "description": "Listening raw score (0 to 40)."
+        },
+        "listeningBand": {
+          "type": "number",
+          "description": "Listening converted band score."
+        },
+        "listeningTimeSec": {
+          "type": "number",
+          "description": "Seconds spent on Listening."
+        },
+        "readingRaw": {
+          "type": "number",
+          "description": "Reading raw score (0 to 40)."
+        },
+        "readingBand": {
+          "type": "number",
+          "description": "Reading converted band score."
+        },
+        "readingTimeSec": {
+          "type": "number",
+          "description": "Seconds spent on Reading."
+        },
+        "listeningAnswers": {
+          "type": "object",
+          "description": "Map of question numbers to user answers for Listening."
+        },
+        "readingAnswers": {
+          "type": "object",
+          "description": "Map of question numbers to user answers for Reading."
+        },
+        "writingTask1": {
+          "type": "string",
+          "maxLength": 15000,
+          "description": "Saved Writing Task 1 response."
+        },
+        "writingTask2": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "Saved Writing Task 2 response."
+        },
+        "readingHighlights": {
+          "type": "array",
+          "description": "Saved Reading passage highlight ranges persisted upon exam submission for review."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "testId", "scope", "mode", "dateIso", "overallBand", "createdAt"]
+    },
+    "TestDraft": {
+      "title": "TestDraft",
+      "description": "In-progress IELTS exam draft answers, flags, highlights, notes, and writing text saved per user and test.",
+      "type": "object",
+      "properties": {
+        "testId": {
+          "type": "string",
+          "enum": ["test1", "test2", "test3", "test4", "c16t1", "c16t2", "c16t3", "c16t4", "c14t1", "c14t2", "c14t3", "c14t4", "c17t1", "c17t2", "c17t3", "c17t4"],
+          "description": "Built-in IELTS test identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the draft owner."
+        },
+        "listeningAnswers": {
+          "type": "object",
+          "description": "In-progress Listening answers keyed by question number string."
+        },
+        "readingAnswers": {
+          "type": "object",
+          "description": "In-progress Reading answers keyed by question number string."
+        },
+        "listeningFlags": {
+          "type": "object",
+          "description": "Flagged Listening question numbers."
+        },
+        "readingFlags": {
+          "type": "object",
+          "description": "Flagged Reading question numbers."
+        },
+        "readingNotes": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "Reading scratchpad notes."
+        },
+        "readingHighlights": {
+          "type": "array",
+          "description": "Saved Reading passage highlight ranges."
+        },
+        "writingTask1": {
+          "type": "string",
+          "maxLength": 15000,
+          "description": "In-progress Writing Task 1 draft."
+        },
+        "writingTask2": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "In-progress Writing Task 2 draft."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when draft was last updated."
+        }
+      },
+      "required": [
+        "testId",
+        "ownerId",
+        "listeningAnswers",
+        "readingAnswers",
+        "listeningFlags",
+        "readingFlags",
+        "readingNotes",
+        "readingHighlights",
+        "writingTask1",
+        "writingTask2",
+        "updatedAt"
+      ]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "Authoritative role record granting Admin or Examiner access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the staff member."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Normalized lowercase verified email address."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name shown on claimed and scored evaluations."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "examiner"],
+          "description": "Assigned staff role."
+        },
+        "assignedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the admin who granted or authorized this role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when role was activated."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when role was last updated."
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "RoleInvite": {
+      "title": "RoleInvite",
+      "description": "Pending or accepted email-based invitation allowing an Admin to assign Examiner access before or after sign-in.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Normalized lowercase Google email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["examiner"],
+          "description": "Invited staff role."
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional note or instructor name."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted"],
+          "description": "Invite activation state."
+        },
+        "invitedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the admin who created the invite."
+        },
+        "claimedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID that claimed this invite after verified Google sign-in."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when invite was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when invite was last updated."
+        }
+      },
+      "required": ["email", "role", "status", "invitedBy", "createdAt", "updatedAt"]
+    },
+    "EvaluationRecord": {
+      "title": "EvaluationRecord",
+      "description": "Shared examiner grading queue item for Writing (and future Speaking) submissions, isolated from private user PII.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Evaluation document identifier."
+        },
+        "candidateId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the candidate."
+        },
+        "candidateName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name shown to examiners (no email or PII)."
+        },
+        "attemptId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Source attempt identifier."
+        },
+        "testId": {
+          "type": "string",
+          "enum": ["test1", "test2", "test3", "test4", "c16t1", "c16t2", "c16t3", "c16t4", "c14t1", "c14t2", "c14t3", "c14t4", "c17t1", "c17t2", "c17t3", "c17t4"],
+          "description": "Built-in IELTS test identifier."
+        },
+        "module": {
+          "type": "string",
+          "enum": ["writing", "speaking"],
+          "description": "Subjective IELTS module submitted for examiner review."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "claimed", "scored"],
+          "description": "Workflow state for claim-and-score queue."
+        },
+        "writingTask1": {
+          "type": "string",
+          "maxLength": 15000,
+          "description": "Candidate Task 1 response snapshot (immutable after submit)."
+        },
+        "writingTask2": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "Candidate Task 2 response snapshot (immutable after submit)."
+        },
+        "task1Words": {
+          "type": "number",
+          "description": "Word count for Task 1."
+        },
+        "task2Words": {
+          "type": "number",
+          "description": "Word count for Task 2."
+        },
+        "assignedExaminerId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the examiner who claimed or scored this submission."
+        },
+        "assignedExaminerName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name of the examiner."
+        },
+        "task1Score": {
+          "type": "object",
+          "description": "Task 1 4-criteria rubric scores, computed band, and written feedback."
+        },
+        "task2Score": {
+          "type": "object",
+          "description": "Task 2 4-criteria rubric scores, computed band, and written feedback."
+        },
+        "overallBand": {
+          "type": "number",
+          "description": "Weighted overall Writing band ((T1 + 2*T2)/3 rounded to nearest 0.5)."
+        },
+        "overallComment": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Overall examiner summary feedback."
+        },
+        "claimedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when claimed."
+        },
+        "scoredAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when published as scored."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": [
+        "id",
+        "candidateId",
+        "candidateName",
+        "attemptId",
+        "testId",
+        "module",
+        "status",
+        "writingTask1",
+        "writingTask2",
+        "task1Words",
+        "task2Words",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VocabularyItem": {
+      "title": "VocabularyItem",
+      "description": "Saved IELTS vocabulary word or phrase collected from Reading highlights or added manually by the user for flashcard review.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Vocabulary document identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Saved word or short phrase."
+        },
+        "meaning": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Student definition, synonym, or study note."
+        },
+        "context": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Surrounding sentence snippet from the Reading or Listening section."
+        },
+        "testId": {
+          "type": "string",
+          "enum": ["test1", "test2", "test3", "test4", "c16t1", "c16t2", "c16t3", "c16t4", "c14t1", "c14t2", "c14t3", "c14t4", "c17t1", "c17t2", "c17t3", "c17t4"],
+          "description": "Source IELTS test identifier when saved from Reading or Listening."
+        },
+        "passageTitle": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Source Reading passage or Listening part title."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["learning", "mastered"],
+          "description": "Flashcard mastery status."
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "Total number of flashcard reviews completed."
+        },
+        "lastReviewedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the most recent flashcard review."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when word was saved."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when word was last updated."
+        }
+      },
+      "required": ["id", "ownerId", "word", "meaning", "context", "status", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "DrillRecord": {
+      "title": "DrillRecord",
+      "description": "Completed question-type Quick Practice Drill record stored separately from full-exam attempts so band trends remain accurate.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Drill record document identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "drillKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Deterministic identifier for the test, module, part, and question type drill set."
+        },
+        "testId": {
+          "type": "string",
+          "enum": ["test1", "test2", "test3", "test4", "c16t1", "c16t2", "c16t3", "c16t4", "c14t1", "c14t2", "c14t3", "c14t4", "c17t1", "c17t2", "c17t3", "c17t4"],
+          "description": "Source IELTS test identifier."
+        },
+        "module": {
+          "type": "string",
+          "enum": ["listening", "reading"],
+          "description": "Module practiced during the drill."
+        },
+        "part": {
+          "type": "number",
+          "description": "Listening part (1-4) or Reading section (1-3)."
+        },
+        "questionType": {
+          "type": "string",
+          "enum": [
+            "Table Completion",
+            "Note Completion",
+            "Sentence Completion",
+            "Multiple Choice",
+            "Map Labelling",
+            "Choose Two",
+            "Matching",
+            "True / False / Not Given",
+            "Matching Information",
+            "Matching Headings",
+            "Summary Completion"
+          ],
+          "description": "Focused IELTS question type category."
+        },
+        "sectionLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Passage or section title practiced."
+        },
+        "rawScore": {
+          "type": "number",
+          "description": "Correct answers scored in this drill (0 to totalQuestions)."
+        },
+        "totalQuestions": {
+          "type": "number",
+          "description": "Total questions in this drill (1 to 40)."
+        },
+        "accuracyPct": {
+          "type": "number",
+          "description": "Percentage accuracy rounded to integer (0 to 100)."
+        },
+        "timeSpentSeconds": {
+          "type": "number",
+          "description": "Seconds spent completing the drill (0 to 86400)."
+        },
+        "timed": {
+          "type": "boolean",
+          "description": "Whether the countdown timer was active."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["standard", "retry_missed"],
+          "description": "Standard drill run or retry of missed questions."
+        },
+        "readingHighlights": {
+          "type": "array",
+          "description": "Saved Reading passage highlight ranges persisted only when a drill is fully completed."
+        },
+        "completedAtIso": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO timestamp string when the drill finished."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "drillKey",
+        "testId",
+        "module",
+        "part",
+        "questionType",
+        "sectionLabel",
+        "rawScore",
+        "totalQuestions",
+        "accuracyPct",
+        "timeSpentSeconds",
+        "timed",
+        "mode",
+        "completedAtIso",
+        "createdAt"
+      ]
+    },
+    "ReferralCode": {
+      "title": "ReferralCode",
+      "description": "Immutable referral invite code owned by a verified user.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]{6,12}$",
+          "description": "Short uppercase alphanumeric referral code."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the referrer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["code", "ownerId", "createdAt"]
+    },
+    "ReferralCodeOwner": {
+      "title": "ReferralCodeOwner",
+      "description": "Per-user sentinel enforcing at most one immutable referral code per account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID owning the referral code."
+        },
+        "code": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]{6,12}$",
+          "description": "Single immutable referral code owned by this user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["uid", "code", "createdAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Tracks one referred friend from signup through completing their first Listening or Reading test.",
+      "type": "object",
+      "properties": {
+        "friendUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the invited friend (also the document ID)."
+        },
+        "referrerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the referrer."
+        },
+        "referralCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]{6,12}$",
+          "description": "Referral code used at signup."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "qualified"],
+          "description": "Turns qualified after the friend completes 1 Listening or Reading test."
+        },
+        "qualifyingAttemptId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Attempt ID proving the friend completed a Listening or Reading test."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when referral was claimed."
+        },
+        "qualifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when friend qualified."
+        }
+      },
+      "required": ["friendUid", "referrerUid", "referralCode", "status", "createdAt"]
+    },
+    "ReferralUnlock": {
+      "title": "ReferralUnlock",
+      "description": "Capped test unlock earned via referral (max 3 slots: slot_1, slot_2, slot_3).",
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "enum": ["slot_1", "slot_2", "slot_3"],
+          "description": "Deterministic unlock slot enforcing the maximum cap of 3."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user receiving the unlocked test."
+        },
+        "testId": {
+          "type": "string",
+          "enum": ["test2", "test3", "test4", "c16t1", "c16t2", "c16t3", "c16t4", "c14t1", "c14t2", "c14t3", "c14t4", "c17t1", "c17t2", "c17t3", "c17t4"],
+          "description": "Paid test identifier unlocked via referral."
+        },
+        "rewardType": {
+          "type": "string",
+          "enum": ["referrer", "friend"],
+          "description": "Whether unlocked as a referrer reward or friend welcome bonus."
+        },
+        "friendUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Qualified referred friend UID backing this unlock."
+        },
+        "claimId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Deterministic single-use claim ID (ref_<friendUid> or welcome_<friendUid>)."
+        },
+        "unlockedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when test was unlocked."
+        }
+      },
+      "required": ["slotId", "ownerId", "testId", "rewardType", "friendUid", "claimId", "unlockedAt"]
+    },
+    "ReferralClaim": {
+      "title": "ReferralClaim",
+      "description": "Immutable single-use redemption sentinel preventing duplicate reward claims for the same friend.",
+      "type": "object",
+      "properties": {
+        "claimId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Deterministic claim ID (ref_<friendUid> or welcome_<friendUid>)."
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID claiming the reward."
+        },
+        "friendUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Qualified referred friend UID."
+        },
+        "rewardType": {
+          "type": "string",
+          "enum": ["referrer", "friend"],
+          "description": "Referrer reward or friend welcome bonus."
+        },
+        "testId": {
+          "type": "string",
+          "enum": ["test2", "test3", "test4", "c16t1", "c16t2", "c16t3", "c16t4", "c14t1", "c14t2", "c14t3", "c14t4", "c17t1", "c17t2", "c17t3", "c17t4"],
+          "description": "Paid test unlocked with this claim."
+        },
+        "slotId": {
+          "type": "string",
+          "enum": ["slot_1", "slot_2", "slot_3"],
+          "description": "Target referral unlock slot."
+        },
+        "claimedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when reward was claimed."
+        }
+      },
+      "required": ["claimId", "userId", "friendUid", "rewardType", "testId", "slotId", "claimedAt"]
+    },
+    "StudyPlanProgress": {
+      "title": "StudyPlanProgress",
+      "description": "Per-user structured study plan progress tracking daily tasks, reflection notes, weak section selection, and benchmark scores.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Study plan document identifier (e.g. listening_10_day)."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the plan owner."
+        },
+        "planType": {
+          "type": "string",
+          "enum": ["listening_10_day", "reading_10_day"],
+          "description": "Study plan track identifier."
+        },
+        "completedTasks": {
+          "type": "object",
+          "description": "Map of task IDs to boolean completion state (max 120 keys)."
+        },
+        "dayNotes": {
+          "type": "object",
+          "description": "Map of day keys (day1..day10) to short error-analysis notes (max 15 keys, <= 1200 chars each)."
+        },
+        "weakestPart": {
+          "type": "number",
+          "description": "Selected weakest listening section (1 to 4) after Day 6 assessment."
+        },
+        "day1Score": {
+          "type": "number",
+          "description": "Optional Day 1 baseline raw listening score (0 to 40)."
+        },
+        "day6Score": {
+          "type": "number",
+          "description": "Optional Day 6 mid-plan raw listening score (0 to 40)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when plan progress was last saved."
+        }
+      },
+      "required": ["id", "ownerId", "planType", "completedTasks", "dayNotes", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and IELTS target band preferences (owner-only access)."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/AttemptRecord" },
+      "description": "Completed IELTS attempt records (owner-only create, read, and delete)."
+    },
+    "/users/{userId}/drafts/{testId}": {
+      "schema": { "$ref": "#/entities/TestDraft" },
+      "description": "User's in-progress IELTS drafts synced per test."
+    },
+    "/users/{userId}/vocabulary/{wordId}": {
+      "schema": { "$ref": "#/entities/VocabularyItem" },
+      "description": "Owner-only IELTS Vocabulary Builder flashcards saved from Reading highlights or manual entry."
+    },
+    "/users/{userId}/drills/{drillId}": {
+      "schema": { "$ref": "#/entities/DrillRecord" },
+      "description": "Owner-only completed Quick Practice Drill history records kept separate from full mock exam attempts."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlanProgress" },
+      "description": "Owner-only structured study plan progress (e.g. 10-Day Listening plan)."
+    },
+    "/users/{userId}/referralUnlocks/{slotId}": {
+      "schema": { "$ref": "#/entities/ReferralUnlock" },
+      "description": "Owner-only tests unlocked via referrals (capped at slot_1, slot_2, slot_3)."
+    },
+    "/referralCodes/{code}": {
+      "schema": { "$ref": "#/entities/ReferralCode" },
+      "description": "Immutable referral code lookup mapping short code to referrer UID."
+    },
+    "/referralCodeOwners/{uid}": {
+      "schema": { "$ref": "#/entities/ReferralCodeOwner" },
+      "description": "Owner-keyed sentinel guaranteeing at most one immutable referral code per verified user."
+    },
+    "/referrals/{friendUid}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "One referral record per invited friend UID tracking pending to qualified status."
+    },
+    "/referralClaims/{claimId}": {
+      "schema": { "$ref": "#/entities/ReferralClaim" },
+      "description": "Single-use reward claim lock paired atomically with user referralUnlocks."
+    },
+    "/staffRoles/{uid}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "Authoritative Admin and Examiner role records."
+    },
+    "/roleInvites/{emailKey}": {
+      "schema": { "$ref": "#/entities/RoleInvite" },
+      "description": "Email-keyed Examiner invitations claimable by verified Google users."
+    },
+    "/evaluations/{evalId}": {
+      "schema": { "$ref": "#/entities/EvaluationRecord" },
+      "description": "Shared Writing (and future Speaking) evaluation queue isolated from user PII."
+    }
+  }
+}
