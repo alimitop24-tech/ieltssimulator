@@ -5,13 +5,11 @@ import {
   ArrowLeft,
   ArrowRight,
   BookmarkPlus,
-  BookOpen,
   Check,
   CheckCircle2,
   Clock,
   Flag,
   HelpCircle,
-  ListChecks,
   Loader2,
   MinusCircle,
   Pause,
@@ -41,8 +39,8 @@ import {
   runLocalMistakeCheck,
 } from '../../services/drillAnalysisService';
 import { formatTime, normalizeAnswer } from '../../utils/scoring';
-import { PassagePane } from '../exam/PassagePane';
 import { LocalAudioPlayer } from '../exam/LocalAudioPlayer';
+import { PassagePane } from '../exam/PassagePane';
 import { StructuredBlocksView } from '../exam/StructuredExamRenderer';
 import { MinsterParkMap } from '../maps/MinsterParkMap';
 import { SelectionVocabBar } from '../vocabulary/SelectionVocabBar';
@@ -87,19 +85,12 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   const targetSeconds = drillSet.estimatedMinutes * 60;
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [flagged, setFlagged] = useState<Record<number, boolean>>({});
-  const [notes, setNotes] = useState('');
-  const [highlights, setHighlights] = useState<HighlightRange[]>([]);
   const [activeQuestion, setActiveQuestion] = useState<number>(drillSet.questionNumbers[0] ?? 1);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [paused, setPaused] = useState(false);
   const [instantCheck, setInstantCheck] = useState(false);
   const [submittedQuestions, setSubmittedQuestions] = useState<Record<number, boolean>>({});
   const [showExitConfirm, setShowExitConfirm] = useState(false);
-  const [mobilePane, setMobilePane] = useState<'source' | 'questions'>(
-    drillSet.module === 'reading' ? 'source' : 'questions'
-  );
-  const [splitPct, setSplitPct] = useState(52);
-  const [isDragging, setIsDragging] = useState(false);
   const [reviewData, setReviewData] = useState<{ result: ModuleResult; accuracyPct: number } | null>(null);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -110,8 +101,9 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   const [noteSaved, setNoteSaved] = useState(false);
   const [autoLoggedToPlan, setAutoLoggedToPlan] = useState(false);
   const [savedSpellingWords, setSavedSpellingWords] = useState<string[]>([]);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const readingDeckRef = useRef<HTMLDivElement>(null);
+  const [highlights, setHighlights] = useState<HighlightRange[]>([]);
+  const [notes, setNotes] = useState('');
+  const [mobileReadingTab, setMobileReadingTab] = useState<'passage' | 'questions'>('questions');
   const listeningContentRef = useRef<HTMLDivElement>(null);
   const submittedRef = useRef(false);
 
@@ -119,14 +111,11 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   useEffect(() => {
     setAnswers({});
     setFlagged({});
-    setNotes('');
-    setHighlights([]);
     setSubmittedQuestions({});
     setActiveQuestion(drillSet.questionNumbers[0] ?? 1);
     setElapsedSeconds(0);
     setPaused(false);
     setShowExitConfirm(false);
-    setMobilePane(drillSet.module === 'reading' ? 'source' : 'questions');
     setReviewData(null);
     setSaveState('idle');
     setSaveError(null);
@@ -137,26 +126,11 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
     setNoteSaved(false);
     setAutoLoggedToPlan(false);
     setSavedSpellingWords([]);
+    setHighlights([]);
+    setNotes('');
+    setMobileReadingTab('questions');
     submittedRef.current = false;
   }, [drillSet]);
-
-  // Split pane drag handling
-  useEffect(() => {
-    if (!isDragging) return;
-    const handleMove = (e: MouseEvent) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const pct = ((e.clientX - rect.left) / rect.width) * 100;
-      setSplitPct(Math.max(30, Math.min(70, pct)));
-    };
-    const handleUp = () => setIsDragging(false);
-    window.addEventListener('mousemove', handleMove);
-    window.addEventListener('mouseup', handleUp);
-    return () => {
-      window.removeEventListener('mousemove', handleMove);
-      window.removeEventListener('mouseup', handleUp);
-    };
-  }, [isDragging]);
 
   const answeredCount = useMemo(
     () =>
@@ -178,12 +152,9 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
       timeSpentSeconds: result.timeSpentSeconds,
       timed,
       mode,
-      ...(drillSet.module === 'reading' && highlights.length > 0
-        ? { readingHighlights: highlights }
-        : {}),
       completedAtIso: new Date().toISOString(),
     }),
-    [drillSet, highlights, mode, timed]
+    [drillSet, mode, timed]
   );
 
   const handleSubmit = useCallback(async () => {
@@ -457,9 +428,6 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
 
   const handleJumpToQuestion = (num: number) => {
     setActiveQuestion(num);
-    if (drillSet.module === 'reading') {
-      setMobilePane('questions');
-    }
     window.setTimeout(() => {
       const el = document.getElementById(`q-input-${num}`);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -481,7 +449,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   const partForRenderer = useMemo(
     () => ({
       part: drillSet.part,
-      label: `${drillSet.module === 'reading' ? 'Section' : 'Part'} ${drillSet.part}`,
+      label: drillSet.module === 'reading' ? `Section ${drillSet.part}` : `Part ${drillSet.part}`,
       title: drillSet.sectionLabel,
       questionRange: [
         drillSet.questionNumbers[0] ?? 1,
@@ -966,16 +934,6 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          {drillSet.module === 'reading' && (
-            <button
-              type="button"
-              onClick={() => setMobilePane('source')}
-              className="lg:hidden inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 text-xs font-semibold rounded-md border border-[#1e3a5f]/30 bg-sky-50 text-[#1e3a5f] dark:border-sky-500/40 dark:bg-sky-950/40 dark:text-sky-300 whitespace-nowrap"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              Read passage
-            </button>
-          )}
           <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer whitespace-nowrap shrink-0">
             <input
               type="checkbox"
@@ -1145,9 +1103,6 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
           onToggleFlag={handleToggleFlag}
           onBlurQuestion={handleBlurQuestion}
           onSubmitQuestion={handleSubmitQuestion}
-          onMobileReadPassage={
-            drillSet.module === 'reading' ? () => setMobilePane('source') : undefined
-          }
           hideHeader
         />
       )}
@@ -1155,13 +1110,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
   );
 
   return (
-    <div
-      className={`flex flex-col bg-slate-50 dark:bg-slate-950 ${
-        drillSet.module === 'reading'
-          ? 'fixed inset-0 z-50 h-dvh overflow-hidden'
-          : 'min-h-[calc(100vh-56px)]'
-      }`}
-    >
+    <div className="flex flex-col bg-slate-50 dark:bg-slate-950 min-h-[calc(100vh-56px)]">
       {/* Compact Drill Action Bar */}
       <div className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-3.5 sm:px-6 py-2.5 shrink-0">
         <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
@@ -1176,7 +1125,7 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
             </button>
             <div className="h-4 w-px bg-slate-200 dark:bg-slate-700 shrink-0" />
             <p className="sm:hidden text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-              {drillSet.shortTitle} · S{drillSet.part}
+              {drillSet.shortTitle} · P{drillSet.part}
             </p>
             <p className="hidden sm:block text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
               {drillSet.questionType} · {drillSet.shortTitle}
@@ -1242,47 +1191,36 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
 
       {/* Main Workspace */}
       {drillSet.module === 'reading' ? (
-        <div className="flex-1 flex flex-col min-h-0 overflow-hidden max-w-[1440px] w-full mx-auto">
-          {/* Mobile pane switcher */}
-          <div className="flex lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+        <div className="flex-1 flex flex-col min-h-0">
+          <div className="lg:hidden px-3.5 py-2 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={() => setMobilePane('source')}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] py-2.5 text-xs font-semibold border-b-2 transition-colors ${
-                mobilePane === 'source'
-                  ? 'border-[#1e3a5f] text-[#1e3a5f] bg-sky-50/60 dark:border-sky-400 dark:text-sky-400 dark:bg-sky-950/30'
-                  : 'border-transparent text-slate-500 dark:text-slate-400'
+              onClick={() => setMobileReadingTab('passage')}
+              className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+                mobileReadingTab === 'passage'
+                  ? 'bg-[#1e3a5f] text-white dark:bg-sky-500 dark:text-slate-950'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
               }`}
             >
-              <BookOpen className="w-3.5 h-3.5" />
               Passage
             </button>
             <button
               type="button"
-              onClick={() => setMobilePane('questions')}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] py-2.5 text-xs font-semibold border-b-2 transition-colors ${
-                mobilePane === 'questions'
-                  ? 'border-[#1e3a5f] text-[#1e3a5f] bg-sky-50/60 dark:border-sky-400 dark:text-sky-400 dark:bg-sky-950/30'
-                  : 'border-transparent text-slate-500 dark:text-slate-400'
+              onClick={() => setMobileReadingTab('questions')}
+              className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+                mobileReadingTab === 'questions'
+                  ? 'bg-[#1e3a5f] text-white dark:bg-sky-500 dark:text-slate-950'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
               }`}
             >
-              <ListChecks className="w-3.5 h-3.5" />
-              Questions ({drillSet.questionNumbers.length})
+              Questions ({answeredCount}/{drillSet.questionNumbers.length})
             </button>
           </div>
 
-          <div
-            ref={containerRef}
-            className={`flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden ${
-              isDragging ? 'select-none' : ''
-            }`}
-          >
-            <style>{`@media (min-width: 1024px) { [data-drill-split] { width: ${splitPct}%; } }`}</style>
-            {/* Left: Reading Passage with Highlight & Save Word */}
+          <div className="flex-1 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-120px)]">
             <div
-              data-drill-split
-              className={`flex-col min-h-0 min-w-0 lg:h-full overflow-hidden lg:border-r border-slate-200 dark:border-slate-800 lg:shrink-0 ${
-                mobilePane === 'source' ? 'flex flex-1 lg:flex-none' : 'hidden lg:flex'
+              className={`lg:col-span-6 lg:border-r border-slate-200 dark:border-slate-800 lg:flex flex-col lg:max-h-[calc(100vh-120px)] lg:sticky lg:top-[52px] ${
+                mobileReadingTab === 'passage' ? 'flex' : 'hidden'
               }`}
             >
               <PassagePane
@@ -1297,33 +1235,22 @@ export const DrillRunner: React.FC<DrillRunnerProps> = ({
                 onRemoveHighlight={(id) =>
                   setHighlights((prev) => prev.filter((item) => item.id !== id))
                 }
-                onClearPassageHighlights={(passageId) =>
-                  setHighlights((prev) => prev.filter((item) => item.passageId !== passageId))
+                onClearPassageHighlights={(pid) =>
+                  setHighlights((prev) => prev.filter((item) => item.passageId !== pid))
                 }
                 onSaveWord={onSaveWord}
               />
             </div>
 
-            {/* Drag divider on desktop */}
             <div
-              role="separator"
-              aria-orientation="vertical"
-              aria-label="Resize passage and questions panes"
-              onMouseDown={() => setIsDragging(true)}
-              className="hidden lg:block w-1.5 cursor-col-resize bg-slate-100 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-600 transition-colors shrink-0"
-            />
-
-            {/* Right: Filtered Question Deck */}
-            <div
-              ref={readingDeckRef}
-              data-drill-split-right
-              className={`flex-col flex-1 min-h-0 min-w-0 lg:h-full overflow-y-auto overscroll-contain exam-scroll px-3.5 sm:px-6 py-4 sm:py-6 pb-10 safe-pb bg-slate-50/70 dark:bg-slate-950 ${
-                mobilePane === 'questions' ? 'flex' : 'hidden lg:flex'
+              ref={listeningContentRef}
+              className={`lg:col-span-6 px-4 sm:px-6 py-6 space-y-6 bg-slate-50 dark:bg-slate-950 ${
+                mobileReadingTab === 'questions' ? 'block' : 'hidden lg:block'
               }`}
             >
               {questionDeck}
               <SelectionVocabBar
-                containerRef={readingDeckRef}
+                containerRef={listeningContentRef}
                 testId={drillSet.testId}
                 sourceLabel={`${drillSet.shortTitle} · Reading Section ${drillSet.part}`}
                 onSaveWord={onSaveWord}

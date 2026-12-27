@@ -1,0 +1,1156 @@
+{
+  "version": 1,
+  "testId": "test2",
+  "title": "Cambridge IELTS 15 General Training Reading Test 2",
+  "topicsSummary": "Harvey’s Storage · Local museums · Workplace health and safety considerations for plumbers · How to manage flexible working with your employees · Preventing the theft of turtle eggs",
+  "passages": [
+    {
+      "id": "s1_p1",
+      "section": 1,
+      "questionRange": [
+        1,
+        6
+      ],
+      "title": "Harvey’s Storage",
+      "instruction": "Read the text below and answer Questions 1–6.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Harvey’s Storage is a well-established independent company. We are centrally located in the city and provide excellent facilities for all your storage requirements."
+        },
+        {
+          "type": "paragraph",
+          "text": "We provide safe and secure units for both long- and short-term storage dependent on your needs. Our rates are competitive and tailored to your specific requirements and your choice of storage unit. Heavy-duty locks and keys are provided to all of our customers and included in the prices listed. You can hire the unit with the storage capacity you need, for the period of time that the storage is required, in a sound and secure environment, monitored by CCTV. With 24-hour access, customers can deliver and collect items when it is convenient to do so, unrestricted by business or office hours. Tarmac roadways allow customers to park cars and lorries immediately outside their units, minimising the effort required to collect or drop items off."
+        },
+        {
+          "type": "subheading_inline",
+          "title": "Household storage",
+          "text": "Self-storage is ideal for families or individuals with either a short- or long-term need to store their belongings. Some of our clients are de-cluttering, or they may be getting their property decorated, or planning to go abroad for a time."
+        },
+        {
+          "type": "subheading_inline",
+          "title": "Student storage",
+          "text": "You may be travelling or going home to see family and friends in the vacation, or need time to find a place to stay. You may want to store all your books and personal items, or just a few boxes or a musical instrument. We offer no-nonsense competitive pricing with flexible hire periods and with no hidden extras. We can provide you with short- or long-term affordable hire in a safe and secure environment. You are responsible for organising transport but we can also recommend local van and driver hire companies."
+        },
+        {
+          "type": "subheading_inline",
+          "title": "Business storage",
+          "text": "Free up your expensive retail space with affordable self-storage. We have three different business storage centres to choose from so you can choose the location that is most convenient for you."
+        }
+      ]
+    },
+    {
+      "id": "s1_p2",
+      "section": 1,
+      "questionRange": [
+        7,
+        14
+      ],
+      "title": "Local museums",
+      "instruction": "Read the text below and answer Questions 7–14.",
+      "blocks": [
+        {
+          "type": "section",
+          "label": "A",
+          "title": "Whittlesey Museum",
+          "text": "The museum is located in the Old Town Hall, which was originally built to house horse-drawn fire engines. It has eight rooms, and the exhibits cover topics such as archive photographs, costume, domestic life and local celebrities."
+        },
+        {
+          "type": "section",
+          "label": "B",
+          "title": "Octavia Hill’s Birthplace House",
+          "text": "Built in 1740, this is the birthplace of pioneer social reformer Octavia Hill, who was active in the late 19th and early 20th centuries in social housing and the arts, as well as in conservation issues. Visitors are taken on a guided tour and are then free to explore the gardens."
+        },
+        {
+          "type": "section",
+          "label": "C",
+          "title": "Chatteris Museum",
+          "text": "The old market town of Chatteris was largely rebuilt, after two serious fires in 1706 and 1864 destroyed many of the town’s ancient buildings. The museum’s exhibits illustrate traditional aspects of the life of local farmers as well as the railway boom of the 19th century. The museum has a touch-screen kiosk which contains over 9,000 historic photographs and texts, reproductions of which can be made on request."
+        },
+        {
+          "type": "section",
+          "label": "D",
+          "title": "March and District Museum",
+          "text": "Located in the middle of the market town of March, the museum is housed in a former school built in 1851. Its wide-ranging collections include reconstructions of an early 20th-century kitchen, sitting room and nursery. There is also an interesting display of historic cameras and radios, and a medal which was awarded to train driver Ben Gimbert for his bravery in preventing loss of life when a train full of explosives caught fire in 1944."
+        },
+        {
+          "type": "section",
+          "label": "E",
+          "title": "Wisbech and Fenland Museum",
+          "text": "This 19th-century gem holds collections from around the world including Ancient Egypt. Its library, which is open to the public on the first Saturday of each month, contains the manuscript of Great Expectations by the 19th-century novelist Charles Dickens, and the Research Room can be booked for researching local records."
+        }
+      ]
+    },
+    {
+      "id": "s2_p1",
+      "section": 2,
+      "questionRange": [
+        15,
+        20
+      ],
+      "title": "Workplace health and safety considerations for plumbers",
+      "instruction": "Read the text below and answer Questions 15–20.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Like many trades, plumbing can be a dangerous job. It is important to take all reasonably practicable measures to keep customers and yourself incident and injury free."
+        },
+        {
+          "type": "subheading",
+          "title": "Biohazard waste",
+          "text": "Plumbers regularly come into contact with biohazard waste. It’s the nature of the job, but that doesn’t mean you should be complacent about it. According to Safe Work Australia, communicable diseases from work-related exposures to biological hazards such as sewage have been estimated to cause 320,000 deaths across the globe each year. In addition to this, plumbers are regularly exposed to other biohazards such as mould, bacteria and algae. Don’t risk it – make sure appropriate protective clothing and equipment is used."
+        },
+        {
+          "type": "subheading",
+          "title": "Confined spaces",
+          "text": "Plumbers may spend much of their time working in confined spaces, where they are at risk from contaminants, including airborne gases, vapours and dusts, that may cause injury from fire or explosion. They may also be exposed to high concentrations of airborne contaminants that may be harmful to health. For example, one plumber was fined $220,000 after an employee suffered from carbon-monoxide poisoning. Another potential hazard for plumbers in confined spaces is that of drowning, if water sources are not adequately cut off."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Safe Work Australia confined spaces code of practice outlines the necessary steps and precautions for avoiding illness and injury."
+        },
+        {
+          "type": "subheading",
+          "title": "Electricity",
+          "text": "The Master Plumbers’ Association calls electricity ‘plumbing’s hidden killer’. Metal pipes are often conductive and so gloves which provide insulation should form part of a plumber’s tool kit, as should a plumbing voltage monitor and a volt tester. Gloves should be checked prior to every use and replaced every 12 to 14 months. Electrical equipment like bridging conductors should be regularly checked, with appropriate tags on the equipment to verify its safety. The project should be stopped immediately if there is any sign of electricity, so that the power can be disconnected by a qualified electrician prior to continuing work."
+        }
+      ]
+    },
+    {
+      "id": "s2_p2",
+      "section": 2,
+      "questionRange": [
+        21,
+        27
+      ],
+      "title": "How to manage flexible working with your employees",
+      "instruction": "Read the text below and answer Questions 21–27.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "There is no denying that flexible working has grown enormously in recent years. It does, however, require careful management."
+        },
+        {
+          "type": "paragraph",
+          "text": "When it comes to implementing flexible working one word is key: trust. All flexible workers should be trusted and given well-defined objectives from the start and their contribution should be assessed according to their output, as opposed to the time they spend on the job. It can be a big step to implement such a change in your business, so if you are slightly cautious then I recommend perhaps setting up an end-of-the-day review to see how much progress has been made. As all parties find their feet with the new set-up, this contact can slowly be reduced."
+        },
+        {
+          "type": "paragraph",
+          "text": "In my eyes, it is also vital that there is shared calendar access for everyone so that people can see where their colleagues are each day. This way if they need to catch up with someone they can plan when to do so. Technology now exists to enable employees to stay in touch with other members of staff and external partners. iMeet, for example, is a tool which allows all forms of collaboration for remote working, from video conferencing, live chat and file sharing to screen sharing. The new breed of worker is therefore fully equipped to work productively away from the office, and can still feel like they’re in the same room as others when necessary."
+        },
+        {
+          "type": "paragraph",
+          "text": "In my experience, employees are often more productive working at home as they can work the exact hours they want and do not have to cope with distraction caused by other employees. Being outside the confines of the office walls also appears to foster creativity. In addition, we find staff are more motivated as they have a better work-life balance. In terms of the business, we find this helps with top talent recruitment and staff retention, and a happy workforce is a more successful one."
+        }
+      ]
+    },
+    {
+      "id": "s3_p1",
+      "section": 3,
+      "questionRange": [
+        28,
+        40
+      ],
+      "title": "Preventing the theft of turtle eggs",
+      "subtitle": "Conservationists and law enforcement have struggled to prevent wildlife trafficking. But could some plastic eggs and GPS trackers change the game?",
+      "instruction": "Read the text on pages 47 and 48 and answer Questions 28–40.",
+      "blocks": [
+        {
+          "type": "section",
+          "label": "A",
+          "text": "Humans have been eating sea turtle eggs (and killing adult turtles for meat) for millennia. However, as human populations exploded and as sea turtles began to confront additional threats such as intensive fishing, beach development and climate change, sea turtle populations declined precipitously. Today, all but one of the world’s seven species of sea turtles are considered threatened according to the IUCN* Red List. And the one that’s not – the flatback turtle – is listed as data deficient, which means scientists simply don’t know how it’s doing."
+        },
+        {
+          "type": "section",
+          "label": "B",
+          "text": "One major problem is that every year millions of sea turtle eggs are illegally taken by poachers for sale on the black market. The situation is particularly serious in Nicaragua, in Central America, which is home to four sea turtle species.\n\nKim Williams-Guillen, who works for conservation body Paso Pacifico, described the poaching of sea turtle nests on the beaches of Nicaragua as ‘uncontrolled, unregulated, extensive and contested’. Even the best-protected beaches are plundered to some extent and it’s not uncommon to see poachers digging up nests just meters from tourists watching sea turtles laying their clutch at night, she said. This poaching becomes particularly frenzied during the arribadas – mass laying events where thousands of turtles nest on the same beach for a single night in a biological strategy to overwhelm natural predators."
+        },
+        {
+          "type": "section",
+          "label": "C",
+          "text": "‘Even with armed guards, the numbers of poachers overwhelm military personnel by ten or twenty to one,’ Williams-Guillen said. ‘Although many poachers are locals with limited resources, during these arribadas there are influxes of gangs of poachers from larger cities outside local communities. These are not just local poor people without other options.’\n\nBut to protect the country’s sea turtles, Williams-Guillen said conservationists shouldn’t just depend on catching low-level operators. ‘If one poacher decides to stop, another one will just step into his place … we need to know more about the middlemen and people higher up in the distribution chain,’ she said."
+        },
+        {
+          "type": "section",
+          "label": "D",
+          "text": "Paso Pacifico’s solution is the creation of high-tech sea turtle eggs: fake eggs convincingly crafted to look like the real thing, but which contain GPS tracking devices. These have the potential to reveal the destination markets for trafficked sea turtle eggs.\n\nMaking convincing sea turtle eggs is not easy, and Paso Pacifico is still working on perfecting a prototype. In particular, it’s proving quite problematic to create the right texture, since sea turtle eggs are not covered in a hard shell like those of birds, but are quite flexible.\n\nSo Paso Pacifico brought in Lauren Wilde, a special effects artist in the US, to create a convincing outer shell. First, Wilde had to get her hands on the real thing. Since it’s illegal to send sea turtle eggs over the border, Wilde is using land turtle eggs from California. ‘It was really eye opening and important for me to feel these eggs and how the shell bends a little,’ she said.\n\nTo get the GPS device inside the shell, Paso Pacifico is using 3D printers to make a plastic ball which will then have a GPS transmitter fitted inside. This will take the place of the embryo inside the shell. Lastly the fake shells will be sealed with silicone, waterproofing them."
+        },
+        {
+          "type": "section",
+          "label": "E",
+          "text": "Sea turtles on average lay around 100 eggs in a nest, and once the fake eggs are finished they will be slipped in with the real ones. Williams-Guillen said it might even be possible to deliver fake eggs into nests while poachers are at work. Wary of tourists, poachers will often back off if strangers come near and then return when they have gone. ‘It would be pretty easy to drop an egg in the dark into a nest they have been digging up,’ she said.\n\nOnce the poacher picks up the fake egg along with the real ones, conservationists and law enforcement agents will be able to track them. Experts believe most of the stolen eggs eventually make their way out of Nicaragua, possibly to El Salvador or Guatemala. However, there is also growing concern that sea turtle eggs from Central America are actually heading to the USA, from where they are sold on to other countries around the world."
+        },
+        {
+          "type": "section",
+          "label": "F",
+          "text": "To date, Paso Pacifico has yet to put a single fake egg in a nest. But Williams-Guillen said she isn’t too concerned that publicity for their scheme will result in poachers looking for the eggs. ‘The vast majority of the poaching is happening at night, so already it is hard to tell [the eggs] apart, and at this point, poachers and middlemen are not closely inspecting eggs, but rather shoving them into a sack as quickly as possible.’\n\nOf course, poachers will eventually become aware of the prospect of fake eggs among the real ones – especially when customers try to bite into an egg and break their teeth on the GPS transmitter instead. So, Paso Pacifico plans to do a massive deployment of as many fakes as possible to gather a lot of data before poachers get wise.\n\nKnowing where the eggs go will allow conservationists and law enforcement agents to focus their resources on the right places – whether it be through awareness-building campaigns or crackdowns on illegal sellers. And eventually Paso Pacifico hopes to share the technology with interested parties around the world."
+        },
+        {
+          "type": "footnote",
+          "text": "* IUCN: International Union for Conservation of Nature"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "part": 1,
+      "label": "Section 1",
+      "title": "Questions 1–14",
+      "questionRange": [
+        1,
+        14
+      ],
+      "blocks": [
+        {
+          "type": "tfng",
+          "title": "Questions 1–6",
+          "instruction": "Do the following statements agree with the information given in the text on page 38?\nIn boxes 1–6 on your answer sheet, write\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this",
+          "note": "TRUE / FALSE / NOT GIVEN",
+          "items": [
+            {
+              "q": 1,
+              "statement": "There is an extra charge for locks and keys."
+            },
+            {
+              "q": 2,
+              "statement": "It is possible to arrange to share a storage unit with someone else."
+            },
+            {
+              "q": 3,
+              "statement": "You can pick up your property from the storage unit during the night-time."
+            },
+            {
+              "q": 4,
+              "statement": "You can drive your vehicle right next to your storage unit."
+            },
+            {
+              "q": 5,
+              "statement": "Students’ possessions can only be stored during vacation periods."
+            },
+            {
+              "q": 6,
+              "statement": "The storage company will collect and deliver students’ property."
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "title": "Questions 7–14",
+          "instruction": "Look at the five descriptions of museums, A–E, in one area of England, on page 40.\nFor which museum are the following statements true?\nWrite the correct letter, A–E, in boxes 7–14 on your answer sheet.\nNB You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "label": "A Whittlesey Museum"
+            },
+            {
+              "key": "B",
+              "label": "B Octavia Hill’s Birthplace House"
+            },
+            {
+              "key": "C",
+              "label": "C Chatteris Museum"
+            },
+            {
+              "key": "D",
+              "label": "D March and District Museum"
+            },
+            {
+              "key": "E",
+              "label": "E Wisbech and Fenland Museum"
+            }
+          ],
+          "items": [
+            {
+              "q": 7,
+              "label": "There are exhibits related to the history of agriculture in the region."
+            },
+            {
+              "q": 8,
+              "label": "Equipment for putting out fires used to be kept in this building."
+            },
+            {
+              "q": 9,
+              "label": "You can find information on the rise of one type of transport."
+            },
+            {
+              "q": 10,
+              "label": "There are things to see both inside and outside."
+            },
+            {
+              "q": 11,
+              "label": "It is possible to obtain copies of old pictures and documents."
+            },
+            {
+              "q": 12,
+              "label": "On certain days you can see an original work by a writer of fiction."
+            },
+            {
+              "q": 13,
+              "label": "Someone who was interested in environmental matters lived here for a time."
+            },
+            {
+              "q": 14,
+              "label": "This museum has an exhibit related to a heroic achievement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "label": "Section 2",
+      "title": "Questions 15–27",
+      "questionRange": [
+        15,
+        27
+      ],
+      "blocks": [
+        {
+          "type": "notes",
+          "title": "Questions 15–20",
+          "instruction": "Complete the table below.\nChoose ONE WORD ONLY from the text for each answer.\nWrite your answers in boxes 15–20 on your answer sheet.",
+          "sections": [
+            {
+              "heading": "Biohazard",
+              "items": [
+                [
+                  "Examples: ",
+                  {
+                    "q": 15,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  ", mould, bacteria, algae — Risks involved: can lead to disease and death — Necessary action: use protective clothing and equipment"
+                ]
+              ]
+            },
+            {
+              "heading": "Confined spaces",
+              "items": [
+                [
+                  "Examples: contaminants e.g. gases, vapours and dusts — Risks involved: injury from fire or explosion — Necessary action: follow Safe Work code of practice"
+                ],
+                [
+                  "Examples: high concentrations of harmful airborne contaminants e.g. carbon monoxide — Risks involved: ",
+                  {
+                    "q": 16,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " — Necessary action: follow Safe Work code of practice"
+                ],
+                [
+                  "Examples: water — Risks involved: ",
+                  {
+                    "q": 17,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " — Necessary action: cut off water sources"
+                ]
+              ]
+            },
+            {
+              "heading": "Electricity",
+              "items": [
+                [
+                  "Examples: metal pipes which are conductive — Risks involved: death from electrocution — Necessary action: use insulated ",
+                  {
+                    "q": 18,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " and appropriate equipment"
+                ],
+                [
+                  "Necessary action: ensure equipment has ",
+                  {
+                    "q": 19,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " on to show it is safe"
+                ],
+                [
+                  "Necessary action: make sure electricity has been ",
+                  {
+                    "q": 20,
+                    "placeholder": "One word",
+                    "width": "md"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "notes",
+          "title": "Questions 21–27",
+          "instruction": "Complete the notes below.\nChoose ONE WORD ONLY from the text for each answer.\nWrite your answers in boxes 21–27 on your answer sheet.",
+          "sections": [
+            {
+              "heading": "Flexible working — How to organise flexible working",
+              "items": [
+                [
+                  "trust your employees"
+                ],
+                [
+                  "provide them with clear ",
+                  {
+                    "q": 21,
+                    "placeholder": "One word",
+                    "width": "md"
+                  }
+                ],
+                [
+                  "base measurements of performance on their output"
+                ],
+                [
+                  "initially, have a ",
+                  {
+                    "q": 22,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " of progress each day"
+                ],
+                [
+                  "make sure a ",
+                  {
+                    "q": 23,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " is accessible to give details of colleague locations"
+                ],
+                [
+                  "use a program such as iMeet to encourage different types of ",
+                  {
+                    "q": 24,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " between workers"
+                ]
+              ]
+            },
+            {
+              "heading": "Benefits of flexibility",
+              "items": [
+                [
+                  "greater productivity"
+                ],
+                [
+                  "less ",
+                  {
+                    "q": 25,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " from colleagues"
+                ],
+                [
+                  "increase in ",
+                  {
+                    "q": 26,
+                    "placeholder": "One word",
+                    "width": "md"
+                  }
+                ],
+                [
+                  "more motivated staff"
+                ],
+                [
+                  "greater success for the company with staff recruitment and ",
+                  {
+                    "q": 27,
+                    "placeholder": "One word",
+                    "width": "md"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "label": "Section 3",
+      "title": "Questions 28–40",
+      "questionRange": [
+        28,
+        40
+      ],
+      "blocks": [
+        {
+          "type": "match",
+          "title": "Questions 28–33",
+          "instruction": "The text on pages 47 and 48 has six sections, A–F.\nChoose the correct heading for each section from the list of headings below.\nWrite the correct number, i–vii, in boxes 28–33 on your answer sheet.\nList of Headings",
+          "options": [
+            {
+              "key": "i",
+              "label": "i Developing an item that appears true to life"
+            },
+            {
+              "key": "ii",
+              "label": "ii Extending the project to other endangered species"
+            },
+            {
+              "key": "iii",
+              "label": "iii A short but intensive investigation with longer-term follow-up"
+            },
+            {
+              "key": "iv",
+              "label": "iv Problems facing sea turtles at a global level"
+            },
+            {
+              "key": "v",
+              "label": "v Collection of eggs and their possible onward routes"
+            },
+            {
+              "key": "vi",
+              "label": "vi Intensive and large-scale poaching in one location"
+            },
+            {
+              "key": "vii",
+              "label": "vii Why catching the poachers may not solve the problem"
+            }
+          ],
+          "items": [
+            {
+              "q": 28,
+              "label": "Section A"
+            },
+            {
+              "q": 29,
+              "label": "Section B"
+            },
+            {
+              "q": 30,
+              "label": "Section C"
+            },
+            {
+              "q": 31,
+              "label": "Section D"
+            },
+            {
+              "q": 32,
+              "label": "Section E"
+            },
+            {
+              "q": 33,
+              "label": "Section F"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "title": "Questions 34–37",
+          "instruction": "Choose the correct letter, A, B, C or D.\nWrite the correct letter in boxes 34–37 on your answer sheet.",
+          "questions": [
+            {
+              "q": 34,
+              "prompt": "What does the writer suggest about the flatback turtle?",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "It could be as severely threatened as other turtles."
+                },
+                {
+                  "key": "B",
+                  "label": "It has been neglected by scientists in the past."
+                },
+                {
+                  "key": "C",
+                  "label": "It is in less danger than some other species."
+                },
+                {
+                  "key": "D",
+                  "label": "It should be removed from the IUCN Red List."
+                }
+              ]
+            },
+            {
+              "q": 35,
+              "prompt": "Williams-Guillen says that the poaching of sea turtle eggs in Nicaragua",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "is mainly carried out by local people."
+                },
+                {
+                  "key": "B",
+                  "label": "may be encouraged by the presence of tourists."
+                },
+                {
+                  "key": "C",
+                  "label": "sometimes has a highly organised structure."
+                },
+                {
+                  "key": "D",
+                  "label": "can only be controlled by the use of armed guards."
+                }
+              ]
+            },
+            {
+              "q": 36,
+              "prompt": "In Section E, Williams-Guillen says that one way to encourage poachers to take the fake eggs is to",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "make fake nests and put the eggs into them."
+                },
+                {
+                  "key": "B",
+                  "label": "put them in nests with just a few real eggs."
+                },
+                {
+                  "key": "C",
+                  "label": "distract the poachers after the fake eggs have been put in the nests."
+                },
+                {
+                  "key": "D",
+                  "label": "put them in nests that the poachers have started to dig up."
+                }
+              ]
+            },
+            {
+              "q": 37,
+              "prompt": "It is planned to use a large number of fake eggs at the beginning because",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "some of the fake eggs may be missed by the poachers."
+                },
+                {
+                  "key": "B",
+                  "label": "it may not be possible to continue the project indefinitely."
+                },
+                {
+                  "key": "C",
+                  "label": "some eggs may be hidden in the sand."
+                },
+                {
+                  "key": "D",
+                  "label": "it may not be feasible to fund long-term research."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "summary",
+          "title": "Questions 38–40",
+          "instruction": "Complete the summary below.\nChoose ONE WORD ONLY from the text for each answer.\nWrite your answers in boxes 38–40 on your answer sheet.",
+          "paragraphs": [
+            [
+              "Making convincing sea turtle eggs"
+            ],
+            [
+              "One difficulty in creating a fake sea turtle egg is to get the appropriate texture for the shell. Unlike a bird’s egg, a turtle’s egg has a shell which is ",
+              {
+                "q": 38,
+                "width": "md"
+              },
+              ". Lauren Wilde has studied eggs from Californian turtles that live on ",
+              {
+                "q": 39,
+                "width": "md"
+              },
+              " to create a realistic reproduction of the shell. A GPS device will then be placed inside a ",
+              {
+                "q": 40,
+                "width": "md"
+              },
+              " in the fake shell. Finally, silicone will be applied to the shell to make it waterproof."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "There is an extra charge for locks and keys.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 2,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "It is possible to arrange to share a storage unit with someone else.",
+      "acceptedAnswers": [
+        "not given"
+      ],
+      "displayAnswer": "NOT GIVEN",
+      "explanation": ""
+    },
+    {
+      "number": 3,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "You can pick up your property from the storage unit during the night-time.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 4,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "You can drive your vehicle right next to your storage unit.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 5,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Students’ possessions can only be stored during vacation periods.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 6,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "The storage company will collect and deliver students’ property.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 7,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "There are exhibits related to the history of agriculture in the region.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 8,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "Equipment for putting out fires used to be kept in this building.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 9,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "You can find information on the rise of one type of transport.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 10,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "There are things to see both inside and outside.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 11,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "It is possible to obtain copies of old pictures and documents.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 12,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "On certain days you can see an original work by a writer of fiction.",
+      "acceptedAnswers": [
+        "e"
+      ],
+      "displayAnswer": "E",
+      "explanation": ""
+    },
+    {
+      "number": 13,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "Someone who was interested in environmental matters lived here for a time.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 14,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "This museum has an exhibit related to a heroic achievement.",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 15,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Table Completion",
+      "prompt": "Biohazard — Examples: ____, mould, bacteria, algae",
+      "acceptedAnswers": [
+        "sewage"
+      ],
+      "displayAnswer": "sewage",
+      "explanation": ""
+    },
+    {
+      "number": 16,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Table Completion",
+      "prompt": "Confined spaces — Examples: high concentrations of harmful airborne contaminants e.g. carbon monoxide — Risks involved: ____",
+      "acceptedAnswers": [
+        "poisoning"
+      ],
+      "displayAnswer": "poisoning",
+      "explanation": ""
+    },
+    {
+      "number": 17,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Table Completion",
+      "prompt": "Confined spaces — Examples: water — Risks involved: ____",
+      "acceptedAnswers": [
+        "drowning"
+      ],
+      "displayAnswer": "drowning",
+      "explanation": ""
+    },
+    {
+      "number": 18,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Table Completion",
+      "prompt": "Electricity — Necessary action: use insulated ____ and appropriate equipment",
+      "acceptedAnswers": [
+        "gloves"
+      ],
+      "displayAnswer": "gloves",
+      "explanation": ""
+    },
+    {
+      "number": 19,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Table Completion",
+      "prompt": "Electricity — Necessary action: ensure equipment has ____ on to show it is safe",
+      "acceptedAnswers": [
+        "tags"
+      ],
+      "displayAnswer": "tags",
+      "explanation": ""
+    },
+    {
+      "number": 20,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Table Completion",
+      "prompt": "Electricity — Necessary action: make sure electricity has been ____",
+      "acceptedAnswers": [
+        "disconnected"
+      ],
+      "displayAnswer": "disconnected",
+      "explanation": ""
+    },
+    {
+      "number": 21,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "provide them with clear ____",
+      "acceptedAnswers": [
+        "objectives"
+      ],
+      "displayAnswer": "objectives",
+      "explanation": ""
+    },
+    {
+      "number": 22,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "initially, have a ____ of progress each day",
+      "acceptedAnswers": [
+        "review"
+      ],
+      "displayAnswer": "review",
+      "explanation": ""
+    },
+    {
+      "number": 23,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "make sure a ____ is accessible to give details of colleague locations",
+      "acceptedAnswers": [
+        "calendar"
+      ],
+      "displayAnswer": "calendar",
+      "explanation": ""
+    },
+    {
+      "number": 24,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "use a program such as iMeet to encourage different types of ____ between workers",
+      "acceptedAnswers": [
+        "collaboration"
+      ],
+      "displayAnswer": "collaboration",
+      "explanation": ""
+    },
+    {
+      "number": 25,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "less ____ from colleagues",
+      "acceptedAnswers": [
+        "distraction"
+      ],
+      "displayAnswer": "distraction",
+      "explanation": ""
+    },
+    {
+      "number": 26,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "increase in ____",
+      "acceptedAnswers": [
+        "creativity"
+      ],
+      "displayAnswer": "creativity",
+      "explanation": ""
+    },
+    {
+      "number": 27,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "greater success for the company with staff recruitment and ____",
+      "acceptedAnswers": [
+        "retention"
+      ],
+      "displayAnswer": "retention",
+      "explanation": ""
+    },
+    {
+      "number": 28,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section A",
+      "acceptedAnswers": [
+        "iv"
+      ],
+      "displayAnswer": "iv",
+      "explanation": ""
+    },
+    {
+      "number": 29,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section B",
+      "acceptedAnswers": [
+        "vi"
+      ],
+      "displayAnswer": "vi",
+      "explanation": ""
+    },
+    {
+      "number": 30,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section C",
+      "acceptedAnswers": [
+        "vii"
+      ],
+      "displayAnswer": "vii",
+      "explanation": ""
+    },
+    {
+      "number": 31,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section D",
+      "acceptedAnswers": [
+        "i"
+      ],
+      "displayAnswer": "i",
+      "explanation": ""
+    },
+    {
+      "number": 32,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section E",
+      "acceptedAnswers": [
+        "v"
+      ],
+      "displayAnswer": "v",
+      "explanation": ""
+    },
+    {
+      "number": 33,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section F",
+      "acceptedAnswers": [
+        "iii"
+      ],
+      "displayAnswer": "iii",
+      "explanation": ""
+    },
+    {
+      "number": 34,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "What does the writer suggest about the flatback turtle?",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 35,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "Williams-Guillen says that the poaching of sea turtle eggs in Nicaragua",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 36,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "In Section E, Williams-Guillen says that one way to encourage poachers to take the fake eggs is to",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 37,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "It is planned to use a large number of fake eggs at the beginning because",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 38,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "Unlike a bird’s egg, a turtle’s egg has a shell which is ____.",
+      "acceptedAnswers": [
+        "flexible"
+      ],
+      "displayAnswer": "flexible",
+      "explanation": ""
+    },
+    {
+      "number": 39,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "Lauren Wilde has studied eggs from Californian turtles that live on ____ to create a realistic reproduction of the shell.",
+      "acceptedAnswers": [
+        "land"
+      ],
+      "displayAnswer": "land",
+      "explanation": ""
+    },
+    {
+      "number": 40,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "A GPS device will then be placed inside a ____ in the fake shell.",
+      "acceptedAnswers": [
+        "ball"
+      ],
+      "displayAnswer": "ball",
+      "explanation": ""
+    }
+  ]
+}

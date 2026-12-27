@@ -1,0 +1,1205 @@
+{
+  "version": 1,
+  "testId": "c14t3",
+  "title": "Cambridge IELTS 14 General Training Reading Test 3",
+  "topicsSummary": "Your guide to entertainment in Westhaven · DO YOU HAVE A MUSIC PROJECT IN MIND THAT MIGHT BENEFIT FROM FUNDING? · Guide to employees on workplace monitoring · International Experience Canada: application process · RESEARCH ON IMPROVING AGRICULTURAL YIELDS IN AFRICA",
+  "passages": [
+    {
+      "id": "s1_p1",
+      "section": 1,
+      "questionRange": [
+        1,
+        7
+      ],
+      "title": "Your guide to entertainment in Westhaven",
+      "instruction": "Read the text below and answer Questions 1–7.",
+      "blocks": [
+        {
+          "type": "section",
+          "label": "A",
+          "title": "TRAX INDOOR KARTING CENTRE",
+          "text": "Experience the fun and thrills of indoor racing driving in our mini open-topped karts. No experience necessary. Individuals and groups welcome. Refreshments available in new burger bar. Spectators welcome.\n\nAll drivers must meet the minimum height requirement of 5 feet (1.52 m), and participate at their own risk.\n\nOpen: all year daily 10 am to 6 pm (later times by appointment) except Christmas Eve, Christmas Day, Boxing Day and New Year's Day\n\nCharges: from £11 per person"
+        },
+        {
+          "type": "section",
+          "label": "B",
+          "title": "WESTHAVEN LIFEBOAT MUSEUM",
+          "text": "The Westhaven Lifeboat Museum is an exciting display illustrating over 150 years of courage – photos with texts of epic rescues, models of lifeboats and video displays. Try our hands-on simulator – take charge of a daring rescue on a stormy sea. Ideal for school groups! A must for all ages. Souvenir shop. No charge for admission but donations welcome.\n\nOpen: 25th March to 26th October, 10 am to 5 pm\n27th October to 2nd January, 10 am to 4 pm"
+        },
+        {
+          "type": "section",
+          "label": "C",
+          "title": "STAR LEISURE CENTRE",
+          "text": "Exciting leisure complex with four pools, wave machine, two thrilling flumes, bubble pool, fitness suite, special programme for under-fives, organised holiday activities and much, much more!\n\nOpen: all year daily\n\nCharges: Check our website at www.starleisure.co.uk for current rates."
+        },
+        {
+          "type": "section",
+          "label": "D",
+          "title": "LLOYD'S LANES",
+          "text": "20 fully computerised ten-pin bowling lanes, amusement area, fast food area, large-screen Sky TV – Lloyd's Lanes is ideal for a whole fun day out!\n\nOpen: ten-pin bowling daily, 10 am till late – 7 days a week\n\nCharges: Monday to Friday 10 am to 6 pm: non-members £3.50; members £2.50\nother times: non-members £4.50; members £3.75\nappropriate footgear essential to protect bowling surfaces\nshoe hire £1.00 at all times"
+        },
+        {
+          "type": "section",
+          "label": "E",
+          "title": "WESTHAVEN GOLF CLUB",
+          "text": "Beautiful lakeside course; a pleasant, manageable walk through nine challenging holes. 24-bay driving range, suitable in rain, wind or sun; three golf professionals can give affordable coaching. Restaurant: good food served all day. Visitors welcome.\n\nOpen: all year from 7.30 am to 10 pm\n\nCharges: 9 holes £10; 18 holes £15"
+        }
+      ]
+    },
+    {
+      "id": "s1_p2",
+      "section": 1,
+      "questionRange": [
+        8,
+        14
+      ],
+      "title": "DO YOU HAVE A MUSIC PROJECT IN MIND THAT MIGHT BENEFIT FROM FUNDING?",
+      "instruction": "Read the text below and answer Questions 8–14.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Music is wonderfully therapeutic! This is recognised by The Dosoco Foundation, which supports local projects that use music for social good."
+        },
+        {
+          "type": "paragraph",
+          "text": "The next round of Dosoco grant funding will shortly be open for applications. Grants are available from £700 to £1,000 (for organisations) and up to £300 (for individuals) in the areas of music education (e.g. working with a talented music student with either physical, social or learning disabilities), music access (e.g. a music club for groups that might struggle to start something on their own), music innovation (e.g. using an electronic device such as Raspberry Pi to help disabled people make music) and music therapy (e.g. an idea for using music to support positive mental health)."
+        },
+        {
+          "type": "subheading",
+          "title": "Case study",
+          "text": "Dosoco recently awarded a grant to Alexia Sloane, a young composer with sight loss, to enable her to attend the sound-and-music summer-school composition course at the Purcell School. Alexia has since gained a place as a composer with the National Youth Orchestra of Great Britain – the first blind composer to be appointed – and has also been awarded the title of Young Composer of the Year. She was the first female composer ever to receive this honour in its ten-year history."
+        },
+        {
+          "type": "paragraph",
+          "text": "Organisations, families and individuals can apply by completing a simple form. Dosoco can contribute up to 50% towards project costs. Projects must be locally based and must be new ideas for using music to make a positive impact on people's lives where help is really needed."
+        },
+        {
+          "type": "paragraph",
+          "text": "For more information please visit www.thedosocofoundation.org"
+        }
+      ]
+    },
+    {
+      "id": "s2_p1",
+      "section": 2,
+      "questionRange": [
+        15,
+        21
+      ],
+      "title": "Guide to employees on workplace monitoring",
+      "instruction": "Read the text below and answer Questions 15–21.",
+      "blocks": [
+        {
+          "type": "subheading",
+          "title": "What is workplace monitoring?",
+          "text": "Employers have the right to monitor your activities in many situations at work. For example, your activities may be recorded on CCTV cameras, and your letters may be opened and read. In addition, your employer may use an automated software programme to check the emails you receive at work. Phone calls may be listened to and recorded, and the log of websites you use may be checked."
+        },
+        {
+          "type": "paragraph",
+          "text": "All of these forms of monitoring are covered by data protection law. Data protection law doesn't prevent monitoring in the workplace. However, it does set down rules about the circumstances and the way in which monitoring should be carried out."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before deciding whether to introduce monitoring, your employer should identify any negative effects the monitoring may have on staff. This is called impact assessment."
+        },
+        {
+          "type": "subheading",
+          "title": "Monitoring electronic communications at work",
+          "text": "Your employer can legally monitor your use of electronic communications in the workplace if the monitoring relates to the business and the equipment being monitored is provided partly or wholly for work."
+        },
+        {
+          "type": "paragraph",
+          "text": "Except in extremely limited circumstances, employers must take reasonable steps to let staff know that monitoring is happening, what is being monitored and why it is necessary."
+        },
+        {
+          "type": "paragraph",
+          "text": "As long as your employer sticks to these rules, they don't need to get your consent before they monitor your electronic communications, but only if the monitoring is for specific reasons. These may be to establish facts which are relevant to the business or to check standards, for example, listening in to phone calls to assess the quality of your work. Monitoring is also allowed if its purpose is to prevent or detect crime. It may be necessary to make sure electronic systems are operating effectively, for example, to prevent computer viruses entering the system. Your employer is also allowed to listen in to any calls you make to confidential helplines, but in this case he or she is not allowed to record these calls."
+        }
+      ]
+    },
+    {
+      "id": "s2_p2",
+      "section": 2,
+      "questionRange": [
+        22,
+        27
+      ],
+      "title": "International Experience Canada: application process",
+      "instruction": "Read the text below and answer Questions 22–27.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If you want to travel and work temporarily in Canada as part of International Experience Canada (IEC), your first step is to become a candidate in one or more IEC pools. There are three categories of pool: International Co-op (Internship), Working Holiday and Young Professionals."
+        },
+        {
+          "type": "paragraph",
+          "text": "To apply, first use our questionnaire to see if you meet the criteria to get into the IEC pools. This should take you about ten minutes. You can find it at www.cic.gc.ca/ctc-vac/cometocanada.asp. After completing this, if you are eligible you will be sent a personal reference code, which you should use to create your online account. At the same time, you should fill in any remaining fields in your profile with the required information, including which IEC pools you want to be in. (Some parts will already have been completed for you.)"
+        },
+        {
+          "type": "paragraph",
+          "text": "If you are sent an invitation to proceed with your application, you will have 10 days to decide whether to accept this or not. If you accept, click the 'Start Application' button. You then have 20 days to complete your application."
+        },
+        {
+          "type": "paragraph",
+          "text": "For International Co-op and Young Professionals categories, your employer in Canada must pay the compliance fee and inform you of your offer of employment number. (This does not apply to the Working Holiday pool.)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Once you have received this, you should then upload copies of police and medical certificates, if required. If you do not have these, you should upload proof that you have applied for them. You should then pay your participation fee of C$126 online by credit card. (There is an additional payment of C$100 if you are applying for the Working Holiday category.)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Your application will then be assessed. You can apply to withdraw at this stage and will be given a refund if you do this within 56 days. If your application is successful, you will receive a letter of introduction which you can show to Immigration when you enter Canada."
+        }
+      ]
+    },
+    {
+      "id": "s3_p1",
+      "section": 3,
+      "questionRange": [
+        28,
+        40
+      ],
+      "title": "RESEARCH ON IMPROVING AGRICULTURAL YIELDS IN AFRICA",
+      "subtitle": "Three programmes are investigating ways of improving agricultural productivity in Africa.",
+      "instruction": "Read the text below and answer Questions 28–40.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "More than half of the global population growth between now and 2050 is expected to occur in Africa. And more people means a requirement for more food."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ethiopia, for example, has the largest livestock population in Africa but with a growing population even its 53 million cattle are not enough. And now efforts to develop farming there are bringing a significant health concern. Professor James Wood from the University of Cambridge explains that new breeds that are being introduced are more vulnerable to bovine TB (tuberculosis) than the zebu cattle which were previously reared there. 'This may have health implications for those who work with and live alongside infected cattle, and also raises concerns about transmission to areas which previously had low levels of TB,' he warns."
+        },
+        {
+          "type": "paragraph",
+          "text": "Wood leads a research programme which is looking at the feasibility of control strategies, including cattle vaccination. The programme brings together veterinary scientists, epidemiologists, geneticists, immunologists and social scientists in eight Ethiopian and UK institutions. 'We need this mix because we are not only asking how effective strategies will be, but also whether farmers will accept them, and what the consequences are for prosperity and wellbeing,' says Wood."
+        },
+        {
+          "type": "paragraph",
+          "text": "The impact that increasing productivity can have on farmers' livelihoods is not lost on an insect expert at the University of Ghana, Dr Ken Fening, who is working on another food-related research project. Cabbages are not indigenous to Africa but have become a major cash crop for Ghanaian farmers and an important source of income for traders from markets and hotels. 'A good crop can bring in money to buy fertilisers and farm equipment, and also help to pay for healthcare and education for the family,' he says. Recently, however, fields of stunted, yellowing cabbages, their leaves curled and dotted with mould, have become a familiar and devastating sight for the farmers of Ghana."
+        },
+        {
+          "type": "paragraph",
+          "text": "From his field station base in Kpong, Ghana, Fening works closely with smallholder farmers on pest-control strategies. Two years ago they started reporting that a new disease was attacking their crops. 'It seemed to be associated with massive infestations of pink and green aphids*,' says Fening, 'and from my studies of the way insects interact with many different vegetables, I'm familiar with the types of damage they can cause.'"
+        },
+        {
+          "type": "paragraph",
+          "text": "But farmers were typically seeing the total loss of their crops, and he realised that the devastation couldn't just be caused by sap-sucking insects. Despite no previous reports of viral diseases affecting cabbage crops in Ghana, the symptoms suggested a viral pathogen."
+        },
+        {
+          "type": "footnote",
+          "text": "* aphids: small insects which feed by sucking liquid from plants"
+        },
+        {
+          "type": "paragraph",
+          "text": "Together with Cambridge plant biologist Dr John Carr, Fening collected samples of cabbage plants in Ghana showing signs of disease, and also aphids on the diseased plants. Back in Cambridge, Fening used screening techniques including a type of DNA 'fingerprinting' to identify the aphid species, and sophisticated molecular biology methods to try to identify the offending virus."
+        },
+        {
+          "type": "paragraph",
+          "text": "'Aphids are a common carrier of plant-infecting viruses,' explains Carr. 'The \"usual suspects\" are turnip mosaic virus and cauliflower mosaic virus, which affect cabbages in Europe and the US.'"
+        },
+        {
+          "type": "paragraph",
+          "text": "'We found that two different species of aphids, pink and green, were generally found on the diseased cabbages,' says Fening. 'It turned out this was the first record of the green aphid species ever being seen in Ghana.' The pink aphid was identified as Myzus persicae (Sulzer)."
+        },
+        {
+          "type": "paragraph",
+          "text": "What's more, the virus was not what they expected, and work is now ongoing to identify the culprit. The sooner it can be characterised, the sooner sustainable crop protection strategies can be developed to prevent further spread of the disease not only in Ghana, but also in other countries in the region."
+        },
+        {
+          "type": "paragraph",
+          "text": "Another researcher who hopes that eradication strategies will be the outcome of her research project is Dr Theresa Manful. Like Fening, she is a researcher at the University of Ghana. She has been working with Cambridge biochemist Professor Mark Carrington on a disease known as trypanosomiasis."
+        },
+        {
+          "type": "paragraph",
+          "text": "'This is a major constraint to cattle rearing in Africa,' she explains. 'Although trypanosomiasis is also a disease of humans, the number of cases is low, and the more serious concerns about the disease relate to the economic impact on agricultural production.'"
+        },
+        {
+          "type": "paragraph",
+          "text": "The parasite that causes the disease is carried by the tsetse fly, which colonises vast swathes of sub-Saharan Africa. Carrington says that a lot is now known about the parasite's molecular mechanisms, in particular the way it evades the immune system of the animal acting as its host by altering the proteins in its coat so as to remain 'invisible'. 'But then when you look at the effect on large animals, you realise that there is almost nothing known about the dynamics of an infection, and even whether an infection acquired at an early age persists for its lifetime,' he says. So Manful and Carrington set about testing cattle in Ghana. They discovered that nearly all were infected most of the time."
+        },
+        {
+          "type": "paragraph",
+          "text": "For Manful, one of the important gains has been the ability to expand the research in Ghana: 'I now have a fully functional lab and can do DNA extraction and analysis in Ghana – I don't have to bring samples to Cambridge. We are teaching students from five Ghanaian institutions the diagnostic methods.'"
+        },
+        {
+          "type": "paragraph",
+          "text": "'Agriculture faces increasing challenges,' adds Carr. 'Bioscience is playing a crucial part in developing ways to mitigate pest impact and reduce the spread of parasites. We want to ensure not only that every harvest is successful, but also that it's maximally successful.'"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "part": 1,
+      "label": "Section 1",
+      "title": "Questions 1–14",
+      "questionRange": [
+        1,
+        14
+      ],
+      "blocks": [
+        {
+          "type": "match",
+          "title": "Questions 1–7",
+          "instruction": "The text on pages 60 and 61 has five advertisements labelled A–E. Which advertisement contains the following information? Write the correct letter A–E in boxes 1–7 on your answer sheet. NB You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "label": "A — TRAX INDOOR KARTING CENTRE"
+            },
+            {
+              "key": "B",
+              "label": "B — WESTHAVEN LIFEBOAT MUSEUM"
+            },
+            {
+              "key": "C",
+              "label": "C — STAR LEISURE CENTRE"
+            },
+            {
+              "key": "D",
+              "label": "D — LLOYD'S LANES"
+            },
+            {
+              "key": "E",
+              "label": "E — WESTHAVEN GOLF CLUB"
+            }
+          ],
+          "items": [
+            {
+              "q": 1,
+              "label": "Payment at this venue is optional."
+            },
+            {
+              "q": 2,
+              "label": "Expert instructors are available for lessons."
+            },
+            {
+              "q": 3,
+              "label": "There is a restriction on what you can wear."
+            },
+            {
+              "q": 4,
+              "label": "Some basic information is published in another place."
+            },
+            {
+              "q": 5,
+              "label": "This has particular provision for very young children."
+            },
+            {
+              "q": 6,
+              "label": "It has a feature especially recommended for educational parties."
+            },
+            {
+              "q": 7,
+              "label": "They will open at unscheduled times if you make an arrangement."
+            }
+          ]
+        },
+        {
+          "type": "tfng",
+          "title": "Questions 8–14",
+          "instruction": "Do the following statements agree with the information given in the text on page 63? In boxes 8–14 on your answer sheet, write TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this",
+          "note": "TRUE / FALSE / NOT GIVEN",
+          "items": [
+            {
+              "q": 8,
+              "statement": "You can apply to Dosoco now for grant funding."
+            },
+            {
+              "q": 9,
+              "statement": "You can apply for a grant that will help to educate a musician."
+            },
+            {
+              "q": 10,
+              "statement": "Alexia Sloane lost her sight after attending a summer-school composition course."
+            },
+            {
+              "q": 11,
+              "statement": "Alexia now plays several instruments with the National Youth Orchestra of Great Britain."
+            },
+            {
+              "q": 12,
+              "statement": "Alexia has received an award for her work in music."
+            },
+            {
+              "q": 13,
+              "statement": "Applications can be made by filling in an online form."
+            },
+            {
+              "q": 14,
+              "statement": "In some cases Dosoco will cover the full cost of the project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "label": "Section 2",
+      "title": "Questions 15–27",
+      "questionRange": [
+        15,
+        27
+      ],
+      "blocks": [
+        {
+          "type": "notes",
+          "title": "Questions 15–21",
+          "instruction": "Complete the notes below. Choose NO MORE THAN TWO WORDS from the text for each answer. Write your answers in boxes 15–21 on your answer sheet.",
+          "sections": [
+            {
+              "heading": "Guide to employees on workplace monitoring",
+              "items": [
+                [
+                  "Your employer may monitor you at work by checking"
+                ],
+                [
+                  "recordings of your activities"
+                ],
+                [
+                  "your letters and ",
+                  {
+                    "q": 15,
+                    "placeholder": "No more than two words",
+                    "width": "md"
+                  }
+                ],
+                [
+                  "your phone calls and which websites you have visited"
+                ],
+                [
+                  "Rules for monitoring are established by data protection law. This states that employers must carry out a procedure that is known as ",
+                  {
+                    "q": 16,
+                    "placeholder": "No more than two words",
+                    "width": "md"
+                  },
+                  " before introducing monitoring."
+                ]
+              ]
+            },
+            {
+              "heading": "In general, monitoring is legal if",
+              "items": [
+                [
+                  "it relates to the business"
+                ],
+                [
+                  "you are using ",
+                  {
+                    "q": 17,
+                    "placeholder": "No more than two words",
+                    "width": "md"
+                  },
+                  " intended for work"
+                ],
+                [
+                  "the worker has been informed"
+                ]
+              ]
+            },
+            {
+              "heading": "Monitoring may be used",
+              "items": [
+                [
+                  "to evaluate the ",
+                  {
+                    "q": 18,
+                    "placeholder": "No more than two words",
+                    "width": "md"
+                  },
+                  " of your work"
+                ],
+                [
+                  "to stop or find out about ",
+                  {
+                    "q": 19,
+                    "placeholder": "No more than two words",
+                    "width": "md"
+                  }
+                ],
+                [
+                  "to stop the possibility of ",
+                  {
+                    "q": 20,
+                    "placeholder": "No more than two words",
+                    "width": "md"
+                  },
+                  " affecting systems"
+                ],
+                [
+                  "to check calls to ",
+                  {
+                    "q": 21,
+                    "placeholder": "No more than two words",
+                    "width": "md"
+                  },
+                  " (these cannot be recorded)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "notes",
+          "title": "Questions 22–27",
+          "instruction": "Complete the flow-chart below. Choose ONE WORD AND/OR A NUMBER ONLY from the text for each answer. Write your answers in boxes 22–27 on your answer sheet.",
+          "sections": [
+            {
+              "heading": "Applying to International Experience Canada",
+              "items": [
+                [
+                  "Fill in the online ",
+                  {
+                    "q": 22,
+                    "placeholder": "One word and/or a number",
+                    "width": "md"
+                  },
+                  " to get a personal reference code."
+                ],
+                [
+                  "Create your ",
+                  {
+                    "q": 23,
+                    "placeholder": "One word and/or a number",
+                    "width": "md"
+                  },
+                  " and provide the necessary information for the profile in your application."
+                ],
+                [
+                  "If sent an invitation, you must accept this within ",
+                  {
+                    "q": 24,
+                    "placeholder": "One word and/or a number",
+                    "width": "md"
+                  },
+                  ". You then have a limited time to ",
+                  {
+                    "q": 25,
+                    "placeholder": "One word and/or a number",
+                    "width": "md"
+                  },
+                  " the application."
+                ],
+                [
+                  "Your ",
+                  {
+                    "q": 26,
+                    "placeholder": "One word and/or a number",
+                    "width": "md"
+                  },
+                  " is required to send you an offer of employment number."
+                ],
+                [
+                  "Upload copies of any necessary certificates or proof of application."
+                ],
+                [
+                  "Make the payment for participation online. You may receive a ",
+                  {
+                    "q": 27,
+                    "placeholder": "One word and/or a number",
+                    "width": "md"
+                  },
+                  " later if you change your mind."
+                ],
+                [
+                  "If successful, you will receive a letter of introduction to be shown at Immigration."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "label": "Section 3",
+      "title": "Questions 28–40",
+      "questionRange": [
+        28,
+        40
+      ],
+      "blocks": [
+        {
+          "type": "mcq",
+          "title": "Questions 28–32",
+          "instruction": "Choose the correct letter, A, B, C or D. Write the correct letter in boxes 28–32 on your answer sheet.",
+          "questions": [
+            {
+              "q": 28,
+              "prompt": "What is the main problem faced by cattle farmers in Ethiopia, according to Professor Wood?",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "TB is being transmitted from people to cattle."
+                },
+                {
+                  "key": "B",
+                  "label": "New breeds of cattle have led to an increase in TB."
+                },
+                {
+                  "key": "C",
+                  "label": "The traditional breeds of cattle are being affected by TB."
+                },
+                {
+                  "key": "D",
+                  "label": "TB has spread into places where it was previously unknown."
+                }
+              ]
+            },
+            {
+              "q": 29,
+              "prompt": "When discussing the cultivation of cabbages in Ghana, the writer says that this crop",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "was introduced from outside Africa."
+                },
+                {
+                  "key": "B",
+                  "label": "is not eaten much by local people."
+                },
+                {
+                  "key": "C",
+                  "label": "is not grown correctly by many farmers."
+                },
+                {
+                  "key": "D",
+                  "label": "requires the use of fertiliser and special equipment."
+                }
+              ]
+            },
+            {
+              "q": 30,
+              "prompt": "Fening believed that the new disease destroying cabbages was",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "caused by overuse of pesticides."
+                },
+                {
+                  "key": "B",
+                  "label": "also affecting other locally grown vegetables."
+                },
+                {
+                  "key": "C",
+                  "label": "linked to insect attacks on these vegetables."
+                },
+                {
+                  "key": "D",
+                  "label": "connected with the development of new insect breeds."
+                }
+              ]
+            },
+            {
+              "q": 31,
+              "prompt": "Fening first suspected that the cabbage disease was caused by a virus because",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "evidence of viral disease could be seen on the cabbage leaves."
+                },
+                {
+                  "key": "B",
+                  "label": "pink and green aphids did not commonly attack cabbages."
+                },
+                {
+                  "key": "C",
+                  "label": "viral diseases affecting vegetables had occurred elsewhere in Africa."
+                },
+                {
+                  "key": "D",
+                  "label": "aphids would not have caused so much damage to the crops."
+                }
+              ]
+            },
+            {
+              "q": 32,
+              "prompt": "When doing further research in Cambridge, Fening and Carr discovered that",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "the virus was unfamiliar to them."
+                },
+                {
+                  "key": "B",
+                  "label": "two different viruses were present."
+                },
+                {
+                  "key": "C",
+                  "label": "the aphids' DNA was more complex than expected."
+                },
+                {
+                  "key": "D",
+                  "label": "one aphid was more harmful than the other."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "title": "Questions 33–36",
+          "instruction": "Look at the following statements (Questions 33–36) and the list of researchers below. Match each statement with the correct researcher, A–E. Write the correct letter, A–E, in boxes 33–36 on your answer sheet. NB You may use any letter more than once. List of Researchers",
+          "options": [
+            {
+              "key": "A",
+              "label": "A — James Wood"
+            },
+            {
+              "key": "B",
+              "label": "B — Ken Fening"
+            },
+            {
+              "key": "C",
+              "label": "C — John Carr"
+            },
+            {
+              "key": "D",
+              "label": "D — Theresa Manful"
+            },
+            {
+              "key": "E",
+              "label": "E — Mark Carrington"
+            }
+          ],
+          "items": [
+            {
+              "q": 33,
+              "label": "A particular crop may make an important contribution to the local economy in one African country."
+            },
+            {
+              "q": 34,
+              "label": "Tests will be carried out by local people in the country where the research is focused."
+            },
+            {
+              "q": 35,
+              "label": "Different specialists must work together to ensure the success of a programme."
+            },
+            {
+              "q": 36,
+              "label": "One type of insect attacking plants in Ghana was previously unknown there."
+            }
+          ]
+        },
+        {
+          "type": "summary",
+          "title": "Questions 37–40",
+          "instruction": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the text for each answer. Write your answers in boxes 37–40 on your answer sheet. Trypanosomiasis",
+          "paragraphs": [
+            [
+              "Trypanosomiasis is a disease caused by a parasite which is spread by an insect called the ",
+              {
+                "q": 37,
+                "width": "md"
+              },
+              ". The parasite can remain unaffected by the host's ",
+              {
+                "q": 38,
+                "width": "md"
+              },
+              " because it is able to change the ",
+              {
+                "q": 39,
+                "width": "md"
+              },
+              " on its outer covering. It is uncommon among humans but has been found to affect most ",
+              {
+                "q": 40,
+                "width": "md"
+              },
+              " in Ghana."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching information",
+      "prompt": "Payment at this venue is optional.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 2,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching information",
+      "prompt": "Expert instructors are available for lessons.",
+      "acceptedAnswers": [
+        "e"
+      ],
+      "displayAnswer": "E",
+      "explanation": ""
+    },
+    {
+      "number": 3,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching information",
+      "prompt": "There is a restriction on what you can wear.",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 4,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching information",
+      "prompt": "Some basic information is published in another place.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 5,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching information",
+      "prompt": "This has particular provision for very young children.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 6,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching information",
+      "prompt": "It has a feature especially recommended for educational parties.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 7,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching information",
+      "prompt": "They will open at unscheduled times if you make an arrangement.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 8,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "You can apply to Dosoco now for grant funding.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 9,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "You can apply for a grant that will help to educate a musician.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 10,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Alexia Sloane lost her sight after attending a summer-school composition course.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 11,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Alexia now plays several instruments with the National Youth Orchestra of Great Britain.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 12,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Alexia has received an award for her work in music.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 13,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Applications can be made by filling in an online form.",
+      "acceptedAnswers": [
+        "not given"
+      ],
+      "displayAnswer": "NOT GIVEN",
+      "explanation": ""
+    },
+    {
+      "number": 14,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "In some cases Dosoco will cover the full cost of the project.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 15,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note completion",
+      "prompt": "your letters and ____",
+      "acceptedAnswers": [
+        "emails"
+      ],
+      "displayAnswer": "emails",
+      "explanation": ""
+    },
+    {
+      "number": 16,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note completion",
+      "prompt": "Rules for monitoring are established by data protection law. This states that employers must carry out a procedure that is known as ____ before introducing monitoring.",
+      "acceptedAnswers": [
+        "impact assessment"
+      ],
+      "displayAnswer": "impact assessment",
+      "explanation": ""
+    },
+    {
+      "number": 17,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note completion",
+      "prompt": "you are using ____ intended for work",
+      "acceptedAnswers": [
+        "equipment"
+      ],
+      "displayAnswer": "equipment",
+      "explanation": ""
+    },
+    {
+      "number": 18,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note completion",
+      "prompt": "to evaluate the ____ of your work",
+      "acceptedAnswers": [
+        "quality"
+      ],
+      "displayAnswer": "quality",
+      "explanation": ""
+    },
+    {
+      "number": 19,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note completion",
+      "prompt": "to stop or find out about ____",
+      "acceptedAnswers": [
+        "crime"
+      ],
+      "displayAnswer": "crime",
+      "explanation": ""
+    },
+    {
+      "number": 20,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note completion",
+      "prompt": "to stop the possibility of ____ affecting systems",
+      "acceptedAnswers": [
+        "computer viruses",
+        "viruses"
+      ],
+      "displayAnswer": "(computer) viruses",
+      "explanation": ""
+    },
+    {
+      "number": 21,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note completion",
+      "prompt": "to check calls to ____ (these cannot be recorded)",
+      "acceptedAnswers": [
+        "confidential helplines",
+        "helplines"
+      ],
+      "displayAnswer": "(confidential) helplines",
+      "explanation": ""
+    },
+    {
+      "number": 22,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Flow-chart completion",
+      "prompt": "Fill in the online ____ to get a personal reference code.",
+      "acceptedAnswers": [
+        "questionnaire"
+      ],
+      "displayAnswer": "questionnaire",
+      "explanation": ""
+    },
+    {
+      "number": 23,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Flow-chart completion",
+      "prompt": "Create your ____ and provide the necessary information for the profile in your application.",
+      "acceptedAnswers": [
+        "account"
+      ],
+      "displayAnswer": "account",
+      "explanation": ""
+    },
+    {
+      "number": 24,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Flow-chart completion",
+      "prompt": "If sent an invitation, you must accept this within ____.",
+      "acceptedAnswers": [
+        "10 days"
+      ],
+      "displayAnswer": "10 days",
+      "explanation": ""
+    },
+    {
+      "number": 25,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Flow-chart completion",
+      "prompt": "You then have a limited time to ____ the application.",
+      "acceptedAnswers": [
+        "complete"
+      ],
+      "displayAnswer": "complete",
+      "explanation": ""
+    },
+    {
+      "number": 26,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Flow-chart completion",
+      "prompt": "Your ____ is required to send you an offer of employment number.",
+      "acceptedAnswers": [
+        "employer"
+      ],
+      "displayAnswer": "employer",
+      "explanation": ""
+    },
+    {
+      "number": 27,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Flow-chart completion",
+      "prompt": "Make the payment for participation online. You may receive a ____ later if you change your mind.",
+      "acceptedAnswers": [
+        "refund"
+      ],
+      "displayAnswer": "refund",
+      "explanation": ""
+    },
+    {
+      "number": 28,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "What is the main problem faced by cattle farmers in Ethiopia, according to Professor Wood?",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 29,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "When discussing the cultivation of cabbages in Ghana, the writer says that this crop",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 30,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "Fening believed that the new disease destroying cabbages was",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 31,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "Fening first suspected that the cabbage disease was caused by a virus because",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 32,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "When doing further research in Cambridge, Fening and Carr discovered that",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 33,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching features",
+      "prompt": "A particular crop may make an important contribution to the local economy in one African country.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 34,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching features",
+      "prompt": "Tests will be carried out by local people in the country where the research is focused.",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 35,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching features",
+      "prompt": "Different specialists must work together to ensure the success of a programme.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 36,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching features",
+      "prompt": "One type of insect attacking plants in Ghana was previously unknown there.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 37,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary completion",
+      "prompt": "Trypanosomiasis is a disease caused by a parasite which is spread by an insect called the ____.",
+      "acceptedAnswers": [
+        "tsetse fly"
+      ],
+      "displayAnswer": "tsetse fly",
+      "explanation": ""
+    },
+    {
+      "number": 38,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary completion",
+      "prompt": "The parasite can remain unaffected by the host's ____ because it is able to change the ____ on its outer covering.",
+      "acceptedAnswers": [
+        "immune system"
+      ],
+      "displayAnswer": "immune system",
+      "explanation": ""
+    },
+    {
+      "number": 39,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary completion",
+      "prompt": "The parasite can remain unaffected by the host's ____ because it is able to change the ____ on its outer covering.",
+      "acceptedAnswers": [
+        "proteins"
+      ],
+      "displayAnswer": "proteins",
+      "explanation": ""
+    },
+    {
+      "number": 40,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary completion",
+      "prompt": "It is uncommon among humans but has been found to affect most ____ in Ghana.",
+      "acceptedAnswers": [
+        "cattle"
+      ],
+      "displayAnswer": "cattle",
+      "explanation": ""
+    }
+  ]
+}

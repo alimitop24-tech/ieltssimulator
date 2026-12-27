@@ -212,7 +212,7 @@ export const UnlockTestModal: React.FC<UnlockTestModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 rounded-xl p-4">
             <div className="flex items-center gap-2">
               <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>Listening Q1–40 (load your own MP3 or play externally) &amp; Reading</span>
+              <span>Listening Q1–40 (load your own MP3 or play externally)</span>
             </div>
             <div className="flex items-center gap-2">
               <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -220,7 +220,11 @@ export const UnlockTestModal: React.FC<UnlockTestModalProps> = ({
             </div>
             <div className="flex items-center gap-2">
               <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>Interactive maps, text highlighting &amp; unlimited retakes</span>
+              <span>
+                {testInfo.hasReading
+                  ? 'Reading Q1–40 with passage highlights & notes'
+                  : 'Interactive maps & unlimited retakes'}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />

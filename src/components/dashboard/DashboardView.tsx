@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -14,6 +14,10 @@ import {
 } from 'lucide-react';
 import { TEST_CATALOG, getTestInfo } from '../../data/testCatalog';
 import { formatPrice, FREE_TEST_IDS } from '../../services/paymentService';
+import {
+  getReadingPackageEntrySync,
+  READING_PACKAGE_EVENT,
+} from '../../services/readingPackageService';
 import {
   getCompletedUniqueTestIds,
   getRecommendedNextTest,
@@ -78,6 +82,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const [testFilter, setTestFilter] = useState<'all' | TestId>('all');
   const [scopeFilter, setScopeFilter] = useState<'all' | ExamScope>('all');
   const [nudgeDismissed, setNudgeDismissed] = useState(false);
+  const [readingPkgTick, setReadingPkgTick] = useState(0);
+
+  useEffect(() => {
+    const onPkgChange = () => setReadingPkgTick((t) => t + 1);
+    window.addEventListener(READING_PACKAGE_EVENT, onPkgChange);
+    return () => window.removeEventListener(READING_PACKAGE_EVENT, onPkgChange);
+  }, []);
 
   const completedUniqueTests = useMemo(
     () => getCompletedUniqueTestIds(attempts),
@@ -164,7 +175,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             IELTS Practice Tests
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-            Practice all {TEST_CATALOG.length} General Training tests from Cambridge IELTS 14, 15, 16 and 17 in a computer-delivered exam workspace with typed Reading passages, optional local Listening audio, Writing tasks, and cloud-synced score reports.
+            Practice all {TEST_CATALOG.length} General Training tests from Cambridge IELTS 14, 15, 16 and 17 with Listening audio, split-pane Reading (IELTS 14), Writing tasks, and cloud-synced score reports.
           </p>
         </div>
 
@@ -375,13 +386,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 {(referralSummary?.usableCredits ?? 0) > 0
                   ? `You have ${referralSummary?.usableCredits} free referral test unlock${referralSummary?.usableCredits === 1 ? '' : 's'} ready`
                   : referralSummary?.invitedStatus === 'pending'
-                  ? 'Friend invite active — complete 1 Listening or Reading test to unlock a bonus test'
+                  ? 'Friend invite active — complete 1 Listening test to unlock a bonus test'
                   : 'Refer a friend · You both unlock an extra test free'}
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400">
                 {referralSummary
                   ? `${referralSummary.unlockedTests.length}/${referralSummary.maxUnlocks} referral unlocks used · ${referralSummary.pendingFriendsCount} pending`
-                  : 'Share your invite link and earn up to 3 free test unlocks when friends finish 1 Listening or Reading test.'}
+                  : 'Share your invite link and earn up to 3 free test unlocks when friends finish 1 Listening test.'}
               </p>
             </div>
           </div>
@@ -460,10 +471,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             ))}
           </div>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5" data-reading-tick={readingPkgTick}>
           {visibleCatalog.map((test, idx) => {
             const drafts = draftStatusByTest[test.id];
             const hasAnyDraft = drafts.listening || drafts.reading || drafts.writing;
+            const readingEntry = test.hasReading ? getReadingPackageEntrySync(test.id) : null;
             const isFree = FREE_TEST_IDS.has(test.id);
             const isUnlocked = isFree || unlockedTestIds.has(test.id);
             const isRecommended =
@@ -533,12 +545,25 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       </dt>
                       <dd className="inline">{test.listeningTopics}</dd>
                     </div>
-                    <div>
-                      <dt className="inline font-semibold text-slate-800 dark:text-slate-200">
-                        Reading:{' '}
-                      </dt>
-                      <dd className="inline">{test.readingTopics}</dd>
-                    </div>
+                    {test.hasReading && (
+                      <div>
+                        <dt className="inline font-semibold text-slate-800 dark:text-slate-200">
+                          Reading:{' '}
+                        </dt>
+                        <dd className="inline">
+                          {readingEntry?.pkg.topicsSummary ? (
+                            <span>{readingEntry.pkg.topicsSummary}</span>
+                          ) : (
+                            <span>
+                              {test.readingTopics || 'Passages & Q1–40'} ·{' '}
+                              <span className="font-mono text-[11px] text-amber-700 dark:text-amber-400">
+                                Add public/assets/reading/{test.id}.json
+                              </span>
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    )}
                   </dl>
 
                   {hasAnyDraft && (
@@ -573,14 +598,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         <Headphones className="w-3.5 h-3.5" />
                         <span>Listening</span>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => onStartExam(test.id, 'reading')}
-                        className="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>Reading</span>
-                      </button>
+                      {test.hasReading && (
+                        <button
+                          type="button"
+                          onClick={() => onStartExam(test.id, 'reading')}
+                          className="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>Reading</span>
+                        </button>
+                      )}
                       {test.hasWriting && (
                         <button
                           type="button"
@@ -621,15 +648,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         <Headphones className="w-3.5 h-3.5" />
                         <span>Listening</span>
                       </button>
-                      <button
-                        type="button"
-                        disabled={entitlementsLoading}
-                        onClick={() => onUnlockTest(test.id, 'reading')}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>Reading</span>
-                      </button>
+                      {test.hasReading && (
+                        <button
+                          type="button"
+                          disabled={entitlementsLoading}
+                          onClick={() => onUnlockTest(test.id, 'reading')}
+                          className="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 disabled:opacity-50"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>Reading</span>
+                        </button>
+                      )}
                       {test.hasWriting && (
                         <button
                           type="button"
@@ -653,7 +682,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* KPI Row + Band Score Trend (for signed-in users) */}
       {isSignedIn && (
         <>
-          <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="anim-fade-up stagger-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Average Band</p>
               <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100 transition-all duration-300">
@@ -673,7 +702,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             <div className="anim-fade-up stagger-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Best Reading (GT)</p>
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Best Reading</p>
               <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100 transition-all duration-300">
                 {stats.bestReading !== null ? stats.bestReading.toFixed(1) : '—'}
               </p>
@@ -711,7 +740,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   Listening
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500 dark:bg-amber-400" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-600 dark:bg-amber-400" />
                   Reading
                 </span>
               </div>

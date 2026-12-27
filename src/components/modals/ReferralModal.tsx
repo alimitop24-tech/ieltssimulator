@@ -72,7 +72,7 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
     try {
       await navigator.share({
         title: 'Practice IELTS General Training Together',
-        text: 'Sign up with my link and complete 1 Listening or Reading test—we both unlock an extra IELTS mock test free!',
+        text: 'Sign up with my link and complete 1 Listening test—we both unlock an extra IELTS mock test free!',
         url: inviteUrl,
       });
     } catch {
@@ -125,7 +125,7 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
             <li className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 p-3.5 space-y-1">
               <span className="font-mono font-semibold text-[#1e3a5f] dark:text-sky-400">02 · Practice</span>
               <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                They sign in with Google and finish 1 Listening or Reading test.
+                They sign in with Google and finish 1 Listening test.
               </p>
             </li>
             <li className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 p-3.5 space-y-1">
@@ -139,7 +139,7 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({
           {/* Pending / Qualified status for invited user */}
           {summary?.invitedStatus === 'pending' && (
             <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 px-4 py-3 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
-              You joined with a friend&apos;s invite link! Finish <strong>1 Listening or Reading test</strong> (such as free Test 1) to unlock a bonus test for both you and your friend.
+              You joined with a friend&apos;s invite link! Finish <strong>1 Listening test</strong> (such as free Test 1) to unlock a bonus test for both you and your friend.
             </div>
           )}
 

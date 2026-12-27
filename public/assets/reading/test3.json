@@ -1,0 +1,1155 @@
+{
+  "version": 1,
+  "testId": "test3",
+  "title": "Cambridge IELTS 15 General Training Reading Test 3",
+  "topicsSummary": "Young Fashion Designer UK competition · Which keyboard should you buy? · Working for a small company may be better than you think · Starting a new job · How animals keep fit",
+  "passages": [
+    {
+      "id": "s1_p1",
+      "section": 1,
+      "questionRange": [
+        1,
+        7
+      ],
+      "title": "Young Fashion Designer UK competition",
+      "instruction": "Read the text below and answer Questions 1–7.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Young Fashion Designer UK is an exciting national competition which aims to showcase and promote the exceptional work achieved by students studying courses in textile design, product design and fashion throughout the UK."
+        },
+        {
+          "type": "paragraph",
+          "text": "The competition is designed for students to enter the coursework they are currently working on rather than specifically producing different pieces of work. If you would like to add to your coursework, that is for you and your teacher to decide."
+        },
+        {
+          "type": "list",
+          "text": "You can apply independently or through your school/college. To enter please ensure you follow these steps:",
+          "items": [
+            "1) Provide three A3 colour copies from your design folder. You must include: – initial ideas about the clothing – a close-up photograph of the front and back view of the finished clothing.",
+            "2) Please label each sheet clearly with your name and school (on the back).",
+            "3) Print off a copy of your registration form and attach it to your work.",
+            "4) Post your entry to the Young Fashion Designer Centre."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Once the entry deadline has passed, the judges will select the shortlist of students who will be invited to the Finals. You will be notified if you are shortlisted. You will need to bring originals of the work that you entered. Each finalist will have their own stand consisting of a table and tabletop cardboard display panels. Feel free to add as much creativity to your stand as possible. Some students bring tablets/laptops with slideshows or further images of work but it should be emphasised that these may not necessarily improve your chances of success."
+        },
+        {
+          "type": "paragraph",
+          "text": "The judges will assess your work and will ask various questions about it. They will look through any supporting information and the work you have on display before coming together as a judging panel to decide on the winners. You are welcome to ask the judges questions. In fact, you should make the most of having experts on hand!"
+        },
+        {
+          "type": "paragraph",
+          "text": "There are 1st, 2nd and 3rd prize winners for each category. The judges can also decide to award special prizes if the work merits this. The 1st, 2nd and 3rd place winners will receive a glass trophy and prize from a kind donor."
+        }
+      ]
+    },
+    {
+      "id": "s1_p2",
+      "section": 1,
+      "questionRange": [
+        8,
+        14
+      ],
+      "title": "Which keyboard should you buy?",
+      "instruction": "Read the text below and answer Questions 8–14.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "It’s worth remembering that a bad keyboard can significantly affect your entire computing experience. So make sure you pick the right keyboard for your needs."
+        },
+        {
+          "type": "section",
+          "label": "A",
+          "title": "Logitech K120",
+          "text": "Logitech’s K120 offers a number of extra features. It’s spill-resistant, draining small amounts of liquid if you have an accident. It isn’t particularly eye-catching, but it feels very solid. For the price, it’s a tempting choice."
+        },
+        {
+          "type": "section",
+          "label": "B",
+          "title": "Cherry MX 3.0 Keyboard",
+          "text": "The Cherry MX 3.0 looks simple and neat, thanks to its compact build. It’s solid, durable and you don’t need to push keys all the way down to activate them. It’s also rather loud though, which can take some getting used to."
+        },
+        {
+          "type": "section",
+          "label": "C",
+          "title": "Logitech K780",
+          "text": "The K780 is a compact, pleasantly modern-looking keyboard. There’s an integrated stand for smartphones and tablets too. It’s quiet to type on, and the circular keys are easy to familiarise yourself with, well-spaced and large enough to hit accurately. For this price though, the lack of backlighting is disappointing."
+        },
+        {
+          "type": "section",
+          "label": "D",
+          "title": "Microsoft Sculpt Ergonomic",
+          "text": "The Sculpt’s curved, strange-looking build serves a purpose. It provides wrist support and lifts your forearms into a relaxed position so you don’t hurt yourself from typing for lengthy periods. It feels weird, but it seems to do the trick."
+        },
+        {
+          "type": "section",
+          "label": "E",
+          "title": "Microsoft Universal Bluetooth Keyboard",
+          "text": "Microsoft’s Bluetooth keyboard has one very handy feature – you can fold it in half and carry it around in your jacket pocket or bag, and it feels rather like a large wallet. It has generously sized keys, though the two-piece spacebar takes some getting used to. Another useful feature is that you can get up to three months’ use from a single charge."
+        },
+        {
+          "type": "section",
+          "label": "F",
+          "title": "Corsair Strafe RGB Keyboard",
+          "text": "Corsair’s keyboard is expensive, flashy and extremely impressive. All of its keys are programmable, there’s eye-catching backlighting and the buttons are textured for improved grip. All this is because it’s designed for gamers. However, it’s also silent, meaning it is suitable for everyday office work too."
+        }
+      ]
+    },
+    {
+      "id": "s2_p1",
+      "section": 2,
+      "questionRange": [
+        15,
+        20
+      ],
+      "title": "Working for a small company may be better than you think",
+      "instruction": "Read the text below and answer Questions 15–20.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Recent research shows that many job-seekers believe their ideal position would be in a large company. However, working for a small or medium-sized business has many advantages that are too easily overlooked. Here are just a few of them."
+        },
+        {
+          "type": "paragraph",
+          "text": "Working in a small organisation with a small workforce means it’s likely to be easy to become part of it. It won’t be long before you’re familiar with the staff and the departments that you need to deal with. This can provide a feeling of comfort that takes much longer to develop in a large company. Departments are likely to be small and have close connections with each other, which helps to make internal communication work well – everyone knows what’s going on. You’ll also gain a better understanding of how your own role fits into the company as a whole."
+        },
+        {
+          "type": "paragraph",
+          "text": "In a small business you’re likely to have considerable variety in your workload, including opportunities to work in different areas of the company, which will allow you to identify abilities that you didn’t know you had. An introduction to new activities could even lead to a change of career. This variety in your work will help to make it stimulating, so you have a good reason for getting out of bed in the morning."
+        },
+        {
+          "type": "paragraph",
+          "text": "There will be plenty of opportunities to show initiative, and you’ll also learn to function well as part of a team. Because it’s much harder to overlook someone within a small workforce than a large one, your efforts are more likely to attract the attention of those higher up. You’ll have plenty of opportunity to show what you can do, and to have your potential noticed. The result is very likely to be that promotion comes to you faster."
+        },
+        {
+          "type": "paragraph",
+          "text": "Small businesses are usually flexible, something that is rarely true of large organisations. This means that if they’re well managed, they can adapt to make the most of changes in the wider economy, which in turn can help you. Don’t dismiss them as a place to work because of the myths about them. Small firms can be ideal places for developing your career."
+        }
+      ]
+    },
+    {
+      "id": "s2_p2",
+      "section": 2,
+      "questionRange": [
+        21,
+        27
+      ],
+      "title": "Starting a new job",
+      "instruction": "Read the text below and answer Questions 21–27.",
+      "blocks": [
+        {
+          "type": "section",
+          "label": "A",
+          "text": "Make sure you know when and where you are expected to report on your first day. If the route from home is unfamiliar to you, make a practice run first: the normal first activity in a new job is a meeting with your boss, and it would be embarrassing to be late. Dress formally until you’re sure of the dress code."
+        },
+        {
+          "type": "section",
+          "label": "B",
+          "text": "You should expect to have an induction programme planned for you: a security pass; visits to whatever parts of the organisation you need to understand to do your job properly; meetings with anyone who could affect your success in the role; and someone to show you where everything is and tell you all the real rules of the culture – the ones that are never written down but which everyone is meant to follow."
+        },
+        {
+          "type": "section",
+          "label": "C",
+          "text": "It can be a shock to join a new organisation. When you are a newcomer, feeling uncertain and perhaps a little confused, there can be a strong temptation to talk about your old job and organisation as a way of reminding yourself and telling others that you really know what you are doing, because you did it in your previous role. Unfortunately, this will suggest that you have a high opinion of yourself, and that you think your old place was better. It has enormous power to annoy, so don’t do it."
+        },
+        {
+          "type": "section",
+          "label": "D",
+          "text": "All employers have a core product or service paid for by customers which justifies their existence. If you are not part of this core activity, remember that your role is to provide a service to the people who are part of it. Understanding their concerns and passions is essential for understanding why your own role exists, and for knowing how to work alongside these colleagues. This is why you must see this product or service in action."
+        },
+        {
+          "type": "section",
+          "label": "E",
+          "text": "When I worked for a television company, all of us, whatever our job, were strongly encouraged to visit a studio and see how programmes were made. This was wise. Make sure you do the equivalent for whatever is the core activity of your new employer."
+        },
+        {
+          "type": "section",
+          "label": "F",
+          "text": "Don’t try to do the job too soon. This may seem strange because, after all, you have been appointed to get on and do the job. But in your first few weeks your task is to learn what the job really is, rather than immediately starting to do what you assume it is."
+        },
+        {
+          "type": "section",
+          "label": "G",
+          "text": "Starting a new job is one of life’s major transitions. Treat it with the attention it deserves and you will find that all your work in preparing and then going through the selection process has paid off magnificently."
+        }
+      ]
+    },
+    {
+      "id": "s3_p1",
+      "section": 3,
+      "questionRange": [
+        28,
+        40
+      ],
+      "title": "How animals keep fit",
+      "instruction": "Read the text below and answer Questions 28–40.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "No one would dream of running a marathon without first making a serious effort to train for it. But no matter how well they have stuck to their training regime, contestants will find that running non-stop for 42 kilometres is going to hurt."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now consider the barnacle goose. Every year this bird carries out a 3000-kilometre migration. So how do the birds prepare for this? Do they spend months gradually building up fitness? That’s not really the barnacle goose’s style. Instead, says environmental physiologist Lewis Halsey, ‘They just basically sit on the water and eat a lot.’"
+        },
+        {
+          "type": "paragraph",
+          "text": "Until recently, nobody had really asked whether exercise is as tightly connected to fitness in the rest of the animal kingdom as it is for us. The question is tied up in a broader assumption: that animals maintain fitness because of the exercise they get finding food and escaping predators."
+        },
+        {
+          "type": "paragraph",
+          "text": "Halsey points out that this may not necessarily be the case. Take the house cat. Most domestic cats spend much of the day lounging around, apparently doing nothing, rather than hunting for food. But over short distances, even the laziest can move incredibly fast when they want to. Similarly, black and brown bears manage to come out of several months’ hibernation with their muscle mass intact – without having to lift so much as a paw during this time."
+        },
+        {
+          "type": "paragraph",
+          "text": "Barnacle geese go one better. In the process of sitting around, they don’t just maintain their fitness. They also develop stronger hearts and bigger flight muscles, enabling them to fly for thousands of kilometres in a migration that may last as little as two days."
+        },
+        {
+          "type": "paragraph",
+          "text": "So, if exercise isn’t necessarily the key to physical strength, then what is? One clue comes from a broader view of the meaning of physical fitness. Biologically speaking, all it means is that the body has undergone changes that make it stronger and more efficient. In animals such as bears these changes appear to be triggered by cues such as falling temperatures or insufficient food. In the months of hibernation, these factors seem to prompt the release of muscle-protecting compounds which are then carried to the bears’ muscles in their blood and prevent muscle loss."
+        },
+        {
+          "type": "paragraph",
+          "text": "Barnacle geese, Halsey suggests, may be responding to an environmental change such as temperature, which helps their bodies somehow ‘know’ that a big physical challenge is looming. In other bird species, that cue may be something different. Chris Guglielmo, a physiological ecologist, has studied the effect of subjecting migratory songbirds known as yellow-rumped warblers to changing hours of daylight. ‘We don’t need to take little songbirds and train them up to do a 6- or 10-hour flight,’ he says. If they are subjected to the right daylight cycle, ‘we can take them out of the cage and put them in the wind tunnel, and they fly for 10 hours.’"
+        },
+        {
+          "type": "paragraph",
+          "text": "Unlike migratory birds, however, humans have no biological shortcut to getting fit. Instead, pressures in our evolutionary history made our bodies tie fitness to exercise."
+        },
+        {
+          "type": "paragraph",
+          "text": "Our ancestors’ lives were unpredictable. They had to do a lot of running to catch food and escape danger, but they also needed to keep muscle mass to a minimum because muscle is biologically expensive. Each kilogram contributes about 10 to 15 kilocalories a day to our metabolism when resting – which doesn’t sound like much until you realise that muscles account for about 40 percent of the average person’s body mass. ‘Most of us are spending 20 percent of our basic energy budget taking care of muscle mass,’ says Daniel Lieberman, an evolutionary biologist and marathon runner."
+        },
+        {
+          "type": "paragraph",
+          "text": "So our physiology evolved to let our weight and fitness fluctuate depending on how much food was available. ‘This makes us evolutionarily different from most other animals,’ says Lieberman. In general, animals merely need to be capable of short bouts of intense activity, whether it’s the cheetah chasing prey or the gazelle escaping. Cats are fast, but they don’t need to run very far. Perhaps a few mad dashes around the house are all it takes to keep a domestic one fit enough for feline purposes. ‘Humans, on the other hand, needed to adapt to run slower, but for longer,’ says Lieberman."
+        },
+        {
+          "type": "paragraph",
+          "text": "He argues that long ago on the African savannah, natural selection made us into ‘supremely adapted’ endurance athletes, capable of running prey into the ground and ranging over long distances with unusual efficiency. But only, it appears, if we train. Otherwise we quickly degenerate into couch potatoes."
+        },
+        {
+          "type": "paragraph",
+          "text": "As for speed, even those animals that do cover impressive distances don’t have to be the fastest they can possibly be. Barnacle geese needn’t set world records when crossing the North Atlantic; they just need to be able to get to their destination. ‘And,’ says exercise physiologist Ross Tucker, ‘humans may be the only animal that actually cares about reaching peak performance.’ Other than racehorses and greyhounds, both of which we have bred to race, animals aren’t directly competing against one another. ‘I don’t know that all animals are the same, performance-wise … and we don’t know whether training would enhance their ability,’ he says."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "part": 1,
+      "label": "Section 1",
+      "title": "Questions 1–14",
+      "questionRange": [
+        1,
+        14
+      ],
+      "blocks": [
+        {
+          "type": "tfng",
+          "title": "Questions 1–7",
+          "instruction": "Do the following statements agree with the information given in the text on page 60? In boxes 1–7 on your answer sheet, write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+          "note": "TRUE / FALSE / NOT GIVEN",
+          "items": [
+            {
+              "q": 1,
+              "statement": "Participants are required to create a new item of clothing for the Young Fashion Designer UK competition."
+            },
+            {
+              "q": 2,
+              "statement": "Participants must send information about the thoughts that led to the item they are entering for the competition."
+            },
+            {
+              "q": 3,
+              "statement": "The shortlist will consist of a fixed number of finalists."
+            },
+            {
+              "q": 4,
+              "statement": "Finalists can choose how to present their work to the judges on their stand."
+            },
+            {
+              "q": 5,
+              "statement": "It is strongly recommended that finalists support their entry with additional photographs."
+            },
+            {
+              "q": 6,
+              "statement": "Questions that the students ask the judges may count towards the final decisions."
+            },
+            {
+              "q": 7,
+              "statement": "Extra prizes may be awarded depending on the standard of the entries submitted."
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "title": "Questions 8–14",
+          "instruction": "Look at the six reviews of computer keyboards, A–F, on page 62. For which keyboard are the following statements true? Write the correct letter, A–F, in boxes 8–14 on your answer sheet.",
+          "note": "NB You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "label": "Logitech K120"
+            },
+            {
+              "key": "B",
+              "label": "Cherry MX 3.0 Keyboard"
+            },
+            {
+              "key": "C",
+              "label": "Logitech K780"
+            },
+            {
+              "key": "D",
+              "label": "Microsoft Sculpt Ergonomic"
+            },
+            {
+              "key": "E",
+              "label": "Microsoft Universal Bluetooth Keyboard"
+            },
+            {
+              "key": "F",
+              "label": "Corsair Strafe RGB Keyboard"
+            }
+          ],
+          "items": [
+            {
+              "q": 8,
+              "label": "This keyboard may not suit users who prefer the keys to be almost silent."
+            },
+            {
+              "q": 9,
+              "label": "This keyboard is easily portable because it can be made to fit into a small space."
+            },
+            {
+              "q": 10,
+              "label": "This keyboard includes a special place to put small devices."
+            },
+            {
+              "q": 11,
+              "label": "This keyboard is designed to prevent injury to those who spend a lot of time on the computer."
+            },
+            {
+              "q": 12,
+              "label": "This keyboard offers good value for money."
+            },
+            {
+              "q": 13,
+              "label": "This keyboard is primarily aimed at people who use their computer for entertainment."
+            },
+            {
+              "q": 14,
+              "label": "It shouldn’t take long for users to get used to the shape of the keys on this keyboard."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "label": "Section 2",
+      "title": "Questions 15–27",
+      "questionRange": [
+        15,
+        27
+      ],
+      "blocks": [
+        {
+          "type": "sentences",
+          "title": "Questions 15–20",
+          "instruction": "Complete the sentences below. Choose ONE WORD ONLY from the text for each answer. Write your answers in boxes 15–20 on your answer sheet.",
+          "items": [
+            {
+              "q": 15,
+              "segments": [
+                "In a small business it is easy to become ",
+                {
+                  "q": 15,
+                  "placeholder": "One word",
+                  "width": "md"
+                },
+                " with colleagues and other departments."
+              ]
+            },
+            {
+              "q": 16,
+              "segments": [
+                "You may find you have ",
+                {
+                  "q": 16,
+                  "placeholder": "One word",
+                  "width": "md"
+                },
+                " you were not aware of."
+              ]
+            },
+            {
+              "q": 17,
+              "segments": [
+                "Finding that your work is ",
+                {
+                  "q": 17,
+                  "placeholder": "One word",
+                  "width": "md"
+                },
+                " will make you enjoy doing it."
+              ]
+            },
+            {
+              "q": 18,
+              "segments": [
+                "Other people are likely to realise that you have ",
+                {
+                  "q": 18,
+                  "placeholder": "One word",
+                  "width": "md"
+                },
+                "."
+              ]
+            },
+            {
+              "q": 19,
+              "segments": [
+                "Opportunities for ",
+                {
+                  "q": 19,
+                  "placeholder": "One word",
+                  "width": "md"
+                },
+                " will come sooner than in a larger business."
+              ]
+            },
+            {
+              "q": 20,
+              "segments": [
+                "You can benefit from a small company being more ",
+                {
+                  "q": 20,
+                  "placeholder": "One word",
+                  "width": "md"
+                },
+                " than a large one."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "title": "Questions 21–27",
+          "instruction": "The text on page 66 has seven paragraphs, A–G. Which paragraph mentions the following? Write the correct letter, A–G, in boxes 21–27 on your answer sheet.",
+          "note": "NB You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "label": "A"
+            },
+            {
+              "key": "B",
+              "label": "B"
+            },
+            {
+              "key": "C",
+              "label": "C"
+            },
+            {
+              "key": "D",
+              "label": "D"
+            },
+            {
+              "key": "E",
+              "label": "E"
+            },
+            {
+              "key": "F",
+              "label": "F"
+            },
+            {
+              "key": "G",
+              "label": "G"
+            }
+          ],
+          "items": [
+            {
+              "q": 21,
+              "label": "the emotions that new employees are likely to experience at first"
+            },
+            {
+              "q": 22,
+              "label": "a warning to be patient at first"
+            },
+            {
+              "q": 23,
+              "label": "how colleagues might react to certain behaviour"
+            },
+            {
+              "q": 24,
+              "label": "travelling to your new workplace before you start working there"
+            },
+            {
+              "q": 25,
+              "label": "an example of observing an activity carried out within an organisation"
+            },
+            {
+              "q": 26,
+              "label": "some things that the organisation should arrange for when you begin"
+            },
+            {
+              "q": 27,
+              "label": "a division of jobs within an organisation into two categories"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "label": "Section 3",
+      "title": "Questions 28–40",
+      "questionRange": [
+        28,
+        40
+      ],
+      "blocks": [
+        {
+          "type": "mcq",
+          "title": "Questions 28–30",
+          "instruction": "Choose the correct letter, A, B, C or D. Write the correct letter in boxes 28–30 on your answer sheet.",
+          "questions": [
+            {
+              "q": 28,
+              "prompt": "The writer discusses marathon runners and barnacle geese to introduce the idea that",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "marathon runners may be using inefficient training methods."
+                },
+                {
+                  "key": "B",
+                  "label": "the role of diet in achieving fitness has been underestimated."
+                },
+                {
+                  "key": "C",
+                  "label": "barnacle geese spend much longer preparing to face a challenge."
+                },
+                {
+                  "key": "D",
+                  "label": "serious training is not always necessary for physical achievement."
+                }
+              ]
+            },
+            {
+              "q": 29,
+              "prompt": "The writer says that human muscles",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "use up a lot of energy even when resting."
+                },
+                {
+                  "key": "B",
+                  "label": "are heavier than other types of body tissue."
+                },
+                {
+                  "key": "C",
+                  "label": "were more efficiently used by our ancestors."
+                },
+                {
+                  "key": "D",
+                  "label": "have become weaker than they were in the past."
+                }
+              ]
+            },
+            {
+              "q": 30,
+              "prompt": "The writer says that in order to survive, early humans developed the ability to",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "hide from their prey."
+                },
+                {
+                  "key": "B",
+                  "label": "run long distances."
+                },
+                {
+                  "key": "C",
+                  "label": "adapt their speeds to different situations."
+                },
+                {
+                  "key": "D",
+                  "label": "predict different types of animal movements."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "summary",
+          "title": "Questions 31–35",
+          "instruction": "Complete the summary below. Choose ONE WORD ONLY from the text for each answer. Write your answers in boxes 31–35 on your answer sheet.",
+          "paragraphs": [
+            [
+              "What is the key to physical fitness? In biological terms, when an animal is physically fit, its body changes, becoming more powerful and ",
+              {
+                "q": 31,
+                "width": "md"
+              },
+              ". For bears, this change may be initially caused by colder weather or a lack of ",
+              {
+                "q": 32,
+                "width": "md"
+              },
+              ", which during ",
+              {
+                "q": 33,
+                "width": "md"
+              },
+              " causes certain compounds to be released into their ",
+              {
+                "q": 34,
+                "width": "md"
+              },
+              " and to travel around the body. These compounds appear to prevent muscle loss. In the case of barnacle geese, the change may be due to a variation in ",
+              {
+                "q": 35,
+                "width": "md"
+              },
+              "."
+            ]
+          ]
+        },
+        {
+          "type": "match",
+          "title": "Questions 36–40",
+          "instruction": "Look at the following statements (Questions 36–40) and the list of researchers below. Match each statement with the correct researcher, A, B, C or D. Write the correct letter, A, B, C or D, in boxes 36–40 on your answer sheet. List of Researchers: A Lewis Halsey, B Chris Guglielmo, C Daniel Lieberman, D Ross Tucker.",
+          "note": "NB You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "label": "Lewis Halsey"
+            },
+            {
+              "key": "B",
+              "label": "Chris Guglielmo"
+            },
+            {
+              "key": "C",
+              "label": "Daniel Lieberman"
+            },
+            {
+              "key": "D",
+              "label": "Ross Tucker"
+            }
+          ],
+          "items": [
+            {
+              "q": 36,
+              "label": "One belief about how animals stay fit is possibly untrue."
+            },
+            {
+              "q": 37,
+              "label": "It may not be possible to train all animals to improve their speed."
+            },
+            {
+              "q": 38,
+              "label": "One type of bird has demonstrated fitness when exposed to a stimulus in experimental conditions."
+            },
+            {
+              "q": 39,
+              "label": "Human energy use developed in a different way from that of animals."
+            },
+            {
+              "q": 40,
+              "label": "One type of bird may develop more strength when the weather becomes warmer or cooler."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Participants are required to create a new item of clothing for the Young Fashion Designer UK competition.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 2,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Participants must send information about the thoughts that led to the item they are entering for the competition.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 3,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "The shortlist will consist of a fixed number of finalists.",
+      "acceptedAnswers": [
+        "not given"
+      ],
+      "displayAnswer": "NOT GIVEN",
+      "explanation": ""
+    },
+    {
+      "number": 4,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Finalists can choose how to present their work to the judges on their stand.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 5,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "It is strongly recommended that finalists support their entry with additional photographs.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 6,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Questions that the students ask the judges may count towards the final decisions.",
+      "acceptedAnswers": [
+        "not given"
+      ],
+      "displayAnswer": "NOT GIVEN",
+      "explanation": ""
+    },
+    {
+      "number": 7,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Extra prizes may be awarded depending on the standard of the entries submitted.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 8,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "This keyboard may not suit users who prefer the keys to be almost silent.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 9,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "This keyboard is easily portable because it can be made to fit into a small space.",
+      "acceptedAnswers": [
+        "e"
+      ],
+      "displayAnswer": "E",
+      "explanation": ""
+    },
+    {
+      "number": 10,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "This keyboard includes a special place to put small devices.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 11,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "This keyboard is designed to prevent injury to those who spend a lot of time on the computer.",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 12,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "This keyboard offers good value for money.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 13,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "This keyboard is primarily aimed at people who use their computer for entertainment.",
+      "acceptedAnswers": [
+        "f"
+      ],
+      "displayAnswer": "F",
+      "explanation": ""
+    },
+    {
+      "number": 14,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Information",
+      "prompt": "It shouldn’t take long for users to get used to the shape of the keys on this keyboard.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 15,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "In a small business it is easy to become ____ with colleagues and other departments.",
+      "acceptedAnswers": [
+        "familiar"
+      ],
+      "displayAnswer": "familiar",
+      "explanation": ""
+    },
+    {
+      "number": 16,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "You may find you have ____ you were not aware of.",
+      "acceptedAnswers": [
+        "abilities"
+      ],
+      "displayAnswer": "abilities",
+      "explanation": ""
+    },
+    {
+      "number": 17,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "Finding that your work is ____ will make you enjoy doing it.",
+      "acceptedAnswers": [
+        "stimulating"
+      ],
+      "displayAnswer": "stimulating",
+      "explanation": ""
+    },
+    {
+      "number": 18,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "Other people are likely to realise that you have ____.",
+      "acceptedAnswers": [
+        "potential"
+      ],
+      "displayAnswer": "potential",
+      "explanation": ""
+    },
+    {
+      "number": 19,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "Opportunities for ____ will come sooner than in a larger business.",
+      "acceptedAnswers": [
+        "promotion"
+      ],
+      "displayAnswer": "promotion",
+      "explanation": ""
+    },
+    {
+      "number": 20,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "You can benefit from a small company being more ____ than a large one.",
+      "acceptedAnswers": [
+        "flexible"
+      ],
+      "displayAnswer": "flexible",
+      "explanation": ""
+    },
+    {
+      "number": 21,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Matching Information",
+      "prompt": "the emotions that new employees are likely to experience at first",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 22,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Matching Information",
+      "prompt": "a warning to be patient at first",
+      "acceptedAnswers": [
+        "f"
+      ],
+      "displayAnswer": "F",
+      "explanation": ""
+    },
+    {
+      "number": 23,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Matching Information",
+      "prompt": "how colleagues might react to certain behaviour",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 24,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Matching Information",
+      "prompt": "travelling to your new workplace before you start working there",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 25,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Matching Information",
+      "prompt": "an example of observing an activity carried out within an organisation",
+      "acceptedAnswers": [
+        "e"
+      ],
+      "displayAnswer": "E",
+      "explanation": ""
+    },
+    {
+      "number": 26,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Matching Information",
+      "prompt": "some things that the organisation should arrange for when you begin",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 27,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Matching Information",
+      "prompt": "a division of jobs within an organisation into two categories",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 28,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "The writer discusses marathon runners and barnacle geese to introduce the idea that",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 29,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "The writer says that human muscles",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 30,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "The writer says that in order to survive, early humans developed the ability to",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 31,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "In biological terms, when an animal is physically fit, its body changes, becoming more powerful and ____.",
+      "acceptedAnswers": [
+        "efficient"
+      ],
+      "displayAnswer": "efficient",
+      "explanation": ""
+    },
+    {
+      "number": 32,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "For bears, this change may be initially caused by colder weather or a lack of ____, which during ____ causes certain compounds to be released into their ____ and to travel around the body.",
+      "acceptedAnswers": [
+        "food"
+      ],
+      "displayAnswer": "food",
+      "explanation": ""
+    },
+    {
+      "number": 33,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "For bears, this change may be initially caused by colder weather or a lack of ____, which during ____ causes certain compounds to be released into their ____ and to travel around the body.",
+      "acceptedAnswers": [
+        "hibernation"
+      ],
+      "displayAnswer": "hibernation",
+      "explanation": ""
+    },
+    {
+      "number": 34,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "For bears, this change may be initially caused by colder weather or a lack of ____, which during ____ causes certain compounds to be released into their ____ and to travel around the body.",
+      "acceptedAnswers": [
+        "blood"
+      ],
+      "displayAnswer": "blood",
+      "explanation": ""
+    },
+    {
+      "number": 35,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "In the case of barnacle geese, the change may be due to a variation in ____.",
+      "acceptedAnswers": [
+        "temperature"
+      ],
+      "displayAnswer": "temperature",
+      "explanation": ""
+    },
+    {
+      "number": 36,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Features",
+      "prompt": "One belief about how animals stay fit is possibly untrue.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 37,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Features",
+      "prompt": "It may not be possible to train all animals to improve their speed.",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 38,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Features",
+      "prompt": "One type of bird has demonstrated fitness when exposed to a stimulus in experimental conditions.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 39,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Features",
+      "prompt": "Human energy use developed in a different way from that of animals.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 40,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Features",
+      "prompt": "One type of bird may develop more strength when the weather becomes warmer or cooler.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    }
+  ]
+}

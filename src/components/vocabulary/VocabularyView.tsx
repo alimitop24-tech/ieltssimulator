@@ -270,7 +270,7 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
             Vocabulary Builder
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            Save words from Reading or Listening sections and review them with interactive flashcards.
+            Save words from Listening &amp; Reading passages and review them with interactive flashcards.
           </p>
         </div>
 
@@ -411,8 +411,7 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
                         </span>
                       </p>
                       <p className="text-slate-500 dark:text-slate-400">
-                        {getTestInfo(s.testId).shortTitle} ·{' '}
-                        {s.module === 'listening' ? 'Listening' : 'Reading'}
+                        {getTestInfo(s.testId).shortTitle} · {s.module === 'reading' ? 'Reading' : 'Listening'}
                       </p>
                     </div>
                     <button
@@ -489,11 +488,11 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
                 <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
                   {filter === 'spelling' ? (
                     <>
-                      Spelling mistakes from Listening and Reading drills or mock exams are saved here automatically after you submit.
+                      Spelling mistakes from Listening &amp; Reading drills or mock exams are saved here automatically after you submit.
                     </>
                   ) : (
                     <>
-                      During any Reading or Listening test or drill, select a word or phrase and tap <strong>Save Word</strong> — it will appear here with its surrounding context.
+                      During any Listening or Reading test or drill, select a word or phrase and tap <strong>Save Word</strong> — it will appear here with its surrounding context.
                     </>
                   )}
                 </p>

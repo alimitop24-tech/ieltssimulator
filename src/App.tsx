@@ -3,7 +3,8 @@ import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/aut
 import { BookOpen, CalendarDays, ChevronDown, ClipboardCheck, Clock, Cloud, Gift, Home, LogIn, LogOut, Moon, Pause, Play, Sun, Type, X } from 'lucide-react';
 import { DashboardView } from './components/dashboard/DashboardView';
 import { NavigatorBar } from './components/exam/NavigatorBar';
-import { getListeningMeta, getReadingMeta, getTestInfo } from './data/testCatalog';
+import { SignInModal } from './components/modals/SignInModal';
+import { TEST_CATALOG, getListeningMeta, getReadingMeta, getTestInfo } from './data/testCatalog';
 
 const ListeningExam = lazy(() =>
   import('./components/exam/ListeningExam').then((m) => ({ default: m.ListeningExam }))
@@ -25,9 +26,6 @@ const VocabularyView = lazy(() =>
 );
 const StudyPlanView = lazy(() =>
   import('./components/plan/StudyPlanView').then((m) => ({ default: m.StudyPlanView }))
-);
-const SignInModal = lazy(() =>
-  import('./components/modals/SignInModal').then((m) => ({ default: m.SignInModal }))
 );
 const UnlockTestModal = lazy(() =>
   import('./components/modals/UnlockTestModal').then((m) => ({ default: m.UnlockTestModal }))
@@ -105,15 +103,10 @@ import {
 import {
   StudyPlanProgress,
   createEmptyListeningPlan,
-  createEmptyReadingPlan,
   fetchListeningPlan,
-  fetchReadingPlan,
   loadLocalListeningPlan,
-  loadLocalReadingPlan,
   saveListeningPlan,
   saveLocalListeningPlan,
-  saveLocalReadingPlan,
-  saveReadingPlan,
 } from './services/studyPlanService';
 import {
   appendNoteLineWithinLimit,
@@ -121,6 +114,7 @@ import {
   extractSpellingMistakes,
   formatListeningMockMistakeNote,
 } from './services/drillAnalysisService';
+import { preloadReadingPackages } from './services/readingPackageService';
 import {
   AppView,
   DrillRecord,
@@ -249,18 +243,15 @@ function SimulatorApp() {
   const [listeningPlan, setListeningPlan] = useState<StudyPlanProgress>(() =>
     loadLocalListeningPlan()
   );
-  const [readingPlan, setReadingPlan] = useState<StudyPlanProgress>(() =>
-    loadLocalReadingPlan()
-  );
   const [planLoading, setPlanLoading] = useState(false);
   const [planError, setPlanError] = useState<string | null>(null);
-  const [readingPlanError, setReadingPlanError] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [syncError, setSyncError] = useState<string | null>(null);
 
   const [timeLeft, setTimeLeft] = useState(LISTENING_SECONDS);
   const [timerPaused, setTimerPaused] = useState(false);
   const [listeningTimeSpent, setListeningTimeSpent] = useState(0);
+  const [readingTimeSpent, setReadingTimeSpent] = useState(0);
   const [pendingListeningResult, setPendingListeningResult] = useState<ModuleResult | null>(null);
   const [pendingReadingResult, setPendingReadingResult] = useState<ModuleResult | null>(null);
 
@@ -329,9 +320,7 @@ function SimulatorApp() {
   const vocabItemsRef = useRef<VocabularyItem[]>(vocabItems);
   const savingVocabKeysRef = useRef<Set<string>>(new Set());
   const listeningPlanRef = useRef<StudyPlanProgress>(listeningPlan);
-  const readingPlanRef = useRef<StudyPlanProgress>(readingPlan);
   const pendingPlanMockDayRef = useRef<number | null>(null);
-  const pendingPlanReadingMockDayRef = useRef<number | null>(null);
   const draftsHydratedRef = useRef(false);
   const cloudDraftExistsRef = useRef<Record<TestId, boolean>>(createEmptyExistsRecord());
   const dirtyDraftsRef = useRef<Set<TestId>>(new Set());
@@ -346,7 +335,6 @@ function SimulatorApp() {
   referralSummaryRef.current = referralSummary;
   vocabItemsRef.current = vocabItems;
   listeningPlanRef.current = listeningPlan;
-  readingPlanRef.current = readingPlan;
 
   const activeDraft = drafts[activeTestId];
   const activeTestInfo = getTestInfo(activeTestId);
@@ -457,6 +445,7 @@ function SimulatorApp() {
 
   useEffect(() => {
     window.history.replaceState({ view }, '', window.location.href);
+    preloadReadingPackages(TEST_CATALOG.map((t) => t.id));
   }, []);
 
   useEffect(() => {
@@ -645,9 +634,7 @@ function SimulatorApp() {
         setTimerPaused(false);
         setDrillHistory(loadLocalDrills());
         setListeningPlan(loadLocalListeningPlan());
-        setReadingPlan(loadLocalReadingPlan());
         setPlanError(null);
-        setReadingPlanError(null);
         setPlanLoading(false);
         setView('home');
         setAuthLoading(false);
@@ -702,7 +689,6 @@ function SimulatorApp() {
         drillsRes,
         referralRes,
         planRes,
-        readingPlanRes,
       ] = await Promise.allSettled([
         loadOrCreateUserProfile(
           nextUser.uid,
@@ -721,7 +707,6 @@ function SimulatorApp() {
         fetchUserDrills(nextUser.uid),
         fetchReferralSummary(nextUser.uid, nextUser.displayName || undefined),
         fetchListeningPlan(nextUser.uid),
-        fetchReadingPlan(nextUser.uid),
       ]);
 
       if (auth.currentUser?.uid !== nextUser.uid) {
@@ -789,50 +774,6 @@ function SimulatorApp() {
         setListeningPlan(localPlan);
         setPlanError('Could not sync your 10-Day Listening Plan right now. Showing local progress.');
       }
-
-      if (readingPlanRes.status === 'fulfilled') {
-        const cloudReadingPlan = readingPlanRes.value;
-        const localReadingPlan = loadLocalReadingPlan();
-        const cloudReadingHasData =
-          Object.keys(cloudReadingPlan.completedTasks).length > 0 ||
-          Object.keys(cloudReadingPlan.dayNotes).length > 0 ||
-          cloudReadingPlan.day1Score !== undefined ||
-          cloudReadingPlan.day6Score !== undefined;
-        const localReadingHasData =
-          Object.keys(localReadingPlan.completedTasks).length > 0 ||
-          Object.keys(localReadingPlan.dayNotes).length > 0 ||
-          localReadingPlan.day1Score !== undefined ||
-          localReadingPlan.day6Score !== undefined;
-
-        const canMigrateReadingLocal =
-          localReadingPlan.ownerId === 'local' || localReadingPlan.ownerId === nextUser.uid;
-        if (!cloudReadingHasData && localReadingHasData && canMigrateReadingLocal) {
-          const migratedReading: StudyPlanProgress = {
-            ...localReadingPlan,
-            ownerId: nextUser.uid,
-          };
-          readingPlanRef.current = migratedReading;
-          setReadingPlan(migratedReading);
-          setReadingPlanError(null);
-          void saveReadingPlan(nextUser.uid, migratedReading).catch(() => {
-            setReadingPlanError(
-              'Could not sync your 10-Day Reading Plan to cloud right now. Changes are saved on this device.'
-            );
-          });
-        } else {
-          readingPlanRef.current = cloudReadingPlan;
-          setReadingPlan(cloudReadingPlan);
-          saveLocalReadingPlan(cloudReadingPlan);
-          setReadingPlanError(null);
-        }
-      } else {
-        const localReadingPlan = loadLocalReadingPlan();
-        readingPlanRef.current = localReadingPlan;
-        setReadingPlan(localReadingPlan);
-        setReadingPlanError(
-          'Could not sync your 10-Day Reading Plan right now. Showing local progress.'
-        );
-      }
       setPlanLoading(false);
 
       let hadError = false;
@@ -894,10 +835,10 @@ function SimulatorApp() {
         if (FREE_TEST_IDS.has(pendingAction.testId) || nextUnlocked.has(pendingAction.testId)) {
           setActiveTestId(pendingAction.testId);
           const startMod: ModuleType =
-            pendingAction.scope === 'reading'
-              ? 'reading'
-              : pendingAction.scope === 'writing'
+            pendingAction.scope === 'writing'
               ? 'writing'
+              : pendingAction.scope === 'reading'
+              ? 'reading'
               : 'listening';
           setScope(pendingAction.scope);
           setActiveModule(startMod);
@@ -1206,13 +1147,22 @@ function SimulatorApp() {
         }
       }
 
-      if (scope === 'full') {
+      if (scope === 'full' && activeTestInfo.hasReading) {
         setPendingListeningResult(lResult);
         setListeningTimeSpent(elapsed);
         setActiveModule('reading');
         setActivePart(1);
         setActiveQuestion(1);
         setTimeLeft(READING_SECONDS);
+        setTimerPaused(false);
+        return;
+      }
+
+      if (scope === 'full' && activeTestInfo.hasWriting) {
+        setPendingListeningResult(lResult);
+        setListeningTimeSpent(elapsed);
+        setActiveModule('writing');
+        setTimeLeft(WRITING_SECONDS);
         setTimerPaused(false);
         return;
       }
@@ -1280,118 +1230,39 @@ function SimulatorApp() {
         }
       }
 
-      if (pendingPlanReadingMockDayRef.current !== null) {
-        const targetDay = pendingPlanReadingMockDayRef.current;
-        pendingPlanReadingMockDayRef.current = null;
-        const noteLine = formatListeningMockMistakeNote({
-          shortTitle: getTestInfo(activeTestId).shortTitle,
-          rawScore: rResult.rawScore,
-          totalQuestions: rResult.totalQuestions,
-          results: rResult.results,
-        });
-        if (noteLine) {
-          const dayKey = `day${targetDay}`;
-          const prevPlan = readingPlanRef.current;
-          const nextNote = appendNoteLineWithinLimit(
-            prevPlan.dayNotes[dayKey] ?? '',
-            noteLine,
-            1200
-          );
-          const nextPlan: StudyPlanProgress = {
-            ...prevPlan,
-            dayNotes: {
-              ...prevPlan.dayNotes,
-              [dayKey]: nextNote,
-            },
-            updatedAtIso: new Date().toISOString(),
-          };
-          readingPlanRef.current = nextPlan;
-          setReadingPlan(nextPlan);
-          saveLocalReadingPlan(nextPlan);
-          setReadingPlanError(null);
-          const currentUser = userRef.current;
-          if (currentUser) {
-            void saveReadingPlan(currentUser.uid, {
-              ...nextPlan,
-              ownerId: currentUser.uid,
-            }).catch(() => {
-              setReadingPlanError(
-                'Could not save your reading plan progress to cloud. Changes are saved on this device.'
-              );
-            });
-          }
-        }
-      }
-
-      if (scope === 'full') {
-        const lResult =
-          pendingListeningResult ??
-          gradeModule(
-            'listening',
-            lMeta,
-            activeDraft.listeningAnswers,
-            activeDraft.listeningFlags,
-            listeningTimeSpent
-          );
-
-        if (activeTestInfo.hasWriting) {
-          setPendingListeningResult(lResult);
-          setPendingReadingResult(rResult);
-          setActiveModule('writing');
-          setTimeLeft(WRITING_SECONDS);
-          setTimerPaused(false);
-          return;
-        }
-
-        const overallBand = roundIeltsBand((lResult.bandScore + rResult.bandScore) / 2);
-        const attempt: ExamAttempt = {
-          id: `att-${Date.now()}`,
-          testId: activeTestId,
-          dateIso: new Date().toISOString(),
-          mode,
-          scope: 'full',
-          listening: lResult,
-          reading: rResult,
-          listeningAnswers: { ...activeDraft.listeningAnswers },
-          readingAnswers: { ...activeDraft.readingAnswers },
-          ...(activeDraft.readingHighlights.length > 0
-            ? { readingHighlights: [...activeDraft.readingHighlights] }
-            : {}),
-          overallBand,
-        };
-        void persistAttempt(attempt);
-        if (activeDraft.readingHighlights.length > 0) {
-          const cleared = { ...draftsRef.current[activeTestId], readingHighlights: [] };
-          draftsRef.current = { ...draftsRef.current, [activeTestId]: cleared };
-          setDrafts((prev) => ({ ...prev, [activeTestId]: cleared }));
-        }
-        setActiveAttempt(attempt);
-        setPendingListeningResult(null);
-        setPendingReadingResult(null);
-        setView('results');
+      if (scope === 'full' && activeTestInfo.hasWriting) {
+        setPendingReadingResult(rResult);
+        setReadingTimeSpent(elapsed);
+        setActiveModule('writing');
+        setTimeLeft(WRITING_SECONDS);
+        setTimerPaused(false);
         return;
       }
+
+      const lResult = scope === 'full' ? pendingListeningResult : null;
+      const overallBand = lResult
+        ? roundIeltsBand((lResult.bandScore + rResult.bandScore) / 2)
+        : rResult.bandScore;
 
       const attempt: ExamAttempt = {
         id: `att-${Date.now()}`,
         testId: activeTestId,
         dateIso: new Date().toISOString(),
         mode,
-        scope: 'reading',
+        scope: scope === 'full' ? 'full' : 'reading',
+        listening: lResult ?? undefined,
+        listeningAnswers: lResult ? { ...activeDraft.listeningAnswers } : undefined,
         reading: rResult,
         readingAnswers: { ...activeDraft.readingAnswers },
-        ...(activeDraft.readingHighlights.length > 0
-          ? { readingHighlights: [...activeDraft.readingHighlights] }
-          : {}),
-        overallBand: rResult.bandScore,
+        readingHighlights: activeDraft.readingHighlights?.length
+          ? [...activeDraft.readingHighlights]
+          : undefined,
+        overallBand,
       };
       void persistAttempt(attempt);
-      if (activeDraft.readingHighlights.length > 0) {
-        const cleared = { ...draftsRef.current[activeTestId], readingHighlights: [] };
-        draftsRef.current = { ...draftsRef.current, [activeTestId]: cleared };
-        setDrafts((prev) => ({ ...prev, [activeTestId]: cleared }));
-      }
       setActiveAttempt(attempt);
+      setPendingListeningResult(null);
+      setPendingReadingResult(null);
       setView('results');
       return;
     }
@@ -1407,10 +1278,22 @@ function SimulatorApp() {
           activeDraft.listeningFlags,
           listeningTimeSpent
         );
-      const rResult =
-        pendingReadingResult ??
-        gradeModule('reading', rMeta, activeDraft.readingAnswers, activeDraft.readingFlags, 0);
-      const overallBand = roundIeltsBand((lResult.bandScore + rResult.bandScore) / 2);
+      const rResult = activeTestInfo.hasReading
+        ? pendingReadingResult ??
+          (rMeta.length > 0
+            ? gradeModule(
+                'reading',
+                rMeta,
+                activeDraft.readingAnswers,
+                activeDraft.readingFlags,
+                readingTimeSpent
+              )
+            : null)
+        : null;
+      const overallBand = rResult
+        ? roundIeltsBand((lResult.bandScore + rResult.bandScore) / 2)
+        : lResult.bandScore;
+
       const attempt: ExamAttempt = {
         id: `att-${Date.now()}`,
         testId: activeTestId,
@@ -1418,22 +1301,18 @@ function SimulatorApp() {
         mode,
         scope: 'full',
         listening: lResult,
-        reading: rResult,
         listeningAnswers: { ...activeDraft.listeningAnswers },
-        readingAnswers: { ...activeDraft.readingAnswers },
+        reading: rResult ?? undefined,
+        readingAnswers: rResult ? { ...activeDraft.readingAnswers } : undefined,
+        readingHighlights:
+          rResult && activeDraft.readingHighlights?.length
+            ? [...activeDraft.readingHighlights]
+            : undefined,
         writingTask1: activeDraft.writingTask1,
         writingTask2: activeDraft.writingTask2,
-        ...(activeDraft.readingHighlights.length > 0
-          ? { readingHighlights: [...activeDraft.readingHighlights] }
-          : {}),
         overallBand,
       };
       void persistAttempt(attempt);
-      if (activeDraft.readingHighlights.length > 0) {
-        const cleared = { ...draftsRef.current[activeTestId], readingHighlights: [] };
-        draftsRef.current = { ...draftsRef.current, [activeTestId]: cleared };
-        setDrafts((prev) => ({ ...prev, [activeTestId]: cleared }));
-      }
       setActiveAttempt(attempt);
       setPendingListeningResult(null);
       setPendingReadingResult(null);
@@ -1458,6 +1337,7 @@ function SimulatorApp() {
     activeDraft,
     activeModule,
     activeTestId,
+    activeTestInfo.hasReading,
     activeTestInfo.hasWriting,
     flushDraftSave,
     listeningTimeSpent,
@@ -1465,6 +1345,7 @@ function SimulatorApp() {
     pendingListeningResult,
     pendingReadingResult,
     persistAttempt,
+    readingTimeSpent,
     scope,
     timeLeft,
   ]);
@@ -1507,7 +1388,7 @@ function SimulatorApp() {
           ...draftsRef.current[testId],
           ...(nextScope === 'listening' ? { listeningAnswers: {}, listeningFlags: {} } : {}),
           ...(nextScope === 'reading'
-            ? { readingAnswers: {}, readingFlags: {}, readingHighlights: [] }
+            ? { readingAnswers: {}, readingFlags: {}, readingNotes: '', readingHighlights: [] }
             : {}),
           ...(nextScope === 'writing' ? { writingTask1: '', writingTask2: '' } : {}),
         };
@@ -1520,7 +1401,7 @@ function SimulatorApp() {
       }
     }
     const startMod: ModuleType =
-      nextScope === 'reading' ? 'reading' : nextScope === 'writing' ? 'writing' : 'listening';
+      nextScope === 'writing' ? 'writing' : nextScope === 'reading' ? 'reading' : 'listening';
     setScope(nextScope);
     setActiveModule(startMod);
     setActivePart(1);
@@ -1684,9 +1565,9 @@ function SimulatorApp() {
   };
 
   const currentAnswers =
-    activeModule === 'listening' ? activeDraft.listeningAnswers : activeDraft.readingAnswers;
+    activeModule === 'reading' ? activeDraft.readingAnswers : activeDraft.listeningAnswers;
   const currentFlags =
-    activeModule === 'listening' ? activeDraft.listeningFlags : activeDraft.readingFlags;
+    activeModule === 'reading' ? activeDraft.readingFlags : activeDraft.listeningFlags;
 
   const answeredCount = useMemo(() => {
     if (activeModule === 'writing') return 0;
@@ -1698,13 +1579,20 @@ function SimulatorApp() {
   }, [activeModule, currentAnswers]);
 
   const draftStatusByTest = useMemo(() => {
-    const status = {} as Record<TestId, { listening: boolean; reading: boolean; writing: boolean }>;
+    const status = {} as Record<
+      TestId,
+      { listening: boolean; reading: boolean; writing: boolean }
+    >;
     for (const id of ALL_TEST_IDS) {
       const d = drafts[id];
       const info = getTestInfo(id);
       status[id] = {
         listening: Object.values(d.listeningAnswers).some((v) => v.trim().length > 0),
-        reading: Object.values(d.readingAnswers).some((v) => v.trim().length > 0),
+        reading:
+          Boolean(info.hasReading) &&
+          (Object.values(d.readingAnswers).some((v) => v.trim().length > 0) ||
+            Boolean(d.readingNotes?.trim()) ||
+            (d.readingHighlights?.length ?? 0) > 0),
         writing:
           info.hasWriting &&
           (d.writingTask1.trim().length > 0 || d.writingTask2.trim().length > 0),
@@ -1949,33 +1837,6 @@ function SimulatorApp() {
     });
   }, []);
 
-  const handleUpdateReadingPlan = useCallback((next: StudyPlanProgress) => {
-    readingPlanRef.current = next;
-    setReadingPlan(next);
-    saveLocalReadingPlan(next);
-    setReadingPlanError(null);
-    const currentUser = userRef.current;
-    if (!currentUser) return;
-    void saveReadingPlan(currentUser.uid, { ...next, ownerId: currentUser.uid }).catch(() => {
-      setReadingPlanError(
-        'Could not save your reading plan progress to cloud. Changes are saved on this device.'
-      );
-    });
-  }, []);
-
-  const handleResetReadingPlan = useCallback(() => {
-    const currentUser = userRef.current;
-    const empty = createEmptyReadingPlan(currentUser?.uid ?? 'local');
-    readingPlanRef.current = empty;
-    setReadingPlan(empty);
-    saveLocalReadingPlan(empty);
-    setReadingPlanError(null);
-    if (!currentUser) return;
-    void saveReadingPlan(currentUser.uid, empty).catch(() => {
-      setReadingPlanError('Could not reset cloud reading plan progress right now.');
-    });
-  }, []);
-
   const handleSaveDrill = useCallback(async (payload: SaveDrillPayload) => {
     const currentUser = userRef.current;
     if (!currentUser) {
@@ -2002,9 +1863,11 @@ function SimulatorApp() {
 
   const isUrgent = timeLeft <= 300;
   const submitButtonLabel =
-    activeModule === 'listening' && scope === 'full'
-      ? 'Finish Listening'
-      : activeModule === 'reading' && scope === 'full' && activeTestInfo.hasWriting
+    activeModule === 'listening' && scope === 'full' && activeTestInfo.hasReading
+      ? 'Continue to Reading'
+      : (activeModule === 'listening' || activeModule === 'reading') &&
+        scope === 'full' &&
+        activeTestInfo.hasWriting
       ? 'Continue to Writing'
       : 'Submit Test';
 
@@ -2380,10 +2243,10 @@ function SimulatorApp() {
               className="h-7 sm:h-8 px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-semibold rounded-md bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors whitespace-nowrap shrink-0"
             >
               <span className="sm:hidden">
-                {submitButtonLabel === 'Continue to Writing'
-                  ? 'Writing →'
-                  : submitButtonLabel === 'Finish Listening'
+                {submitButtonLabel === 'Continue to Reading'
                   ? 'Reading →'
+                  : submitButtonLabel === 'Continue to Writing'
+                  ? 'Writing →'
                   : 'Submit'}
               </span>
               <span className="hidden sm:inline">{submitButtonLabel}</span>
@@ -2413,7 +2276,6 @@ function SimulatorApp() {
             onModeChange={setMode}
             onStartExam={(testId, nextScope) => {
               pendingPlanMockDayRef.current = null;
-              pendingPlanReadingMockDayRef.current = null;
               startExam(testId, nextScope, false);
             }}
             onUnlockTest={handleRequestUnlock}
@@ -2436,30 +2298,30 @@ function SimulatorApp() {
             <div className="flex-1 overflow-y-auto exam-scroll">
               <Suspense fallback={<ViewSkeleton variant="listening" />}>
                 <ListeningExam
-                testId={activeTestId}
-                activePart={activePart}
-                activeQuestion={activeQuestion}
-                answers={activeDraft.listeningAnswers}
-                flagged={activeDraft.listeningFlags}
-                fontScale={fontScale}
-                onPartChange={handleSelectPart}
-                onFocusQuestion={setActiveQuestion}
-                onAnswerChange={(num, val) =>
-                  updateActiveDraft((prev) => ({
-                    ...prev,
-                    listeningAnswers: { ...prev.listeningAnswers, [num]: val },
-                  }))
-                }
-                onToggleFlag={(num) =>
-                  updateActiveDraft((prev) => ({
-                    ...prev,
-                    listeningFlags: {
-                      ...prev.listeningFlags,
-                      [num]: !prev.listeningFlags[num],
-                    },
-                  }))
-                }
-                onSaveWord={handleAddVocabularyWord}
+                  testId={activeTestId}
+                  activePart={activePart}
+                  activeQuestion={activeQuestion}
+                  answers={activeDraft.listeningAnswers}
+                  flagged={activeDraft.listeningFlags}
+                  fontScale={fontScale}
+                  onPartChange={handleSelectPart}
+                  onFocusQuestion={setActiveQuestion}
+                  onAnswerChange={(num, val) =>
+                    updateActiveDraft((prev) => ({
+                      ...prev,
+                      listeningAnswers: { ...prev.listeningAnswers, [num]: val },
+                    }))
+                  }
+                  onToggleFlag={(num) =>
+                    updateActiveDraft((prev) => ({
+                      ...prev,
+                      listeningFlags: {
+                        ...prev.listeningFlags,
+                        [num]: !prev.listeningFlags[num],
+                      },
+                    }))
+                  }
+                  onSaveWord={handleAddVocabularyWord}
                 />
               </Suspense>
             </div>
@@ -2467,63 +2329,63 @@ function SimulatorApp() {
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
               <Suspense fallback={<ViewSkeleton variant="reading" />}>
                 <ReadingExam
-                testId={activeTestId}
-                activeSection={activePart}
-                activeQuestion={activeQuestion}
-                answers={activeDraft.readingAnswers}
-                flagged={activeDraft.readingFlags}
-                notes={activeDraft.readingNotes}
-                highlights={activeDraft.readingHighlights}
-                fontScale={fontScale}
-                onFocusQuestion={setActiveQuestion}
-                onAnswerChange={(num, val) =>
-                  updateActiveDraft((prev) => ({
-                    ...prev,
-                    readingAnswers: { ...prev.readingAnswers, [num]: val },
-                  }))
-                }
-                onToggleFlag={(num) =>
-                  updateActiveDraft((prev) => ({
-                    ...prev,
-                    readingFlags: {
-                      ...prev.readingFlags,
-                      [num]: !prev.readingFlags[num],
-                    },
-                  }))
-                }
-                onNotesChange={(val) =>
-                  updateActiveDraft((prev) => ({ ...prev, readingNotes: val }))
-                }
-                onAddHighlight={(h) =>
-                  updateActiveDraft(
-                    (prev) => ({
+                  testId={activeTestId}
+                  activeSection={activePart}
+                  activeQuestion={activeQuestion}
+                  answers={activeDraft.readingAnswers}
+                  flagged={activeDraft.readingFlags}
+                  notes={activeDraft.readingNotes ?? ''}
+                  highlights={activeDraft.readingHighlights ?? []}
+                  fontScale={fontScale}
+                  onFocusQuestion={setActiveQuestion}
+                  onAnswerChange={(num, val) =>
+                    updateActiveDraft((prev) => ({
                       ...prev,
-                      readingHighlights: [...prev.readingHighlights, h],
-                    }),
-                    false
-                  )
-                }
-                onRemoveHighlight={(id) =>
-                  updateActiveDraft(
-                    (prev) => ({
+                      readingAnswers: { ...prev.readingAnswers, [num]: val },
+                    }))
+                  }
+                  onToggleFlag={(num) =>
+                    updateActiveDraft((prev) => ({
                       ...prev,
-                      readingHighlights: prev.readingHighlights.filter((item) => item.id !== id),
-                    }),
-                    false
-                  )
-                }
-                onClearPassageHighlights={(passageId) =>
-                  updateActiveDraft(
-                    (prev) => ({
+                      readingFlags: {
+                        ...prev.readingFlags,
+                        [num]: !prev.readingFlags[num],
+                      },
+                    }))
+                  }
+                  onNotesChange={(val) =>
+                    updateActiveDraft((prev) => ({ ...prev, readingNotes: val }))
+                  }
+                  onAddHighlight={(highlight) =>
+                    updateActiveDraft((prev) => ({
                       ...prev,
-                      readingHighlights: prev.readingHighlights.filter(
-                        (item) => item.passageId !== passageId
+                      readingHighlights: [...(prev.readingHighlights ?? []), highlight],
+                    }))
+                  }
+                  onRemoveHighlight={(id) =>
+                    updateActiveDraft((prev) => ({
+                      ...prev,
+                      readingHighlights: (prev.readingHighlights ?? []).filter(
+                        (h) => h.id !== id
                       ),
-                    }),
-                    false
-                  )
-                }
-                onSaveWord={handleAddVocabularyWord}
+                    }))
+                  }
+                  onClearPassageHighlights={(passageId) =>
+                    updateActiveDraft((prev) => ({
+                      ...prev,
+                      readingHighlights: (prev.readingHighlights ?? []).filter(
+                        (h) => h.passageId !== passageId
+                      ),
+                    }))
+                  }
+                  onSaveWord={handleAddVocabularyWord}
+                  canSkipToWriting={scope === 'full' && activeTestInfo.hasWriting}
+                  onSkipToWriting={() => {
+                    setPendingReadingResult(null);
+                    setActiveModule('writing');
+                    setTimeLeft(WRITING_SECONDS);
+                    setTimerPaused(false);
+                  }}
                 />
               </Suspense>
             </div>
@@ -2531,16 +2393,16 @@ function SimulatorApp() {
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
               <Suspense fallback={<ViewSkeleton variant="writing" />}>
                 <WritingExam
-                testId={activeTestId}
-                task1Text={activeDraft.writingTask1}
-                task2Text={activeDraft.writingTask2}
-                fontScale={fontScale}
-                onTask1Change={(val) =>
-                  updateActiveDraft((prev) => ({ ...prev, writingTask1: val }))
-                }
-                onTask2Change={(val) =>
-                  updateActiveDraft((prev) => ({ ...prev, writingTask2: val }))
-                }
+                  testId={activeTestId}
+                  task1Text={activeDraft.writingTask1}
+                  task2Text={activeDraft.writingTask2}
+                  fontScale={fontScale}
+                  onTask1Change={(val) =>
+                    updateActiveDraft((prev) => ({ ...prev, writingTask1: val }))
+                  }
+                  onTask2Change={(val) =>
+                    updateActiveDraft((prev) => ({ ...prev, writingTask2: val }))
+                  }
                 />
               </Suspense>
             </div>
@@ -2556,23 +2418,23 @@ function SimulatorApp() {
               onSelectPart={handleSelectPart}
               onSelectQuestion={handleSelectQuestion}
               onToggleFlag={(num) => {
-                if (activeModule === 'listening') {
-                  updateActiveDraft((prev) => ({
-                    ...prev,
-                    listeningFlags: {
-                      ...prev.listeningFlags,
-                      [num]: !prev.listeningFlags[num],
-                    },
-                  }));
-                } else {
-                  updateActiveDraft((prev) => ({
-                    ...prev,
-                    readingFlags: {
-                      ...prev.readingFlags,
-                      [num]: !prev.readingFlags[num],
-                    },
-                  }));
-                }
+                updateActiveDraft((prev) =>
+                  activeModule === 'reading'
+                    ? {
+                        ...prev,
+                        readingFlags: {
+                          ...prev.readingFlags,
+                          [num]: !prev.readingFlags[num],
+                        },
+                      }
+                    : {
+                        ...prev,
+                        listeningFlags: {
+                          ...prev.listeningFlags,
+                          [num]: !prev.listeningFlags[num],
+                        },
+                      }
+                );
               }}
             />
           )}
@@ -2583,41 +2445,40 @@ function SimulatorApp() {
         <div className="flex-1 anim-page-enter">
           <Suspense fallback={<ViewSkeleton variant="results" />}>
             <ResultsView
-            attempt={activeAttempt}
-            targetBand={profile?.targetBand ?? 7.0}
-            recommendedNext={recommendedNextTest}
-            recommendedUnlocked={
-              recommendedNextTest
-                ? FREE_TEST_IDS.has(recommendedNextTest.id) || unlockedTestIds.has(recommendedNextTest.id)
-                : true
-            }
-            priceCents={paymentConfig?.priceCents ?? 200}
-            evaluation={evaluationsByAttempt[activeAttempt.id]}
-            submittingReview={submittingReview}
-            reviewError={reviewError}
-            onWithdrawReview={(evalId) => void handleWithdrawEvaluation(evalId)}
-            onStartNextTest={(nextId, nextScope) => {
-              pendingPlanMockDayRef.current = null;
-              pendingPlanReadingMockDayRef.current = null;
-              startExam(nextId, nextScope, false);
-            }}
-            onUnlockNextTest={(nextId, nextScope) => handleRequestUnlock(nextId, nextScope)}
-            canEmailReport={Boolean(user && emailConfig.configured)}
-            emailReportStatus={emailReportStatus}
-            emailReportMessage={emailReportMessage}
-            onEmailReport={() => void handleSendScoreEmail(activeAttempt)}
-            referralNotice={referralNotice}
-            onOpenReferral={handleOpenReferral}
-            onBackHome={() => setView('home')}
-            onRetake={(s) => {
-              pendingPlanMockDayRef.current = null;
-              pendingPlanReadingMockDayRef.current = null;
-              startExam(activeAttempt.testId, s, true);
-            }}
-            onEvaluateWithAi={() => void handleEvaluateWithAi(activeAttempt)}
-            aiEvaluating={aiEvaluating}
-            onStartExaminerCheckout={() => void handleStartWritingExaminerCheckout(activeAttempt)}
-            onSaveWord={handleAddVocabularyWord}
+              attempt={activeAttempt}
+              targetBand={profile?.targetBand ?? 7.0}
+              fontScale={fontScale}
+              recommendedNext={recommendedNextTest}
+              recommendedUnlocked={
+                recommendedNextTest
+                  ? FREE_TEST_IDS.has(recommendedNextTest.id) || unlockedTestIds.has(recommendedNextTest.id)
+                  : true
+              }
+              priceCents={paymentConfig?.priceCents ?? 200}
+              evaluation={evaluationsByAttempt[activeAttempt.id]}
+              submittingReview={submittingReview}
+              reviewError={reviewError}
+              onWithdrawReview={(evalId) => void handleWithdrawEvaluation(evalId)}
+              onStartNextTest={(nextId, nextScope) => {
+                pendingPlanMockDayRef.current = null;
+                startExam(nextId, nextScope, false);
+              }}
+              onUnlockNextTest={(nextId, nextScope) => handleRequestUnlock(nextId, nextScope)}
+              canEmailReport={Boolean(user && emailConfig.configured)}
+              emailReportStatus={emailReportStatus}
+              emailReportMessage={emailReportMessage}
+              onEmailReport={() => void handleSendScoreEmail(activeAttempt)}
+              referralNotice={referralNotice}
+              onOpenReferral={handleOpenReferral}
+              onBackHome={() => setView('home')}
+              onRetake={(s) => {
+                pendingPlanMockDayRef.current = null;
+                startExam(activeAttempt.testId, s, true);
+              }}
+              onSaveWord={user ? handleAddVocabularyWord : undefined}
+              onEvaluateWithAi={() => void handleEvaluateWithAi(activeAttempt)}
+              aiEvaluating={aiEvaluating}
+              onStartExaminerCheckout={() => void handleStartWritingExaminerCheckout(activeAttempt)}
             />
           </Suspense>
         </div>
@@ -2667,23 +2528,13 @@ function SimulatorApp() {
               progress={listeningPlan}
               loading={planLoading}
               error={planError}
-              readingProgress={readingPlan}
-              readingError={readingPlanError}
               attempts={attempts}
               drillHistory={drillHistory}
               onUpdateProgress={handleUpdateListeningPlan}
               onResetProgress={handleResetListeningPlan}
-              onUpdateReadingProgress={handleUpdateReadingPlan}
-              onResetReadingProgress={handleResetReadingPlan}
               onStartListeningTest={(testId, planDayNumber) => {
-                pendingPlanReadingMockDayRef.current = null;
                 pendingPlanMockDayRef.current = planDayNumber ?? null;
                 startExam(testId, 'listening', false);
-              }}
-              onStartReadingTest={(testId, planDayNumber) => {
-                pendingPlanMockDayRef.current = null;
-                pendingPlanReadingMockDayRef.current = planDayNumber ?? null;
-                startExam(testId, 'reading', false);
               }}
               onSaveDrill={handleSaveDrill}
               onSaveWord={user ? handleAddVocabularyWord : undefined}
@@ -2706,9 +2557,11 @@ function SimulatorApp() {
           <div className="w-full max-w-md bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-xl p-5 sm:p-6 pb-6 safe-pb shadow-xl space-y-4 anim-sheet-up sm:anim-modal-in">
             <div className="sm:hidden w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-              {activeModule === 'listening' && scope === 'full'
+              {activeModule === 'listening' && scope === 'full' && activeTestInfo.hasReading
                 ? 'Move to Reading module?'
-                : activeModule === 'reading' && scope === 'full' && activeTestInfo.hasWriting
+                : (activeModule === 'listening' || activeModule === 'reading') &&
+                  scope === 'full' &&
+                  activeTestInfo.hasWriting
                 ? 'Move to Writing module?'
                 : `Submit ${activeModule} test?`}
             </h2>
@@ -2749,9 +2602,11 @@ function SimulatorApp() {
                 onClick={finishModuleOrExam}
                 className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 text-xs font-semibold rounded-lg sm:rounded-md bg-[#1e3a5f] text-white hover:bg-[#162d4b] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors"
               >
-                {activeModule === 'listening' && scope === 'full'
+                {activeModule === 'listening' && scope === 'full' && activeTestInfo.hasReading
                   ? 'Continue to Reading'
-                  : activeModule === 'reading' && scope === 'full' && activeTestInfo.hasWriting
+                  : (activeModule === 'listening' || activeModule === 'reading') &&
+                    scope === 'full' &&
+                    activeTestInfo.hasWriting
                   ? 'Continue to Writing'
                   : 'Submit & Save'}
               </button>
@@ -2789,7 +2644,6 @@ function SimulatorApp() {
                 onClick={() => {
                   void flushDraftSave(activeTestId);
                   pendingPlanMockDayRef.current = null;
-                  pendingPlanReadingMockDayRef.current = null;
                   setConfirmEndOpen(false);
                   setPendingListeningResult(null);
                   setPendingReadingResult(null);
@@ -2827,7 +2681,7 @@ function SimulatorApp() {
               <strong className="text-slate-900 dark:text-slate-100">
                 {recommendedNextTest.title}
               </strong>{' '}
-              to measure your true band on fresh Listening, Reading, and Writing prompts.
+              to measure your true band on fresh Listening and Writing prompts.
             </p>
             <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2 pt-2">
               <button
@@ -2860,21 +2714,19 @@ function SimulatorApp() {
 
       {/* Sign-In Modal for guest attempts / unlocks */}
       {!user && signInModalOpen && (
-        <Suspense fallback={<ModalSkeleton />}>
-          <SignInModal
-            open={signInModalOpen}
-            loading={authLoading}
-            error={syncError}
-            pendingTestId={pendingAuthAction?.testId ?? null}
-            pendingScope={pendingAuthAction?.scope ?? null}
-            hasPendingReferral={hasPendingReferral}
-            onClose={() => {
-              setSignInModalOpen(false);
-              setPendingAuthAction(null);
-            }}
-            onSignIn={() => void handleSignIn()}
-          />
-        </Suspense>
+        <SignInModal
+          open={signInModalOpen}
+          loading={authLoading}
+          error={syncError}
+          pendingTestId={pendingAuthAction?.testId ?? null}
+          pendingScope={pendingAuthAction?.scope ?? null}
+          hasPendingReferral={hasPendingReferral}
+          onClose={() => {
+            setSignInModalOpen(false);
+            setPendingAuthAction(null);
+          }}
+          onSignIn={() => void handleSignIn()}
+        />
       )}
 
       {/* $2 Test Unlock Checkout Modal */}

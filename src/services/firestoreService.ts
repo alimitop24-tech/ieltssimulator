@@ -51,8 +51,8 @@ function isTestId(val: unknown): val is TestId {
 export function createEmptyDraft(): TestDraft {
   return {
     listeningAnswers: {},
-    readingAnswers: {},
     listeningFlags: {},
+    readingAnswers: {},
     readingFlags: {},
     readingNotes: '',
     readingHighlights: [],
@@ -85,34 +85,6 @@ function parseFlagMap(raw: unknown): Record<number, boolean> {
   return result;
 }
 
-export function parseHighlights(raw: unknown): HighlightRange[] {
-  if (!Array.isArray(raw)) return [];
-  const items: HighlightRange[] = [];
-  for (const entry of raw) {
-    if (items.length >= 200) break;
-    if (!entry || typeof entry !== 'object') continue;
-    const h = entry as Record<string, unknown>;
-    if (
-      typeof h.id === 'string' &&
-      typeof h.passageId === 'string' &&
-      typeof h.blockId === 'string' &&
-      typeof h.start === 'number' &&
-      typeof h.end === 'number' &&
-      typeof h.text === 'string'
-    ) {
-      items.push({
-        id: h.id.slice(0, 120),
-        passageId: h.passageId.slice(0, 64),
-        blockId: h.blockId.slice(0, 64),
-        start: Math.max(0, Math.floor(h.start)),
-        end: Math.max(0, Math.floor(h.end)),
-        text: h.text.slice(0, 1000),
-      });
-    }
-  }
-  return items;
-}
-
 function serializeAnswerMap(map: AnswerMap): Record<string, string> {
   const result: Record<string, string> = {};
   let count = 0;
@@ -141,15 +113,60 @@ function serializeFlagMap(map: Record<number, boolean>): Record<string, boolean>
   return result;
 }
 
-export function serializeHighlights(list: HighlightRange[]): HighlightRange[] {
-  return list.slice(0, 200).map((h) => ({
-    id: String(h.id).slice(0, 120),
-    passageId: String(h.passageId).slice(0, 64),
-    blockId: String(h.blockId).slice(0, 64),
-    start: Math.max(0, Math.floor(Number(h.start) || 0)),
-    end: Math.max(0, Math.floor(Number(h.end) || 0)),
-    text: String(h.text).slice(0, 1000),
-  }));
+function parseHighlights(raw: unknown): HighlightRange[] {
+  if (!Array.isArray(raw)) return [];
+  const result: HighlightRange[] = [];
+  for (const item of raw) {
+    if (result.length >= 200) break;
+    if (!item || typeof item !== 'object') continue;
+    const h = item as Record<string, unknown>;
+    if (
+      typeof h.id === 'string' &&
+      typeof h.passageId === 'string' &&
+      typeof h.blockId === 'string' &&
+      typeof h.text === 'string' &&
+      typeof h.start === 'number' &&
+      typeof h.end === 'number' &&
+      h.start >= 0 &&
+      h.end >= h.start
+    ) {
+      result.push({
+        id: h.id.slice(0, 80),
+        passageId: h.passageId.slice(0, 64),
+        blockId: h.blockId.slice(0, 64),
+        start: Math.floor(h.start),
+        end: Math.floor(h.end),
+        text: h.text.slice(0, 1000),
+      });
+    }
+  }
+  return result;
+}
+
+function serializeHighlights(list?: HighlightRange[]): HighlightRange[] {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter(
+      (h) =>
+        h &&
+        typeof h.id === 'string' &&
+        typeof h.passageId === 'string' &&
+        typeof h.blockId === 'string' &&
+        typeof h.text === 'string' &&
+        typeof h.start === 'number' &&
+        typeof h.end === 'number' &&
+        h.start >= 0 &&
+        h.end >= h.start
+    )
+    .slice(0, 200)
+    .map((h) => ({
+      id: h.id.slice(0, 80),
+      passageId: h.passageId.slice(0, 64),
+      blockId: h.blockId.slice(0, 64),
+      start: Math.floor(h.start),
+      end: Math.floor(h.end),
+      text: h.text.slice(0, 1000),
+    }));
 }
 
 export async function loadOrCreateUserProfile(
@@ -253,9 +270,9 @@ export async function fetchUserAttempts(uid: string): Promise<ExamAttempt[]> {
         overallBand: typeof data.overallBand === 'number' ? data.overallBand : 0,
         listeningAnswers: lAnswers,
         readingAnswers: rAnswers,
+        readingHighlights: rHighlights.length > 0 ? rHighlights : undefined,
         writingTask1: typeof data.writingTask1 === 'string' ? data.writingTask1 : undefined,
         writingTask2: typeof data.writingTask2 === 'string' ? data.writingTask2 : undefined,
-        ...(rHighlights.length > 0 ? { readingHighlights: rHighlights } : {}),
         synced: true,
       };
 
@@ -329,8 +346,9 @@ export async function saveAttemptToCloud(uid: string, attempt: ExamAttempt): Pro
     payload.readingAnswers = compact;
   }
 
-  if (attempt.readingHighlights && attempt.readingHighlights.length > 0) {
-    payload.readingHighlights = serializeHighlights(attempt.readingHighlights);
+  const savedHighlights = serializeHighlights(attempt.readingHighlights);
+  if (savedHighlights.length > 0) {
+    payload.readingHighlights = savedHighlights;
   }
 
   if (attempt.writingTask1) {
@@ -376,12 +394,11 @@ export async function fetchUserDrafts(
         exists: true,
         draft: {
           listeningAnswers: parseAnswerMap(data.listeningAnswers),
-          readingAnswers: parseAnswerMap(data.readingAnswers),
           listeningFlags: parseFlagMap(data.listeningFlags),
+          readingAnswers: parseAnswerMap(data.readingAnswers),
           readingFlags: parseFlagMap(data.readingFlags),
           readingNotes: typeof data.readingNotes === 'string' ? data.readingNotes.slice(0, 10000) : '',
-          // Highlights are session-only until test submission
-          readingHighlights: [],
+          readingHighlights: parseHighlights(data.readingHighlights),
           writingTask1: typeof data.writingTask1 === 'string' ? data.writingTask1.slice(0, 15000) : '',
           writingTask2: typeof data.writingTask2 === 'string' ? data.writingTask2.slice(0, 20000) : '',
         },
@@ -411,12 +428,11 @@ export async function saveDraftToCloud(
     testId,
     ownerId: uid,
     listeningAnswers: serializeAnswerMap(draft.listeningAnswers),
-    readingAnswers: serializeAnswerMap(draft.readingAnswers),
     listeningFlags: serializeFlagMap(draft.listeningFlags),
+    readingAnswers: serializeAnswerMap(draft.readingAnswers),
     readingFlags: serializeFlagMap(draft.readingFlags),
-    readingNotes: draft.readingNotes.slice(0, 10000),
-    // Highlights are intentionally omitted from cloud drafts and saved only upon submission
-    readingHighlights: [],
+    readingNotes: (draft.readingNotes ?? '').slice(0, 10000),
+    readingHighlights: serializeHighlights(draft.readingHighlights),
     writingTask1: draft.writingTask1.slice(0, 15000),
     writingTask2: draft.writingTask2.slice(0, 20000),
     updatedAt: serverTimestamp(),

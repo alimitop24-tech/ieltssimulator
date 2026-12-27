@@ -101,7 +101,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({
             </li>
             <li className="flex items-start gap-3">
               <BookOpen className="w-4 h-4 text-[#1e3a5f] dark:text-sky-400 shrink-0 mt-0.5" />
-              <span>Reading passages with highlighter and scratchpad notes</span>
+              <span>Split-pane Reading Q1–40 (IELTS 14) with highlights &amp; note-taking</span>
             </li>
             <li className="flex items-start gap-3">
               <PenLine className="w-4 h-4 text-[#1e3a5f] dark:text-sky-400 shrink-0 mt-0.5" />

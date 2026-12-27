@@ -1,0 +1,1227 @@
+{
+  "version": 1,
+  "testId": "c17t1",
+  "title": "Cambridge IELTS 17 General Training Reading Test 1",
+  "topicsSummary": "Arriving in Singapore by plane · Singapore Airport · Singapore Guide · Writing a personal CV that will attract employers · The value of being organised at work · A significant development in mining safety",
+  "passages": [
+    {
+      "id": "s1_p1",
+      "section": 1,
+      "questionRange": [
+        1,
+        5
+      ],
+      "title": "Arriving in Singapore by plane",
+      "instruction": "Read the text below and answer Questions 1–5.",
+      "blocks": [
+        {
+          "type": "subheading",
+          "title": "Baggage claim",
+          "text": "You can refer to the flight information television screens on Level Two for the allocation of your baggage claim belt. Free trolleys are available near all baggage claim belts and our friendly porters are at your service on request. Should you require their assistance with carrying luggage, please ask at the Information Desk. You can proceed to the Lost and Found Counter for advice if you cannot find your baggage or would like to report damaged baggage."
+        },
+        {
+          "type": "subheading",
+          "title": "Customs clearance",
+          "text": "Please use the Green Channel for your baggage clearance if you do not have controlled or prohibited items to declare, or have not exceeded your Duty-Free Concession. Please use the Red Channel if you have items to declare or are in doubt."
+        },
+        {
+          "type": "subheading",
+          "title": "Hotel reservations",
+          "text": "You can make these at the Hotel Reservation Counter with a S$10.00 per reservation deposit, deductible from your hotel bill at the end of your stay. These counters do not handle the transit hotels. For these, go to the Reception Desk on Level Three."
+        }
+      ]
+    },
+    {
+      "id": "s1_p2",
+      "section": 1,
+      "questionRange": [
+        6,
+        10
+      ],
+      "title": "Singapore Airport",
+      "instruction": "Read the text below and answer Questions 6–10.",
+      "blocks": [
+        {
+          "type": "subheading",
+          "title": "Goods and Services Tax (GST) relief",
+          "text": "A 3% Goods and Services Tax (GST) is levied on the sale of all goods imported into Singapore. If you are a visitor, returning citizen or permanent resident of Singapore, you may be granted GST relief under certain conditions."
+        },
+        {
+          "type": "subheading",
+          "title": "Tax-free shopping",
+          "text": "As a tourist or visitor, you can apply for a refund at Customs of the 3% GST on goods purchased during your stay in Singapore, provided you:"
+        },
+        {
+          "type": "list",
+          "text": "",
+          "items": [
+            "shop at stores with the ‘Tax Free Shopping’ logo",
+            "spend a minimum amount of S$100 at any one shop, and at least S$300 in total",
+            "obtain a Global Refund Cheque from the place of purchase."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "When collecting your refund you have several choices – cash, bank cheque, or Changi Airport Shopping Voucher, which comes with an additional 10% in value."
+        },
+        {
+          "type": "paragraph",
+          "text": "Please note that a handling fee will be deducted from the GST amount for the refund service."
+        }
+      ]
+    },
+    {
+      "id": "s1_p3",
+      "section": 1,
+      "questionRange": [
+        11,
+        14
+      ],
+      "title": "Singapore Guide",
+      "subtitle": "A walk around the Orchard Road district",
+      "instruction": "Read the text below and answer Questions 11–14.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The route begins just opposite the Orchard MRT station at the Singapore Marriott Hotel. This eye-catching landmark has a distinctive Chinese-styled green roof and red pillars."
+        },
+        {
+          "type": "paragraph",
+          "text": "In 1958 a former lace-pedlar, C. K. Tang, foresaw that the area could become a bustling shopping centre, since residents in the neighbouring Tanglin district had to pass en route to work at the commercial centre, Raffles Place. So with roof tiles brought in from his hometown in the Swatow province of China, Tang built a department store on what was then a cheap, isolated plot of land. The plot faced a cemetery, which is considered a bad omen in Chinese culture. His foresight paid off. Today, Tangs is one of Singapore’s most prominent and recognised home-grown department stores, proudly showcasing local fashion and household products. Even when the original building was torn down in 1982 to give way to the present superstore and skyscraper hotel, it retained its unique Chinese architecture."
+        },
+        {
+          "type": "paragraph",
+          "text": "From the foyer at Tangs, turn left to Lucky Plaza. One of the oldest along Orchard Road, this mall is a perennial favourite with shoppers. Be amazed by the staggering array of cosmetics, jewellery, leather goods and hi-fi equipment. Prices, though, are not always fixed, so bring along a good set of bargaining skills."
+        },
+        {
+          "type": "paragraph",
+          "text": "Coming out of Lucky Plaza, continue along Orchard Road and enter the Paragon Shopping Centre. Apart from a wide range of shops and restaurants, there is also a Singapore Airlines Service Centre to facilitate bookings and offer information to tourists. Also available are a number of computer terminals for self-booking. Check out the life-sized sculptures by a well-known Taiwanese sculptor, Sun Yu-li, outside the shopping centre. These were inspired by depictions of life in rock paintings dating back 20,000 years ago in Inner Mongolia."
+        }
+      ]
+    },
+    {
+      "id": "s2_p1",
+      "section": 2,
+      "questionRange": [
+        15,
+        20
+      ],
+      "title": "Writing a personal CV that will attract employers",
+      "instruction": "Read the text below and answer Questions 15–20.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You are unique. No-one has the same behavioural make-up that you have. Likewise, everyone’s career history is also unique. Why is it then that a great many CVs are mostly descriptions of past jobs or standard CV templates and give away very little about the individual behind the CV? It’s almost as if the majority of job seekers are afraid to let their own personality shine through."
+        },
+        {
+          "type": "paragraph",
+          "text": "Perhaps in a corporate world where everyone feels they have to have the same professional image – dress in dark, formal suits, for example – the same is subconsciously felt to be true for CV writing. But there’s a difficulty here: you want your CV to stand out and yet at the same time are afraid of saying anything that might make you stand out? The problem with the above thinking is painfully clear. Your CV will be dull, and likely to be swiftly passed over by an employer. Surely it is much better to be brave? To define your personal brand, as marketers might say. This isn’t about making unsupportable statements: it’s about choosing words that describe the qualities that drive your success. In short, what makes you good at your job."
+        },
+        {
+          "type": "paragraph",
+          "text": "Writing about oneself can sometimes be difficult. It involves the ability to see yourself from different people’s viewpoints. Working with a professional CV writer is one way to achieve that and to present your character positively within a CV. Asking a colleague that you trust is also a good way to find out how others see your strengths."
+        },
+        {
+          "type": "paragraph",
+          "text": "Try not to use classic recruitment clichés. Everyone says they have great ‘communication’ or ‘organisational’ skills. This gets ignored by recruiters. So, instead think carefully about who you are and what you bring and then try to describe yourself. In that way you give recruiters something original to engage with, something that grabs their attention."
+        }
+      ]
+    },
+    {
+      "id": "s2_p2",
+      "section": 2,
+      "questionRange": [
+        21,
+        27
+      ],
+      "title": "The value of being organised at work",
+      "instruction": "Read the text below and answer Questions 21–27.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Being organised is one of the most effective skills a businessperson can acquire because when we’re organised, we think more clearly. We’re in tune with our targets and know how to reach them. Here are my top tips to bring order to your business life:"
+        },
+        {
+          "type": "subheading",
+          "title": "Organise your workspace",
+          "text": "Don’t underestimate time lost or stress caused from an inefficient working environment."
+        },
+        {
+          "type": "list",
+          "text": "To restore order:",
+          "items": [
+            "Cut down documents and stationery to the bare essentials. Be ruthless and remove anything that doesn’t directly serve a function in your day-to-day activity. One or two carefully selected photos to make your desk feel like home are fine, but avoid too many.",
+            "Create locations where you will keep all your work materials to make retrieval easy. Do this logically based on where you tend to use the items; for example, store spare copy paper near the printer. Move outside your immediate reach anything you use infrequently. Always return items once you have used them so they’ll be where you expect them next time.",
+            "Frustration ensues when you’re searching for a client proposal, but it’s buried among random papers. Eliminate desktop chaos by using trays, magazine files, or whatever you fancy and add clear labels such as ‘In’, ‘Out’, ‘For Action’, ‘Current Projects’ or other relevant categories.",
+            "Be brutally honest about what you must keep. Studies suggest that 80% of what we file is never accessed again. Ask: do I know of a tax or legal requirement for retaining it? Why would this be important to me in future? Avoid ‘miscellaneous’ as a category – you won’t remember what’s in there."
+          ]
+        },
+        {
+          "type": "subheading",
+          "title": "Effective planning",
+          "text": "Plan your work; work your plan. Time spent planning saves untold hours in execution. Implementing regular planning strategies will sharpen your focus, thereby keeping you on track with your work."
+        },
+        {
+          "type": "paragraph",
+          "text": "Start planning today for tomorrow. Near the close of each work day, implement a 10- to 15-minute routine to wrap up loose ends and prioritise key tasks. A good plan for tomorrow allows you to clear your head and enjoy your evening."
+        },
+        {
+          "type": "paragraph",
+          "text": "Once a week, ring-fence a 60- to 90-minute appointment with yourself for larger scale planning. Use the time to do research or any of the thinking that normally takes a back seat."
+        }
+      ]
+    },
+    {
+      "id": "s3_p1",
+      "section": 3,
+      "questionRange": [
+        28,
+        40
+      ],
+      "title": "A significant development in mining safety",
+      "instruction": "Read the text on pages 27 and 28 and answer Questions 28–40.",
+      "blocks": [
+        {
+          "type": "section",
+          "label": "A",
+          "text": "Coal has been used as a source of fuel for over 5,000 years, but for most of that time it was probably gathered from places where it was exposed on the surface of the ground. It is possible that the Romans undertook some mining, but coal mines across Europe largely date from the 13th century. Thereafter coal production increased steadily and it gradually replaced charcoal and wood as a source of heat and energy.\n\nInitially, coal mines were fairly shallow, but they quickly reached the point where artificial lighting was necessary. At first the lights used would have been no different from those used domestically – candles and simple oil lamps. But as coal mines became deeper, miners encountered a new and terrible problem – firedamp. This was a natural gas, principally consisting of methane, that exploded on contact with a naked flame. The first known major firedamp explosion, which killed 99 people, took place in Belgium in 1514 and as new technology was used to mine at increasingly deep levels, the problem got worse."
+        },
+        {
+          "type": "section",
+          "label": "B",
+          "text": "The simplest solution was to improve the ventilation of the mine. Many mines had only one shaft leading from the surface down to the working area below. Ventilation could be improved to some extent by dividing this into a downcast (bringing in fresh air) and an upcast (returning foul air and firedamp to the surface).\n\nBut what was really needed was a safe lamp that could not ignite firedamp. The earliest forms of safety lighting sought to produce light without using a naked flame. One early method tried to utilise the fact that skins removed from decaying fish contain the element phosphorus, which emits light in the form of phosphorescence. Unfortunately, this phosphorus is highly toxic, flammable and can self-ignite – hardly desirable properties in a safety light.\n\nAn alternative was a device invented in about 1750, consisting of a flint which struck against a piece of iron when a handle was turned, creating a shower of sparks which lit up the surrounding area. These were believed to be too cool to ignite firedamp. This device had major drawbacks – extra manpower had to be used to operate it continuously, and it also required regular maintenance and replacement. But worst of all, it was not in fact safe, and numerous accidents were caused when the sparks ignited firedamp. Nonetheless, it was considered to be the least dangerous form of lighting at the time."
+        },
+        {
+          "type": "section",
+          "label": "C",
+          "text": "By about 1810 the problem was becoming acute, and in some cases there was no alternative to working in the dark. Some mines were being forced to stop production, with serious economic consequences for the mine owners and local communities. The general response, however, was to keep going and reluctantly accept the inevitable deaths from ignition of firedamp as a regrettable, but not especially remarkable, consequence of coal mining.\n\nThe miners themselves could do little – they were largely illiterate, and depended on the mine owners for a livelihood. However, the clerical, medical and legal professions were beginning to take notice. After 92 men and boys were killed in 1812 by an explosion at Felling Colliery in northern England, several professional people took action and a society was set up to raise funds for the discovery of new methods of lighting and ventilating mines. The first report of the society stated, ‘It is to scientific men only that we must look up for assistance in providing a cheap and effectual remedy.’"
+        },
+        {
+          "type": "section",
+          "label": "D",
+          "text": "As the leading chemist of the day, and an expert on gases, Sir Humphrey Davy was a natural choice from whom to seek help, and he was approached by the society in 1815. The general belief nowadays is that he was the inventor of the first miners’ safety lamp, in which the flame was enclosed by a mesh screen containing very small holes. Air could enter the lamp through the holes, but they were too small to allow the flame of the lamp to pass through them and ignite any firedamp present in the mine tunnels. Davy presented a paper describing the lamp in November 1815, and it was trialled in January 1816. However, a few weeks prior to Davy’s presentation, an engineer called George Stephenson had independently designed and demonstrated a lamp based on the same scientific principles. After much discussion and argument, he was eventually recognised as deserving equal credit for the discovery, but the time needed for this recognition to be given meant that the miners’ safety lamp had already been called the ‘Davy lamp’, and it is still called that today."
+        },
+        {
+          "type": "section",
+          "label": "E",
+          "text": "But in fact, the real inventor of the safety lamp was a man called Dr William Reid Clanny, who in 1813 had been awarded a silver medal by the Royal Society of Arts, Manufacturers and Commerce for his own version of a safety lamp. Clanny’s first lamp did not fulfil the needs of the ordinary working miner as it was rather heavy and cumbersome. But rather than seeking to glory in his achievement, he recognised its deficiencies and continued to work to improve it, as well as sharing his knowledge with others. George Stephenson acknowledged a debt to Clanny’s research, and Humphrey Davy visited him in 1815 shortly before completing the design for his own safety lamp but to this day Dr Clanny remains a forgotten hero."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "part": 1,
+      "label": "Section 1",
+      "title": "Questions 1–14",
+      "questionRange": [
+        1,
+        14
+      ],
+      "blocks": [
+        {
+          "type": "match",
+          "title": "Questions 1–5",
+          "instruction": "Which places would you go to in the following situations? Match each statement with the correct place, A–H. Write the correct letter, A–H, in boxes 1–5 on your answer sheet. List of Places",
+          "options": [
+            {
+              "key": "A",
+              "label": "Information Desk"
+            },
+            {
+              "key": "B",
+              "label": "Hotel Reservation Counter"
+            },
+            {
+              "key": "C",
+              "label": "Lost and Found Counter"
+            },
+            {
+              "key": "D",
+              "label": "Red Channel"
+            },
+            {
+              "key": "E",
+              "label": "Green Channel"
+            },
+            {
+              "key": "F",
+              "label": "Level Two"
+            },
+            {
+              "key": "G",
+              "label": "Reception Desk"
+            },
+            {
+              "key": "H",
+              "label": "Baggage Claim Belt"
+            }
+          ],
+          "items": [
+            {
+              "q": 1,
+              "label": "You find after your flight that your suitcase has split."
+            },
+            {
+              "q": 2,
+              "label": "You want to reserve a room at a transit hotel."
+            },
+            {
+              "q": 3,
+              "label": "You are not sure if you have bought too much in the duty-free shop."
+            },
+            {
+              "q": 4,
+              "label": "You are not sure where to collect your luggage after your flight."
+            },
+            {
+              "q": 5,
+              "label": "You need someone to help you with your suitcases."
+            }
+          ]
+        },
+        {
+          "type": "tfng",
+          "title": "Questions 6–10",
+          "instruction": "Do the following statements agree with the information given in the text on page 18? In boxes 6–10 on your answer sheet, write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+          "note": "TRUE / FALSE / NOT GIVEN",
+          "items": [
+            {
+              "q": 6,
+              "statement": "Everyone is obliged to pay 3% tax on goods they bring into Singapore."
+            },
+            {
+              "q": 7,
+              "statement": "You can only reclaim tax on purchases made in certain shops."
+            },
+            {
+              "q": 8,
+              "statement": "If you have spent a total of S$150 on your purchases, you can get a tax refund."
+            },
+            {
+              "q": 9,
+              "statement": "You have to reclaim your tax within a certain amount of time."
+            },
+            {
+              "q": 10,
+              "statement": "You will be charged a certain amount for administration when you get the tax back."
+            }
+          ]
+        },
+        {
+          "type": "sentences",
+          "title": "Questions 11–14",
+          "instruction": "Complete the sentences below. Choose NO MORE THAN THREE WORDS from the text for each answer. Write your answers in boxes 11–14 on your answer sheet.",
+          "items": [
+            {
+              "q": 11,
+              "segments": [
+                "The Singapore Marriott Hotel is described as an ",
+                {
+                  "q": 11,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                "."
+              ]
+            },
+            {
+              "q": 12,
+              "segments": [
+                "The land that Tang bought was located opposite a ",
+                {
+                  "q": 12,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                "."
+              ]
+            },
+            {
+              "q": 13,
+              "segments": [
+                "The ",
+                {
+                  "q": 13,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                " of the new Tang building is very similar to that of the original building."
+              ]
+            },
+            {
+              "q": 14,
+              "segments": [
+                "Access to several ",
+                {
+                  "q": 14,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                " at the Singapore Airlines Service Centre means that you don’t need to wait for assistance."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "label": "Section 2",
+      "title": "Questions 15–27",
+      "questionRange": [
+        15,
+        27
+      ],
+      "blocks": [
+        {
+          "type": "sentences",
+          "title": "Questions 15–20",
+          "instruction": "Complete the sentences below. Choose ONE WORD ONLY from the text for each answer. Write your answers in boxes 15–20 on your answer sheet.",
+          "items": [
+            {
+              "q": 15,
+              "segments": [
+                "Many job applicants do not dare to reveal in a CV what their real ",
+                {
+                  "q": 15,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                " is."
+              ]
+            },
+            {
+              "q": 16,
+              "segments": [
+                "If applicants do not include what makes them distinctive, their CVs are likely to appear ",
+                {
+                  "q": 16,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                " to the reader."
+              ]
+            },
+            {
+              "q": 17,
+              "segments": [
+                "Applicants need to find ways to define the ",
+                {
+                  "q": 17,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                " that make them do well in their work."
+              ]
+            },
+            {
+              "q": 18,
+              "segments": [
+                "It can be helpful for applicants to try to base a consideration of themselves on the ",
+                {
+                  "q": 18,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                " of others."
+              ]
+            },
+            {
+              "q": 19,
+              "segments": [
+                "Requesting the input of a dependable ",
+                {
+                  "q": 19,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                " can help an applicant work out their own good points."
+              ]
+            },
+            {
+              "q": 20,
+              "segments": [
+                "It is best to avoid the ",
+                {
+                  "q": 20,
+                  "placeholder": "Answer",
+                  "width": "md"
+                },
+                " used by many applicants when describing themselves in a CV."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "notes",
+          "title": "Questions 21–27",
+          "instruction": "Complete the notes below. Choose ONE WORD ONLY from the text for each answer. Write your answers in boxes 21–27 on your answer sheet.",
+          "sections": [
+            {
+              "heading": "How to become more organised at work — Maintaining order in the work area involves",
+              "items": [
+                [
+                  "keeping the minimum amount of necessary ",
+                  {
+                    "q": 21,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " and paperwork"
+                ],
+                [
+                  "restricting the number of personal ",
+                  {
+                    "q": 22,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " on the work surface"
+                ],
+                [
+                  "deciding on sensible ",
+                  {
+                    "q": 23,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " for things that are needed regularly or hardly ever"
+                ],
+                [
+                  "placing containers on the desk identified by ",
+                  {
+                    "q": 24,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " to organise on-going paperwork"
+                ],
+                [
+                  "storing documents if there is an official ",
+                  {
+                    "q": 25,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " to do so"
+                ]
+              ]
+            },
+            {
+              "heading": "Planning ahead is important because",
+              "items": [
+                [
+                  "in general, it will improve the employee’s ",
+                  {
+                    "q": 26,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " on work"
+                ],
+                [
+                  "thinking about the next day’s work ensures important ",
+                  {
+                    "q": 27,
+                    "placeholder": "One word",
+                    "width": "md"
+                  },
+                  " are given due attention"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "label": "Section 3",
+      "title": "Questions 28–40",
+      "questionRange": [
+        28,
+        40
+      ],
+      "blocks": [
+        {
+          "type": "match",
+          "title": "Questions 28–32",
+          "instruction": "The text on pages 27 and 28 has five sections, A–E. Choose the correct heading for each section from the list of headings below. Write the correct number, i–viii, in boxes 28–32 on your answer sheet. List of Headings",
+          "options": [
+            {
+              "key": "i",
+              "label": "A controversy over two versions of an invention"
+            },
+            {
+              "key": "ii",
+              "label": "The need to mine deeper for good quality coal"
+            },
+            {
+              "key": "iii",
+              "label": "Growing awareness of the need to improve conditions for miners"
+            },
+            {
+              "key": "iv",
+              "label": "A new danger caused by developments in mining"
+            },
+            {
+              "key": "v",
+              "label": "The impact of poor air quality in mines on miners’ health"
+            },
+            {
+              "key": "vi",
+              "label": "Early attempts to provide lighting without flames"
+            },
+            {
+              "key": "vii",
+              "label": "A demand by miners for new technology"
+            },
+            {
+              "key": "viii",
+              "label": "A person whose work never received full recognition"
+            }
+          ],
+          "items": [
+            {
+              "q": 28,
+              "label": "Section A"
+            },
+            {
+              "q": 29,
+              "label": "Section B"
+            },
+            {
+              "q": 30,
+              "label": "Section C"
+            },
+            {
+              "q": 31,
+              "label": "Section D"
+            },
+            {
+              "q": 32,
+              "label": "Section E"
+            }
+          ]
+        },
+        {
+          "type": "summary",
+          "title": "Questions 33–36",
+          "instruction": "Complete the summary below. Choose ONE WORD ONLY from the text for each answer. Write your answers in boxes 33–36 on your answer sheet.",
+          "paragraphs": [
+            [
+              "The problem of providing artificial lighting in coal mines"
+            ],
+            [
+              "Coal mines in Europe only really developed from the 13th century. As they became deeper, the methods used for lighting them created a serious risk of ",
+              {
+                "q": 33,
+                "width": "md"
+              },
+              " due to the presence of firedamp. One solution was to improve ventilation by separating the ",
+              {
+                "q": 34,
+                "width": "md"
+              },
+              " into two parts. However, better lighting was also needed. One suggestion was to use a chemical found in the skins of fish, but this was found to be unsafe. Another possibility was a device which created ",
+              {
+                "q": 35,
+                "width": "md"
+              },
+              ", as it was believed these would not ignite the gas. However, this required additional ",
+              {
+                "q": 36,
+                "width": "md"
+              },
+              " as well as maintenance and replacement, and it was also unsafe."
+            ]
+          ]
+        },
+        {
+          "type": "mcq",
+          "title": "Questions 37–40",
+          "instruction": "Choose the correct letter, A, B, C or D. Write the correct letter in boxes 37–40 on your answer sheet.",
+          "questions": [
+            {
+              "q": 37,
+              "prompt": "What does the writer say about mine owners in 1810?",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "Most of them disregarded safety issues."
+                },
+                {
+                  "key": "B",
+                  "label": "They were criticised for conditions in the mines."
+                },
+                {
+                  "key": "C",
+                  "label": "Most of them used unfair pressure to keep mines open."
+                },
+                {
+                  "key": "D",
+                  "label": "They were unaware of how dangerous the mines were."
+                }
+              ]
+            },
+            {
+              "q": 38,
+              "prompt": "According to the writer, what was the significance of the explosion at Felling Colliery in 1812?",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "It led to increased legal protection for miners."
+                },
+                {
+                  "key": "B",
+                  "label": "It led to a change in public attitudes to mining safety."
+                },
+                {
+                  "key": "C",
+                  "label": "It demonstrated the lack of concern of certain groups towards the miners."
+                },
+                {
+                  "key": "D",
+                  "label": "It started a movement to give miners proper training in safety procedures."
+                }
+              ]
+            },
+            {
+              "q": 39,
+              "prompt": "The lamp presented by Davy was safer than previous methods of lighting because its flame",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "could not remain alight for a long time."
+                },
+                {
+                  "key": "B",
+                  "label": "did not get large enough to ignite the firedamp."
+                },
+                {
+                  "key": "C",
+                  "label": "did not have any contact with the air."
+                },
+                {
+                  "key": "D",
+                  "label": "could not pass beyond the mesh screen."
+                }
+              ]
+            },
+            {
+              "q": 40,
+              "prompt": "What does the writer say about Davy and Stephenson?",
+              "options": [
+                {
+                  "key": "A",
+                  "label": "Davy refused to accept Stephenson’s work as it had not been fully trialled."
+                },
+                {
+                  "key": "B",
+                  "label": "Davy insisted on the safety lamp being named after him rather than Stephenson."
+                },
+                {
+                  "key": "C",
+                  "label": "Stephenson claimed Davy’s work was based on false principles."
+                },
+                {
+                  "key": "D",
+                  "label": "Stephenson produced a working example of a safety lamp before Davy."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Features",
+      "prompt": "You find after your flight that your suitcase has split.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 2,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Features",
+      "prompt": "You want to reserve a room at a transit hotel.",
+      "acceptedAnswers": [
+        "g"
+      ],
+      "displayAnswer": "G",
+      "explanation": ""
+    },
+    {
+      "number": 3,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Features",
+      "prompt": "You are not sure if you have bought too much in the duty-free shop.",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 4,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Features",
+      "prompt": "You are not sure where to collect your luggage after your flight.",
+      "acceptedAnswers": [
+        "f"
+      ],
+      "displayAnswer": "F",
+      "explanation": ""
+    },
+    {
+      "number": 5,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching Features",
+      "prompt": "You need someone to help you with your suitcases.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 6,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Everyone is obliged to pay 3% tax on goods they bring into Singapore.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 7,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "You can only reclaim tax on purchases made in certain shops.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 8,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "If you have spent a total of S$150 on your purchases, you can get a tax refund.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 9,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "You have to reclaim your tax within a certain amount of time.",
+      "acceptedAnswers": [
+        "not given"
+      ],
+      "displayAnswer": "NOT GIVEN",
+      "explanation": ""
+    },
+    {
+      "number": 10,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "You will be charged a certain amount for administration when you get the tax back.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 11,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Sentence Completion",
+      "prompt": "The Singapore Marriott Hotel is described as an ____.",
+      "acceptedAnswers": [
+        "eye-catching landmark"
+      ],
+      "displayAnswer": "eye-catching landmark",
+      "explanation": ""
+    },
+    {
+      "number": 12,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Sentence Completion",
+      "prompt": "The land that Tang bought was located opposite a ____.",
+      "acceptedAnswers": [
+        "cemetery"
+      ],
+      "displayAnswer": "cemetery",
+      "explanation": ""
+    },
+    {
+      "number": 13,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Sentence Completion",
+      "prompt": "The ____ of the new Tang building is very similar to that of the original building.",
+      "acceptedAnswers": [
+        "architecture",
+        "chinese architecture",
+        "unique architecture",
+        "unique chinese architecture"
+      ],
+      "displayAnswer": "(unique) (Chinese) architecture",
+      "explanation": ""
+    },
+    {
+      "number": 14,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Sentence Completion",
+      "prompt": "Access to several ____ at the Singapore Airlines Service Centre means that you don’t need to wait for assistance.",
+      "acceptedAnswers": [
+        "computer terminals",
+        "self-booking computer terminals",
+        "terminals for self-booking"
+      ],
+      "displayAnswer": "(self-booking) computer terminals / terminals for self-booking",
+      "explanation": ""
+    },
+    {
+      "number": 15,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "Many job applicants do not dare to reveal in a CV what their real ____ is.",
+      "acceptedAnswers": [
+        "personality"
+      ],
+      "displayAnswer": "personality",
+      "explanation": ""
+    },
+    {
+      "number": 16,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "If applicants do not include what makes them distinctive, their CVs are likely to appear ____ to the reader.",
+      "acceptedAnswers": [
+        "dull"
+      ],
+      "displayAnswer": "dull",
+      "explanation": ""
+    },
+    {
+      "number": 17,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "Applicants need to find ways to define the ____ that make them do well in their work.",
+      "acceptedAnswers": [
+        "qualities"
+      ],
+      "displayAnswer": "qualities",
+      "explanation": ""
+    },
+    {
+      "number": 18,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "It can be helpful for applicants to try to base a consideration of themselves on the ____ of others.",
+      "acceptedAnswers": [
+        "viewpoints"
+      ],
+      "displayAnswer": "viewpoints",
+      "explanation": ""
+    },
+    {
+      "number": 19,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "Requesting the input of a dependable ____ can help an applicant work out their own good points.",
+      "acceptedAnswers": [
+        "colleague"
+      ],
+      "displayAnswer": "colleague",
+      "explanation": ""
+    },
+    {
+      "number": 20,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Sentence Completion",
+      "prompt": "It is best to avoid the ____ used by many applicants when describing themselves in a CV.",
+      "acceptedAnswers": [
+        "clichés",
+        "cliches"
+      ],
+      "displayAnswer": "clichés / cliches",
+      "explanation": ""
+    },
+    {
+      "number": 21,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "keeping the minimum amount of necessary ____ and paperwork",
+      "acceptedAnswers": [
+        "stationery"
+      ],
+      "displayAnswer": "stationery",
+      "explanation": ""
+    },
+    {
+      "number": 22,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "restricting the number of personal ____ on the work surface",
+      "acceptedAnswers": [
+        "photos"
+      ],
+      "displayAnswer": "photos",
+      "explanation": ""
+    },
+    {
+      "number": 23,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "deciding on sensible ____ for things that are needed regularly or hardly ever",
+      "acceptedAnswers": [
+        "locations"
+      ],
+      "displayAnswer": "locations",
+      "explanation": ""
+    },
+    {
+      "number": 24,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "placing containers on the desk identified by ____ to organise on-going paperwork",
+      "acceptedAnswers": [
+        "labels"
+      ],
+      "displayAnswer": "labels",
+      "explanation": ""
+    },
+    {
+      "number": 25,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "storing documents if there is an official ____ to do so",
+      "acceptedAnswers": [
+        "requirement"
+      ],
+      "displayAnswer": "requirement",
+      "explanation": ""
+    },
+    {
+      "number": 26,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "in general, it will improve the employee’s ____ on work",
+      "acceptedAnswers": [
+        "focus"
+      ],
+      "displayAnswer": "focus",
+      "explanation": ""
+    },
+    {
+      "number": 27,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Note Completion",
+      "prompt": "thinking about the next day’s work ensures important ____ are given due attention",
+      "acceptedAnswers": [
+        "tasks"
+      ],
+      "displayAnswer": "tasks",
+      "explanation": ""
+    },
+    {
+      "number": 28,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section A",
+      "acceptedAnswers": [
+        "iv"
+      ],
+      "displayAnswer": "iv",
+      "explanation": ""
+    },
+    {
+      "number": 29,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section B",
+      "acceptedAnswers": [
+        "vi"
+      ],
+      "displayAnswer": "vi",
+      "explanation": ""
+    },
+    {
+      "number": 30,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section C",
+      "acceptedAnswers": [
+        "iii"
+      ],
+      "displayAnswer": "iii",
+      "explanation": ""
+    },
+    {
+      "number": 31,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section D",
+      "acceptedAnswers": [
+        "i"
+      ],
+      "displayAnswer": "i",
+      "explanation": ""
+    },
+    {
+      "number": 32,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching Headings",
+      "prompt": "Section E",
+      "acceptedAnswers": [
+        "viii"
+      ],
+      "displayAnswer": "viii",
+      "explanation": ""
+    },
+    {
+      "number": 33,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "As they became deeper, the methods used for lighting them created a serious risk of ____ due to the presence of firedamp.",
+      "acceptedAnswers": [
+        "explosion"
+      ],
+      "displayAnswer": "explosion",
+      "explanation": ""
+    },
+    {
+      "number": 34,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "One solution was to improve ventilation by separating the ____ into two parts.",
+      "acceptedAnswers": [
+        "shaft"
+      ],
+      "displayAnswer": "shaft",
+      "explanation": ""
+    },
+    {
+      "number": 35,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "Another possibility was a device which created ____, as it was believed these would not ignite the gas.",
+      "acceptedAnswers": [
+        "sparks"
+      ],
+      "displayAnswer": "sparks",
+      "explanation": ""
+    },
+    {
+      "number": 36,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary Completion",
+      "prompt": "However, this required additional ____ as well as maintenance and replacement, and it was also unsafe.",
+      "acceptedAnswers": [
+        "manpower"
+      ],
+      "displayAnswer": "manpower",
+      "explanation": ""
+    },
+    {
+      "number": 37,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "What does the writer say about mine owners in 1810?",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 38,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "According to the writer, what was the significance of the explosion at Felling Colliery in 1812?",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 39,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "The lamp presented by Davy was safer than previous methods of lighting because its flame",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 40,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple Choice",
+      "prompt": "What does the writer say about Davy and Stephenson?",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    }
+  ]
+}

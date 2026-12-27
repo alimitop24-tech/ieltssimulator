@@ -15,25 +15,17 @@ import {
   StructuredBlock,
   StructuredPart,
   TableBlock,
-  TfngBlock,
 } from '../types/structuredExam';
 import {
   TEST_CATALOG,
   getListeningMeta,
   getReadingMeta,
 } from '../data/testCatalog';
+import { getReadingSectionsFromPackage } from './readingPackageService';
 import { IELTS14_CONTENT, isIelts14TestId } from '../data/ielts14';
 import { IELTS15_EXTRA_CONTENT, isIelts15ExtraTestId } from '../data/ielts15';
 import { IELTS16_CONTENT, isIelts16TestId } from '../data/ielts16';
 import { IELTS17_CONTENT, isIelts17TestId } from '../data/ielts17';
-import {
-  TEST1_GOLD_MATCH_QS,
-  TEST1_MATERNITY_QS,
-  TEST1_RICE_COOKERS,
-  TEST1_RICE_QS,
-  TEST1_SECTION3_MCQ,
-  TEST1_TFNG,
-} from '../data/ielts15/test1Reading';
 import {
   TEST1_BIRTH_ORDER_ITEMS,
   TEST1_PART2_MCQ,
@@ -41,14 +33,6 @@ import {
   TEST1_PART3_TWO,
   TEST1_PERSONALITY_TRAITS,
 } from '../data/ielts15/test1Listening';
-import {
-  HEADING_LIST,
-  MUSEUM_NAMES,
-  SECTION1_MUSEUM_QUESTIONS,
-  SECTION1_TFNG_QUESTIONS,
-  SECTION3_HEADING_QUESTIONS,
-  SECTION3_MCQ,
-} from '../data/ielts15/test2Reading';
 import {
   PART2_MAP_ITEMS,
   PART2_MCQ,
@@ -78,7 +62,7 @@ export interface DrillSet {
 
 interface DrillTypeSummary {
   questionType: QuestionTypeCategory;
-  module: 'reading' | 'listening' | 'mixed';
+  module: 'listening' | 'reading';
   description: string;
   totalSets: number;
   unlockedSets: number;
@@ -169,7 +153,14 @@ function extractBlockQuestionNumbers(block: StructuredBlock): number[] {
       for (const item of block.items) nums.push(item.q);
       break;
     case 'tfng':
-      for (const q of block.questions) nums.push(q.q);
+      for (const item of block.items) nums.push(item.q);
+      break;
+    case 'summary':
+      for (const para of block.paragraphs) {
+        for (const seg of para) {
+          if (typeof seg !== 'string') nums.push(seg.q);
+        }
+      }
       break;
   }
   return nums;
@@ -180,6 +171,10 @@ function getStructuredBlocksForPart(
   module: 'listening' | 'reading',
   part: number
 ): StructuredBlock[] {
+  if (module === 'reading') {
+    const sections = getReadingSectionsFromPackage(testId);
+    return sections.find((p) => p.part === part)?.blocks ?? [];
+  }
   const content = isIelts14TestId(testId)
     ? IELTS14_CONTENT[testId]
     : isIelts16TestId(testId)
@@ -190,8 +185,7 @@ function getStructuredBlocksForPart(
     ? IELTS15_EXTRA_CONTENT[testId]
     : null;
   if (!content) return [];
-  const list: StructuredPart[] =
-    module === 'listening' ? content.listeningParts : content.readingSections;
+  const list: StructuredPart[] = content.listeningParts;
   return list.find((p) => p.part === part)?.blocks ?? [];
 }
 
@@ -215,13 +209,7 @@ function filterBlocksByQuestionSet(
     }
 
     // Partial match slicing for clean question-type filtering
-    if (block.type === 'tfng') {
-      const qs = block.questions.filter((q) => targetNums.has(q.q));
-      if (qs.length > 0) {
-        matchedBlocks.push({ ...block, questions: qs });
-        qs.forEach((q) => coveredNums.add(q.q));
-      }
-    } else if (block.type === 'mcq') {
+    if (block.type === 'mcq') {
       const qs = block.questions.filter((q) => targetNums.has(q.q));
       if (qs.length > 0) {
         matchedBlocks.push({ ...block, questions: qs });
@@ -239,8 +227,14 @@ function filterBlocksByQuestionSet(
         matchedBlocks.push({ ...block, items });
         items.forEach((i) => coveredNums.add(i.q));
       }
+    } else if (block.type === 'tfng') {
+      const items = block.items.filter((i) => targetNums.has(i.q));
+      if (items.length > 0) {
+        matchedBlocks.push({ ...block, items });
+        items.forEach((i) => coveredNums.add(i.q));
+      }
     } else {
-      // Notes/Table/Flowchart/ChooseTwo/Map: keep intact when majority match
+      // Notes/Table/Flowchart/Summary/ChooseTwo/Map: keep intact when majority match
       matchedBlocks.push(block);
       matching.forEach((n) => coveredNums.add(n));
     }
@@ -263,73 +257,6 @@ function buildLegacyBlocks(
   const targetNums = new Set(questions.map((q) => q.number));
   const coveredNums = new Set<number>();
   const blocks: StructuredBlock[] = [];
-
-  if (testId === 'test1' && module === 'reading') {
-    const tfngItems = TEST1_TFNG.filter((q) => targetNums.has(q.number));
-    if (tfngItems.length > 0) {
-      const block: TfngBlock = {
-        type: 'tfng',
-        instruction: 'Choose TRUE, FALSE or NOT GIVEN according to the passage.',
-        questions: tfngItems.map((q) => ({ q: q.number, text: q.prompt })),
-      };
-      blocks.push(block);
-      tfngItems.forEach((q) => coveredNums.add(q.number));
-    }
-
-    const riceItems = TEST1_RICE_QS.filter((q) => targetNums.has(q.number));
-    if (riceItems.length > 0) {
-      const block: MatchBlock = {
-        type: 'match',
-        instruction: 'Choose the correct rice cooker review (A–E). You may use any letter more than once.',
-        boxTitle: 'List of Rice Cookers',
-        options: TEST1_RICE_COOKERS.map((r) => ({ key: r.key, label: r.name })),
-        items: riceItems.map((q) => ({ q: q.number, label: q.prompt })),
-      };
-      blocks.push(block);
-      riceItems.forEach((q) => coveredNums.add(q.number));
-    }
-
-    const mcqItems = TEST1_SECTION3_MCQ.filter((q) => targetNums.has(q.number));
-    if (mcqItems.length > 0) {
-      const block: McqBlock = {
-        type: 'mcq',
-        instruction: 'Choose the correct letter, A, B, C or D.',
-        questions: mcqItems.map((q) => ({
-          q: q.number,
-          prompt: q.question,
-          options: q.options.map((o) => ({ key: o.key, label: o.text })),
-        })),
-      };
-      blocks.push(block);
-      mcqItems.forEach((q) => coveredNums.add(q.number));
-    }
-
-    const goldItems = TEST1_GOLD_MATCH_QS.filter((q) => targetNums.has(q.number));
-    if (goldItems.length > 0) {
-      const block: MatchBlock = {
-        type: 'match',
-        instruction: 'Match each statement with the correct letter, A–D.',
-        options: ['A', 'B', 'C', 'D'].map((k) => ({ key: k, label: k })),
-        items: goldItems.map((q) => ({ q: q.number, label: q.prompt })),
-      };
-      blocks.push(block);
-      goldItems.forEach((q) => coveredNums.add(q.number));
-    }
-
-    const maternityItems = TEST1_MATERNITY_QS.filter((q) => targetNums.has(q.number));
-    if (maternityItems.length > 0) {
-      const block: SentencesBlock = {
-        type: 'sentences',
-        instruction: 'Complete each sentence using words from the text.',
-        items: maternityItems.map((q) => ({
-          q: q.number,
-          segments: splitPromptIntoSegments(q.prompt, q.number),
-        })),
-      };
-      blocks.push(block);
-      maternityItems.forEach((q) => coveredNums.add(q.number));
-    }
-  }
 
   if (testId === 'test1' && module === 'listening') {
     const p1NotesItems = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((n) => targetNums.has(n));
@@ -470,109 +397,6 @@ function buildLegacyBlocks(
       blocks.push(ct);
       coveredNums.add(TEST1_PART3_TWO.numbers[0]);
       coveredNums.add(TEST1_PART3_TWO.numbers[1]);
-    }
-  }
-
-  if (testId === 'test2' && module === 'reading') {
-    const tfngItems = SECTION1_TFNG_QUESTIONS.filter((q) => targetNums.has(q.number));
-    if (tfngItems.length > 0) {
-      blocks.push({
-        type: 'tfng',
-        instruction: 'Choose TRUE, FALSE or NOT GIVEN according to the passage.',
-        questions: tfngItems.map((q) => ({ q: q.number, text: q.prompt })),
-      });
-      tfngItems.forEach((q) => coveredNums.add(q.number));
-    }
-
-    const museumItems = SECTION1_MUSEUM_QUESTIONS.filter((q) => targetNums.has(q.number));
-    if (museumItems.length > 0) {
-      blocks.push({
-        type: 'match',
-        instruction: 'Choose the correct museum (A–E). You may use any letter more than once.',
-        boxTitle: 'Local Museums',
-        options: MUSEUM_NAMES.map((m) => ({ key: m.key, label: m.name })),
-        items: museumItems.map((q) => ({ q: q.number, label: q.prompt })),
-      });
-      museumItems.forEach((q) => coveredNums.add(q.number));
-    }
-
-    const s2TableItems = [15, 16, 17, 18, 19, 20].filter((n) => targetNums.has(n));
-    if (s2TableItems.length > 0 && part === 2) {
-      blocks.push({
-        type: 'table',
-        title: 'Safety for Plumbers',
-        instruction: 'Complete the table below. Choose NO MORE THAN ONE WORD from the text for each answer.',
-        headers: ['Type of danger', 'Examples', 'Risks involved', 'Necessary action'],
-        rows: [
-          [
-            ['Biohazard'],
-            [{ q: 15, width: 'md' }, ', mould, bacteria, algae'],
-            ['can lead to disease and death'],
-            ['use protective clothing and equipment'],
-          ],
-          [
-            ['Confined spaces'],
-            ['contaminants e.g. gases, vapours and dusts'],
-            ['injury from fire or explosion'],
-            ['follow Safe Work code of practice'],
-          ],
-          [
-            ['Confined spaces'],
-            ['high concentrations of harmful airborne contaminants e.g. carbon monoxide'],
-            [{ q: 16, width: 'md' }],
-            ['follow Safe Work code of practice'],
-          ],
-          [
-            ['Confined spaces'],
-            ['water'],
-            [{ q: 17, width: 'md' }],
-            ['cut off water sources'],
-          ],
-          [
-            ['Electricity'],
-            ['metal pipes which are conductive'],
-            ['death from electrocution'],
-            [
-              '– use insulated ',
-              { q: 18, width: 'md' },
-              ' and appropriate equipment\n– ensure equipment has ',
-              { q: 19, width: 'md' },
-              ' on to show it is safe\n– make sure electricity has been ',
-              { q: 20, width: 'md' },
-            ],
-          ],
-        ],
-      });
-      [15, 16, 17, 18, 19, 20].forEach((n) => {
-        if (targetNums.has(n)) coveredNums.add(n);
-      });
-    }
-
-    const headingItems = SECTION3_HEADING_QUESTIONS.filter((q) => targetNums.has(q.number));
-    if (headingItems.length > 0) {
-      blocks.push({
-        type: 'match',
-        instruction: 'Choose the correct heading for each section from the list below.',
-        boxTitle: 'List of Headings',
-        options: HEADING_LIST.map((h) => ({ key: h.key, label: h.text })),
-        items: headingItems.map((q) => ({ q: q.number, label: q.prompt })),
-        selectLabel: 'Choose heading...',
-      });
-      headingItems.forEach((q) => coveredNums.add(q.number));
-    }
-
-    const mcqItems = SECTION3_MCQ.filter((q) => targetNums.has(q.number));
-    if (mcqItems.length > 0) {
-      blocks.push({
-        type: 'mcq',
-        instruction: 'Choose the correct letter, A, B, C or D.',
-        questions: mcqItems.map((q) => ({
-          q: q.number,
-          prompt: q.question,
-          options: q.options.map((o) => ({ key: o.key, label: o.text })),
-        })),
-      });
-      mcqItems.forEach((q) => coveredNums.add(q.number));
     }
   }
 
@@ -782,7 +606,7 @@ function buildDrillSet(
     blocks.push(buildFallbackBlock(uncovered));
   }
 
-  const perQ = module === 'reading' ? 1.5 : 1.0;
+  const perQ = 1.0;
   const estimatedMinutes = Math.max(3, Math.ceil(sorted.length * perQ));
 
   return {
@@ -806,14 +630,21 @@ function buildDrillSet(
 
 let cachedCatalog: DrillSet[] | null = null;
 
+export function invalidateDrillCatalogCache(): void {
+  cachedCatalog = null;
+}
+
 export function getAllDrillSets(): DrillSet[] {
   if (cachedCatalog) return cachedCatalog;
 
   const sets: DrillSet[] = [];
   for (const test of TEST_CATALOG) {
-    const modules: Array<['reading' | 'listening', QuestionMeta[]]> = [
-      ['reading', getReadingMeta(test.id)],
+    const readingMeta = test.hasReading ? getReadingMeta(test.id) : [];
+    const modules: Array<['listening' | 'reading', QuestionMeta[]]> = [
       ['listening', getListeningMeta(test.id)],
+      ...(readingMeta.length > 0
+        ? ([['reading', readingMeta]] as Array<['listening' | 'reading', QuestionMeta[]]>)
+        : []),
     ];
     for (const [mod, metaList] of modules) {
       const grouped = new Map<string, QuestionMeta[]>();
@@ -871,7 +702,7 @@ export function computeDrillTypeSummaries(
   unlockedTestIds: ReadonlySet<TestId>,
   freeTestIds: ReadonlySet<TestId>,
   history: DrillRecord[],
-  moduleFilter: 'all' | 'reading' | 'listening',
+  moduleFilter: 'all' | 'listening' | 'reading',
   testFilter: 'all' | TestId
 ): DrillTypeSummary[] {
   const relevantSets = allSets.filter((s) => {
@@ -894,9 +725,10 @@ export function computeDrillTypeSummaries(
     const unlocked = sets.filter(
       (s) => freeTestIds.has(s.testId) || unlockedTestIds.has(s.testId)
     );
-    const mods = new Set(sets.map((s) => s.module));
-    const moduleKind: 'reading' | 'listening' | 'mixed' =
-      mods.size === 2 ? 'mixed' : mods.has('reading') ? 'reading' : 'listening';
+    const hasReading = sets.some((s) => s.module === 'reading');
+    const hasListening = sets.some((s) => s.module === 'listening');
+    const moduleKind: 'listening' | 'reading' =
+      moduleFilter === 'reading' || (hasReading && !hasListening) ? 'reading' : 'listening';
 
     const typeHistory = relevantHistory.filter((h) => h.questionType === type);
     const totalCorrect = typeHistory.reduce((acc, r) => acc + r.rawScore, 0);
@@ -921,10 +753,21 @@ export function computeDrillTypeSummaries(
 
 export function getWeakestDrillType(
   history: DrillRecord[]
-): { questionType: QuestionTypeCategory; module: 'reading' | 'listening'; accuracyPct: number; attempts: number } | null {
+): {
+  questionType: QuestionTypeCategory;
+  module: 'listening' | 'reading';
+  accuracyPct: number;
+  attempts: number;
+} | null {
   const buckets = new Map<
     string,
-    { questionType: QuestionTypeCategory; module: 'reading' | 'listening'; correct: number; total: number; attempts: number }
+    {
+      questionType: QuestionTypeCategory;
+      module: 'listening' | 'reading';
+      correct: number;
+      total: number;
+      attempts: number;
+    }
   >();
   for (const r of history) {
     const key = `${r.module}::${r.questionType}`;

@@ -18,7 +18,7 @@ import {
   SaveDrillPayload,
   TestId,
 } from '../types/exam';
-import { ALL_TEST_IDS, parseHighlights, serializeHighlights } from './firestoreService';
+import { ALL_TEST_IDS } from './firestoreService';
 
 const STORAGE_LOCAL_DRILLS = 'ielts15_local_drills';
 const MAX_DRILL_KEY_LEN = 120;
@@ -72,7 +72,12 @@ export function loadLocalDrills(): DrillRecord[] {
       .filter((item): item is DrillRecord => {
         if (!item || typeof item !== 'object') return false;
         const r = item as Record<string, unknown>;
-        return isTestId(r.testId) && isQuestionType(r.questionType) && typeof r.id === 'string';
+        return (
+          isTestId(r.testId) &&
+          isQuestionType(r.questionType) &&
+          typeof r.id === 'string' &&
+          (r.module === 'listening' || r.module === 'reading')
+        );
       })
       .slice(0, 100);
   } catch {
@@ -117,14 +122,13 @@ export async function fetchUserDrills(uid: string): Promise<DrillRecord[]> {
         );
         const mode: DrillMode = data.mode === 'retry_missed' ? 'retry_missed' : 'standard';
         const module: 'listening' | 'reading' =
-          data.module === 'listening' ? 'listening' : 'reading';
+          data.module === 'reading' ? 'reading' : 'listening';
         const part = Math.max(1, Math.min(4, Number.isFinite(data.part) ? Math.round(Number(data.part)) : 1));
         const timeSpentSeconds = Math.max(
           0,
           Math.min(86400, Number.isFinite(data.timeSpentSeconds) ? Math.round(Number(data.timeSpentSeconds)) : 0)
         );
 
-        const rHighlights = parseHighlights(data.readingHighlights);
         const rec: DrillRecord = {
           id: String(data.id ?? d.id),
           ownerId: String(data.ownerId ?? uid),
@@ -140,7 +144,6 @@ export async function fetchUserDrills(uid: string): Promise<DrillRecord[]> {
           timeSpentSeconds,
           timed: Boolean(data.timed),
           mode,
-          ...(rHighlights.length > 0 ? { readingHighlights: rHighlights } : {}),
           completedAtIso: String(data.completedAtIso ?? timestampToIso(data.createdAt) ?? new Date().toISOString()).slice(0, MAX_COMPLETED_ISO_LEN),
           createdAtIso: timestampToIso(data.createdAt),
         };
@@ -173,11 +176,6 @@ export async function createDrillRecord(
   const sectionLabel = payload.sectionLabel.trim().slice(0, MAX_SECTION_LABEL_LEN) || `Section ${part}`;
   const completedAtIso = payload.completedAtIso.slice(0, MAX_COMPLETED_ISO_LEN);
 
-  const serializedHighlights =
-    payload.readingHighlights && payload.readingHighlights.length > 0
-      ? serializeHighlights(payload.readingHighlights)
-      : [];
-
   const docPayload: Record<string, unknown> = {
     id: drillId,
     ownerId: uid,
@@ -197,10 +195,6 @@ export async function createDrillRecord(
     createdAt: serverTimestamp(),
   };
 
-  if (serializedHighlights.length > 0) {
-    docPayload.readingHighlights = serializedHighlights;
-  }
-
   try {
     await setDoc(ref, docPayload);
     return {
@@ -218,7 +212,6 @@ export async function createDrillRecord(
       timeSpentSeconds,
       timed: Boolean(payload.timed),
       mode: payload.mode,
-      ...(serializedHighlights.length > 0 ? { readingHighlights: serializedHighlights } : {}),
       completedAtIso,
       createdAtIso: new Date().toISOString(),
     };

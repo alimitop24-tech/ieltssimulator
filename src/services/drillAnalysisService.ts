@@ -252,7 +252,7 @@ export function runLocalMistakeCheck(
   }
   while (actionSteps.length < 3) {
     if (!actionSteps.some((s) => s.includes('Retry'))) {
-      actionSteps.push('Use "Retry Missed" on the wrong questions immediately while the passage/audio is fresh.');
+      actionSteps.push('Use "Retry Missed" on the wrong questions immediately while the audio is fresh.');
     } else if (!actionSteps.some((s) => s.includes('notes'))) {
       actionSteps.push('Save this summary to your plan notes so you can verify progress on Day 6 and Day 10.');
     } else {
@@ -492,10 +492,11 @@ export function buildSpellingVocabularyPayload(
   entry: SpellingMistakeEntry,
   testId?: TestId
 ): SaveVocabularyPayload {
-  const modLabel = entry.module === 'listening' ? 'Listening' : 'Reading';
+  const modLabel = entry.module === 'reading' ? 'Reading' : 'Listening';
+  const secPrefix = entry.module === 'reading' ? 'S' : 'P';
   return {
     word: entry.correctWord.slice(0, 120),
-    meaning: `Misspelled: "${entry.userSpelling}" · ${modLabel} P${entry.part} Q${entry.number}`.slice(
+    meaning: `Misspelled: "${entry.userSpelling}" · ${modLabel} ${secPrefix}${entry.part} Q${entry.number}`.slice(
       0,
       600
     ),

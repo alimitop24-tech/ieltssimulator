@@ -37,7 +37,7 @@ export const NavigatorBar: React.FC<NavigatorBarProps> = ({
   onToggleFlag,
 }) => {
   const questionBtnRefs = useRef<Record<number, HTMLButtonElement | null>>({});
-  const groups = module === 'listening' ? LISTENING_PARTS : READING_SECTIONS;
+  const groups = module === 'reading' ? READING_SECTIONS : LISTENING_PARTS;
   const currentGroup = groups.find((g) => g.part === activePart) ?? groups[0];
   const [start, end] = currentGroup.range;
   const questionNums = Array.from({ length: end - start + 1 }, (_, i) => start + i);

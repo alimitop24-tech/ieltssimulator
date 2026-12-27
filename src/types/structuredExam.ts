@@ -65,13 +65,6 @@ export interface MatchBlock {
   selectLabel?: string;
 }
 
-export interface TfngBlock {
-  type: 'tfng';
-  title?: string;
-  instruction?: string;
-  questions: Array<{ q: number; text: string }>;
-}
-
 export interface MapBlock {
   type: 'map';
   title: string;
@@ -79,6 +72,21 @@ export interface MapBlock {
   variant: 'stevenson' | 'recreation' | 'croftValley' | 'branleyCastle';
   letters: string[];
   items: Array<{ q: number; label: string }>;
+}
+
+export interface TfngBlock {
+  type: 'tfng';
+  title?: string;
+  instruction?: string;
+  note?: string;
+  items: Array<{ q: number; statement: string }>;
+}
+
+export interface SummaryBlock {
+  type: 'summary';
+  title?: string;
+  instruction?: string;
+  paragraphs: StructuredTextSegment[][];
 }
 
 export type StructuredBlock =
@@ -89,8 +97,9 @@ export type StructuredBlock =
   | McqBlock
   | ChooseTwoBlock
   | MatchBlock
+  | MapBlock
   | TfngBlock
-  | MapBlock;
+  | SummaryBlock;
 
 export interface StructuredPart {
   part: number;
@@ -120,6 +129,6 @@ export interface WritingTasksPair {
 
 export interface StructuredTestContent {
   listeningParts: StructuredPart[];
-  readingSections: StructuredPart[];
+  readingSections?: StructuredPart[];
   writing: WritingTasksPair;
 }

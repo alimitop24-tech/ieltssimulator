@@ -32,7 +32,7 @@ export function getListeningBand(raw: number): number {
 /**
  * Official IELTS General Training Reading Raw Score (0–40) -> Band Score conversion table
  */
-export function getGeneralReadingBand(raw: number): number {
+export function getReadingBand(raw: number): number {
   if (raw >= 40) return 9.0;
   if (raw >= 39) return 8.5;
   if (raw >= 37) return 8.0;
@@ -135,7 +135,7 @@ export function gradeModule(
   results.sort((a, b) => a.meta.number - b.meta.number);
 
   const rawScore = results.filter((r) => r.isCorrect).length;
-  const bandScore = module === 'listening' ? getListeningBand(rawScore) : getGeneralReadingBand(rawScore);
+  const bandScore = module === 'reading' ? getReadingBand(rawScore) : getListeningBand(rawScore);
 
   return {
     module,

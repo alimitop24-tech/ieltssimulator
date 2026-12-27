@@ -1,6 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Flag } from 'lucide-react';
-import { AnswerMap, FontScale, HighlightRange, SaveVocabularyPayload, TestId } from '../../types/exam';
+import {
+  AnswerMap,
+  FontScale,
+  HighlightRange,
+  SaveVocabularyPayload,
+  TestId,
+} from '../../types/exam';
 import {
   ChooseTwoBlock,
   FlowchartBlock,
@@ -12,6 +18,7 @@ import {
   StructuredBlock,
   StructuredPart,
   StructuredTextSegment,
+  SummaryBlock,
   TableBlock,
   TfngBlock,
 } from '../../types/structuredExam';
@@ -24,8 +31,6 @@ import {
 import { LocalAudioPlayer } from './LocalAudioPlayer';
 import { PassagePane } from './PassagePane';
 import { SelectionVocabBar } from '../vocabulary/SelectionVocabBar';
-
-const TFNG_OPTIONS = ['TRUE', 'FALSE', 'NOT GIVEN'] as const;
 
 interface SharedRendererProps {
   activeQuestion: number;
@@ -48,7 +53,6 @@ export const StructuredBlocksView: React.FC<
   SharedRendererProps & {
     part: StructuredPart;
     fontScale: FontScale;
-    onMobileReadPassage?: (qNum: number) => void;
     hideHeader?: boolean;
   }
 > = ({
@@ -62,7 +66,6 @@ export const StructuredBlocksView: React.FC<
   onToggleFlag,
   onBlurQuestion,
   onSubmitQuestion,
-  onMobileReadPassage,
   hideHeader = false,
 }) => {
   const textSizeClass =
@@ -584,70 +587,6 @@ export const StructuredBlocksView: React.FC<
     );
   };
 
-  const renderTfng = (block: TfngBlock, idx: number) => (
-    <div key={`tfng-${idx}`} className="space-y-3">
-      {(block.title || block.instruction) && (
-        <div className="space-y-0.5">
-          {block.title && (
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              {block.title}
-            </h3>
-          )}
-          {block.instruction && (
-            <p className="text-xs text-slate-600 dark:text-slate-400">{block.instruction}</p>
-          )}
-        </div>
-      )}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg divide-y divide-slate-200 dark:divide-slate-800">
-        {block.questions.map((q) => {
-          const selected = (answers[q.q] || '').toUpperCase();
-          return (
-            <div
-              key={q.q}
-              id={`q-input-${q.q}`}
-              onClick={() => onFocusQuestion(q.q)}
-              className={`p-4 space-y-2.5 transition-colors ${
-                activeQuestion === q.q ? 'bg-slate-50/90 dark:bg-slate-800/40' : ''
-              }`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-start gap-2.5">
-                  <span className="inline-flex items-center justify-center min-w-[24px] h-[24px] px-1 text-xs font-mono font-semibold rounded bg-[#1e3a5f] text-white dark:bg-sky-500 dark:text-slate-950 tabular-nums shrink-0 mt-0.5">
-                    {q.q}
-                  </span>
-                  <p className="text-slate-900 dark:text-slate-100 leading-snug">{q.text}</p>
-                </div>
-                {renderFlagBtn(q.q)}
-              </div>
-              <div className="flex flex-wrap gap-2 pl-8">
-                {TFNG_OPTIONS.map((opt) => {
-                  const active = selected === opt;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => {
-                        onFocusQuestion(q.q);
-                        onAnswerChange(q.q, opt);
-                      }}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap shrink-0 ${
-                        active
-                          ? 'bg-[#1e3a5f] text-white border-[#1e3a5f] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-
   const renderMap = (block: MapBlock, idx: number) => {
     const qNums = block.items.map((i) => i.q);
     const minQ = Math.min(...qNums);
@@ -748,6 +687,104 @@ export const StructuredBlocksView: React.FC<
     );
   };
 
+  const renderTfng = (block: TfngBlock, idx: number) => (
+    <div key={`tfng-${idx}`} className="space-y-3">
+      {(block.title || block.instruction || block.note) && (
+        <div className="space-y-0.5">
+          {block.title && (
+            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              {block.title}
+            </h3>
+          )}
+          {block.instruction && (
+            <p className="text-xs text-slate-600 dark:text-slate-400">{block.instruction}</p>
+          )}
+          {block.note && (
+            <p className="text-xs italic text-slate-500 dark:text-slate-400">{block.note}</p>
+          )}
+        </div>
+      )}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg divide-y divide-slate-200 dark:divide-slate-800">
+        {block.items.map((item) => {
+          const selected = (answers[item.q] || '').toUpperCase();
+          return (
+            <div
+              key={item.q}
+              id={`q-input-${item.q}`}
+              onClick={() => onFocusQuestion(item.q)}
+              className={`p-4 space-y-2.5 transition-colors ${
+                activeQuestion === item.q ? 'bg-slate-50/90 dark:bg-slate-800/40' : ''
+              }`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start gap-2.5">
+                  <span
+                    className={`inline-flex items-center justify-center min-w-[24px] h-[24px] px-1 text-xs font-mono font-semibold rounded tabular-nums shrink-0 mt-0.5 ${
+                      activeQuestion === item.q
+                        ? 'bg-[#1e3a5f] text-white dark:bg-sky-500 dark:text-slate-950'
+                        : 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100'
+                    }`}
+                  >
+                    {item.q}
+                  </span>
+                  <p className="text-slate-900 dark:text-slate-100 leading-snug">
+                    {item.statement}
+                  </p>
+                </div>
+                {renderFlagBtn(item.q)}
+              </div>
+              <div className="flex flex-wrap gap-2 pl-8">
+                {(['TRUE', 'FALSE', 'NOT GIVEN'] as const).map((opt) => {
+                  const active = selected === opt;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onFocusQuestion(item.q);
+                        onAnswerChange(item.q, opt);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'bg-[#1e3a5f] text-white border-[#1e3a5f] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500'
+                          : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  const renderSummary = (block: SummaryBlock, idx: number) => (
+    <div key={`summary-${idx}`} className="space-y-3">
+      {(block.title || block.instruction) && (
+        <div className="space-y-0.5">
+          {block.title && (
+            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              {block.title}
+            </h3>
+          )}
+          {block.instruction && (
+            <p className="text-xs text-slate-600 dark:text-slate-400">{block.instruction}</p>
+          )}
+        </div>
+      )}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-5 space-y-4 leading-loose text-slate-800 dark:text-slate-200">
+        {block.paragraphs.map((para, pIdx) => (
+          <p key={pIdx}>{renderSegments(para)}</p>
+        ))}
+      </div>
+    </div>
+  );
+
   const renderBlock = (block: StructuredBlock, idx: number) => {
     switch (block.type) {
       case 'notes':
@@ -764,10 +801,12 @@ export const StructuredBlocksView: React.FC<
         return renderChooseTwo(block, idx);
       case 'match':
         return renderMatch(block, idx);
-      case 'tfng':
-        return renderTfng(block, idx);
       case 'map':
         return renderMap(block, idx);
+      case 'tfng':
+        return renderTfng(block, idx);
+      case 'summary':
+        return renderSummary(block, idx);
     }
   };
 
@@ -779,15 +818,6 @@ export const StructuredBlocksView: React.FC<
             <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100">
               {part.label} · Questions {part.questionRange[0]}–{part.questionRange[1]}
             </h2>
-            {onMobileReadPassage && (
-              <button
-                type="button"
-                onClick={() => onMobileReadPassage(part.questionRange[0])}
-                className="lg:hidden text-xs font-medium text-[#1e3a5f] dark:text-sky-400 hover:underline whitespace-nowrap shrink-0"
-              >
-                Read passage
-              </button>
-            )}
           </div>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">{part.title}</p>
         </div>
@@ -892,6 +922,7 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
   const [splitPct, setSplitPct] = useState(52);
   const [mobilePane, setMobilePane] = useState<'passage' | 'questions'>('passage');
   const [isDragging, setIsDragging] = useState(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const questionsScrollRef = useRef<HTMLElement>(null);
 
@@ -918,9 +949,9 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
     };
   }, [isDragging]);
 
-  const section = sections.find((s) => s.part === activeSection) ?? sections[0];
-  const rangeLabel = section
-    ? `${section.questionRange[0]}–${section.questionRange[1]}`
+  const currentSection = sections.find((s) => s.part === activeSection) ?? sections[0];
+  const rangeLabel = currentSection
+    ? `${currentSection.questionRange[0]}–${currentSection.questionRange[1]}`
     : activeSection === 1
     ? '1–14'
     : activeSection === 2
@@ -929,6 +960,7 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
 
   return (
     <div className="flex-1 flex flex-col h-full min-h-0 overflow-hidden">
+      {/* Mobile pane switcher */}
       <div className="lg:hidden flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0">
         <button
           type="button"
@@ -960,6 +992,7 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
           isDragging ? 'select-none' : ''
         }`}
       >
+        {/* Left Pane: Reading Passage */}
         <section
           className={`${
             mobilePane === 'passage' ? 'flex flex-1 lg:flex-none' : 'hidden'
@@ -968,6 +1001,7 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
           data-split
         >
           <style>{`@media (min-width: 1024px) { [data-split] { width: ${splitPct}%; } }`}</style>
+
           <PassagePane
             testId={testId}
             activeSection={activeSection}
@@ -983,6 +1017,7 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
           />
         </section>
 
+        {/* Draggable Split Divider */}
         <div
           onMouseDown={() => setIsDragging(true)}
           role="separator"
@@ -995,6 +1030,7 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
           <span className="w-0.5 h-8 rounded-full bg-slate-400 dark:bg-slate-600" />
         </div>
 
+        {/* Right Pane: Structured Questions */}
         <section
           ref={questionsScrollRef}
           data-split-right
@@ -1003,10 +1039,19 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
           } lg:flex flex-col flex-1 min-h-0 min-w-0 lg:h-full overflow-y-auto overscroll-contain exam-scroll bg-[#f6f7f9] dark:bg-slate-950/80 px-3.5 sm:px-6 py-4 sm:py-5`}
           aria-label="Reading questions"
         >
-          <div className="max-w-2xl pb-8">
-            {section && (
+          {currentSection && (
+            <div className="max-w-2xl pb-10">
+              <div className="lg:hidden flex justify-end mb-2">
+                <button
+                  type="button"
+                  onClick={() => setMobilePane('passage')}
+                  className="text-xs font-medium text-[#1e3a5f] dark:text-sky-400 hover:underline whitespace-nowrap shrink-0"
+                >
+                  Read passage
+                </button>
+              </div>
               <StructuredBlocksView
-                part={section}
+                part={currentSection}
                 fontScale={fontScale}
                 activeQuestion={activeQuestion}
                 answers={answers}
@@ -1014,13 +1059,9 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
                 onFocusQuestion={onFocusQuestion}
                 onAnswerChange={onAnswerChange}
                 onToggleFlag={onToggleFlag}
-                onMobileReadPassage={(qNum) => {
-                  onFocusQuestion(qNum);
-                  setMobilePane('passage');
-                }}
               />
-            )}
-          </div>
+            </div>
+          )}
           <SelectionVocabBar
             containerRef={questionsScrollRef}
             testId={testId}
@@ -1032,3 +1073,5 @@ export const StructuredReadingExam: React.FC<StructuredReadingExamProps> = ({
     </div>
   );
 };
+
+

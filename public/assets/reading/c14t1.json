@@ -1,0 +1,712 @@
+{
+  "version": 1,
+  "testId": "c14t1",
+  "title": "Cambridge IELTS 14 General Training Reading Test 1",
+  "topicsSummary": "TRANSITION CARE FOR THE ELDERLY · CABIN BAGS FOR AIR TRAVEL · College car parking policy – staff · Maternity benefits · PAPYRUS",
+  "passages": [
+    {
+      "id": "s1_p1",
+      "section": 1,
+      "questionRange": [1, 6],
+      "title": "TRANSITION CARE FOR THE ELDERLY",
+      "instruction": "Read the text below and answer Questions 1–6.",
+      "blocks": [
+        { "type": "subheading", "title": "What is transition care?", "text": "Transition care is for older people who have been receiving medical treatment, but need more help to recover, and time to make a decision about the best place for them to live in the longer term. You can only access transition care directly from hospital." },
+        { "type": "list", "text": "Transition care is focused on individual goals and therapies and is given for a limited time only. It offers access to a package of services that may include:", "items": ["low-intensity therapy such as physiotherapy (exercise, mobility, strength and balance) and podiatry (foot care)", "access to a social worker", "nursing support for clinical care such as wound care", "personal care."] },
+        { "type": "subheading", "title": "Who provides transition care services?", "text": "Transition care is often provided by non-government organisations and is subsidised by the government. If your circumstances allow, it is expected you'll contribute to the cost of your care." },
+        { "type": "paragraph", "text": "Daily care fees are set by the organisation that provides your transition care services (your service provider). They should explain these fees to you, and the amount charged should form part of the agreement between you and the service provider. The fee is calculated on a daily basis." },
+        { "type": "subheading", "title": "Where do I receive transition care?", "text": "Transition care is provided in your own home or in a ‘live-in’ setting. This setting can be part of an existing aged-care home or health facility such as a separate wing of a hospital." },
+        { "type": "subheading", "title": "What if I'm already receiving services through a different programme?", "text": "If you're already receiving subsidised residential care in an aged-care home, but you need to go somewhere else for transition care, your place in the aged-care home will be held until you return." }
+      ]
+    },
+    {
+      "id": "s1_p2",
+      "section": 1,
+      "questionRange": [7, 14],
+      "title": "CABIN BAGS FOR AIR TRAVEL",
+      "subtitle": "If you want a small bag with wheels that you can take onto the plane with you, there's a wide choice. Here are some of the best.",
+      "instruction": "Read the text below and answer Questions 7–14.",
+      "blocks": [
+        { "type": "section", "label": "A", "text": "The Flyer B3 is an ultra-lightweight cabin bag which can withstand some pretty harsh treatment. Its nylon and polyester sides won't rip or burst open if it's dropped or thrown whilst in transit. However, the trolley handle feels quite thin and flimsy. The top carrying handle is hard and flat, and the side handle isn't easy to grip." },
+        { "type": "section", "label": "B", "text": "The Lightglide has two external pockets, both of which are zipped and lockable, but the inside pocket does not zip. In tests, we found the contents remain dry when given a good soaking, even around the zips. The trolley handle has a choice of two heights and the plastic hand grip doesn't have any sharp ridges that'll make your hands sore. For carrying there are fabric handles at the top and side." },
+        { "type": "section", "label": "C", "text": "The Foxton is easy to control across most surfaces. However, the zips don't always run smoothly especially around the corners, so you may have to give them a good tug, especially if the case is very full. This is definitely one to avoid if you're going somewhere rainy as it lets loads of water in, and documents in the pockets will also get pretty wet unless they're in plastic folders." },
+        { "type": "section", "label": "D", "text": "The Skybag has a single external zipped pocket and another located inside the lid. Your clothes are kept in place by two adjustable straps. The zips are easy to grip and they run smoothly around the case. However, this cabin bag felt a little heavy to pull on all but smooth floors, and it was hard to steer compared with some of the other suitcases." },
+        { "type": "section", "label": "E", "text": "The Travelsure 35 is available in a huge range of fabric designs including leopard print or lipstick kisses. The retractable trolley handle is comfortable but can't be adjusted to suit users of different heights. There's no internal divider, but there are two handy zipped pockets in the lid. We test each bag by letting it fall onto a hard floor – and our results show that you'll have to treat this bag with great care if you want it to last. The fabric tore so badly at one of the corners that it was unusable." }
+      ]
+    },
+    {
+      "id": "s2_p1",
+      "section": 2,
+      "questionRange": [15, 20],
+      "title": "College car parking policy – staff",
+      "instruction": "Read the text below and answer Questions 15–20.",
+      "blocks": [
+        { "type": "subheading", "title": "Parking permits and tickets", "text": "Staff permits are required to park a motor vehicle (other than a motorcycle parked in the cycle bays) on campus between 8.30 am and 4.30 pm, Monday to Friday, during term time. Annual permits can be purchased from the Hospitality Department. Application forms can be downloaded from the College website. All permits/tickets must be clearly displayed in the windscreen of vehicles during the dates of term time, as published in the academic calendar. Please inform the Services Administrator of any changes to registration details on telephone ext. 406. Annual car parking permits can be purchased from 20th September and are valid for one academic year from 1st October to 30th June. The annual charges for car parking are displayed on the application form." },
+        { "type": "subheading", "title": "Enforcement", "text": "The nominated contractor will issue fixed Penalty Charge Notices (see below) on vehicles that fail to display a valid permit and/or parking ticket, or vehicles that are parked on yellow lines or in disabled parking bays without displaying a blue disabled-parking permit. Reductions of parking space availability may arise in order to accommodate College recruitment activities and/or estate development/maintenance projects. Vehicles that are in breach of the policy will be issued with a Penalty Charge Notice." },
+        { "type": "subheading", "title": "Penalty Charge Notice (PCN)", "text": "The PCN is £30, increasing to £60 seven days after issue. The nominated contractor is responsible for the collection of unpaid PCNs and may use legal action where necessary to recover unpaid PCN. If issued with a PCN, appeals must be taken up directly with the parking enforcement company (details included on the notice) not the college." },
+        { "type": "subheading", "title": "Disabled parking", "text": "The college has designated car parking spaces for disabled car drivers. The college will make all reasonable efforts to ensure these parking spaces are used only by drivers who display their blue disabled-parking permits, and a valid pay-and-display or annual permit, as appropriate." },
+        { "type": "paragraph", "text": "If issues arise concerning the availability of the parking spaces, those concerned should raise the matter with the Domestic Services Department in order to effect a temporary solution." },
+        { "type": "subheading", "title": "Visitors", "text": "The College welcomes visitors and provides parking arrangements through pre-arranged permits, which must be displayed in the vehicle. Please contact the Hospitality Department for further information. On Open Days, sections of car parking on campus may be reserved for visitors." },
+        { "type": "subheading", "title": "Short-term drop-off/pick-up provision", "text": "There will be two short-term drop-off/pick-up spaces for users of the nursery, with a maximum of ten minutes' waiting time allowed. These are located outside Concorde Building. The nursery staff bays may not be used under any circumstances." }
+      ]
+    },
+    {
+      "id": "s2_p2",
+      "section": 2,
+      "questionRange": [21, 27],
+      "title": "Maternity benefits",
+      "instruction": "Read the text below and answer Questions 21–27.",
+      "blocks": [
+        { "type": "paragraph", "text": "If you are expecting a baby, there are a number of benefit schemes that could help you financially. However, eligibility differs for each individual scheme." },
+        { "type": "subheading", "title": "Statutory Maternity Pay (SMP)", "text": "You may be entitled to Statutory Maternity Pay (SMP) from your employer. This is a weekly payment, to help make it easier for you to take time off, both before and after the birth of your baby. SMP can be paid for up to 39 weeks." },
+        { "type": "paragraph", "text": "You are entitled to SMP if you have been employed by the same company for at least 26 weeks by the end of the 15th week before your baby is due. You must also be earning an average of at least £87 per week (before tax). The amount you get depends on how much you earn. For 6 weeks, you will receive 90% of your average weekly earnings. Then you will receive £112.75 per week for the remaining 33 weeks." },
+        { "type": "subheading", "title": "Maternity Allowance (MA)", "text": "Maternity Allowance (MA) is available to those who are employed or self-employed but not eligible for Statutory Maternity Pay (SMP). You may be entitled to Maternity Allowance if you have been employed or self-employed for at least 26 weeks in the 66 weeks before you are due to give birth. You don't have to work for the same employer for those 26 weeks. You also don't have to work full weeks (as a part week counts as a full week) during the same period. Maternity Allowance can be paid for up to 39 weeks, and is either paid at the same standard rate as SMP or 90% of your average weekly earnings. You'll receive whichever amount is the lower. You can find Maternity Allowance forms at antenatal clinics throughout the country." },
+        { "type": "subheading", "title": "Child Tax Credit", "text": "If you're on a low income, over 16, and are responsible for at least one child, you may also be entitled to Child Tax Credit. The amount you get will depend on your personal circumstances and income. When your income is being assessed, any child benefit, maintenance payments or Maternity Allowance payments will not be classed as income. This means that it will not be taken into account when calculating your Child Tax Credit." },
+        { "type": "subheading", "title": "Sure Start Maternity Payments", "text": "If you get benefits or Child Tax Credit because you're on a low income, then you may be entitled to Sure Start Maternity Payments. These are individual grants to help towards the cost of a new baby." }
+      ]
+    },
+    {
+      "id": "s3_p1",
+      "section": 3,
+      "questionRange": [28, 40],
+      "title": "PAPYRUS",
+      "subtitle": "Used by the ancient Egyptians to make paper, the papyrus plant has helped to shape the world we live in",
+      "instruction": "",
+      "blocks": [
+        { "type": "section", "label": "A", "text": "Libraries and archives are cultural crossroads of knowledge exchange, where the past transmits information to the present, and where the present has the opportunity to inform the future. Bureaucracies have become the backbone of civilizations, as governments try to keep track of populations, business transactions and taxes. At a personal level, our lives are governed by the documents we possess; we are certified on paper literally from birth to death. And written documentation carries enormous cultural importance: consider the consequences of signing the Foundation Document of the United Nations or the Convention on Biological Diversity.\n\nDocumentation requires a writing tool and a surface upon which to record the information permanently. About 5,000 years ago, the Sumerians started to use reeds or sticks to make marks on mud blocks which were then baked, but, despite being fireproof, these were difficult to store. Other cultures used more flexible but less permanent surfaces, including animal skins and wood strips. In western culture, the adoption of papyrus was to have a great impact. Sheets of papyrus not only provide an invaluable record of people's daily lives, they can also be dated using carbon-dating techniques, giving precise information about the age of the text written on them." },
+        { "type": "section", "label": "B", "text": "Papyrus is strongly associated with Egyptian culture, although all the ancient civilizations around the Mediterranean used it. The papyrus sedge is a tall grass-like plant. It was harvested from shallow water and swamplands on the banks of the River Nile. Manufacturing sheets of papyrus from papyrus sedge was a complex, messy process. Pith from inside the plant's stem was cut into long strips that were laid side by side. These were then covered with a second layer of strips which were laid at right angles to the first, then soaked in water and hammered together. The sheet was then crushed to extract the water, dried and then polished to produce a high-quality writing surface. Individual sheets could be glued together and rolled up to make scrolls or folded and bound to form books." },
+        { "type": "section", "label": "C", "text": "In moist climates the cellulose-rich sheets of papyrus would readily decay, becoming covered by mould or full of holes from attacks by insects. But in dry climates, such as the Middle East, papyrus is a stable, rot-resistant writing surface. The earliest known roll of papyrus scroll was found in the tomb of an official called Hemeka near Memphis, which was then the capital city of Egypt, and is around five thousand years old. In 79CE, nearly 2,000 papyrus scrolls in the library of Julius Caesar's father-in-law were protected at Herculaneum by ash from the catastrophic eruption of Mount Vesuvius. However, the most famous discoveries of papyrus have come from the rubbish dumps of the ancient town of Oxyrhynchus, some 160km south-west of Cairo, in the desert to the west of the Nile. Oxyrhynchus was a regional administrative capital and for a thousand years generated vast amounts of administrative documentation, including accounts, tax returns and correspondence, which was periodically discarded to make room for more. Over time, a thick layer of sand covered these dumps, and they were forgotten. But the documents were protected by the sand, creating a time capsule that allowed astonishing glimpses into the lives of the town's inhabitants over hundreds of years.\n\nCollections of documents that record information and ideas have frequently been viewed as potentially dangerous. For thousands of years, governments, despots and conquerors have resorted to burning libraries and books to rid themselves of inconvenient evidence or obliterate cultures and ideas that they found politically, morally or religiously unacceptable. One such calamity, the burning of the Great Library of Alexandria, and the papyrus scrolls and books it contained, has been mythologized and has come to symbolize the global loss of cultural knowledge." },
+        { "type": "section", "label": "D", "text": "Besides their use in record-keeping, papyrus stems were used in many other aspects of Mediterranean life, such as for boat construction and making ropes, sails and baskets, as well as being a source of food. In 1969 the adventurer Thor Heyerdahl attempted to cross the Atlantic from Morocco in the boat Ra, to show that it was possible for mariners in ancient times to cross the Atlantic Ocean. Ra was made from bundles of papyrus stems and modelled on ancient Egyptian craft. As a marshland plant, papyrus sedge stabilizes soils and reduces erosion, while some investigations show that it has potential for water purification and sewage treatment." },
+        { "type": "section", "label": "E", "text": "True paper was probably invented in China in the first century CE. Like papyrus, it was constructed from a meshwork of plant fibres, but the Chinese used fibres from the white mulberry tree, which yielded a tough, flexible material that could be folded, stretched, and compressed. The adoption of this paper by western cultures soon rendered papyrus obsolete.\n\nDespite dreams of paper-free societies, western cultures still use enormous quantities of paper, often in ways that it would be inconceivable to use papyrus for. As a paper substitute, the role of the papyrus sedge in western cultures has been superseded; papyrus is little more than a niche product for the tourist market. What makes papyrus noteworthy for western societies nowadays is its use as the surface upon which our ancient ancestors recorded their lives, their art and their science. In the words of the ancient Roman philosopher Pliny the Elder, it is ‘the material on which the immortality of human beings depends’." },
+        { "type": "footnote", "text": "From Stephen Harris, What have Plants Ever Done for Us?, Bodleian Library Publishing 2015. Reprinted by kind permission of Bodleian Library Publishing." }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "part": 1, "label": "Section 1", "title": "Questions 1–14", "questionRange": [1, 14],
+      "blocks": [
+        {
+          "type": "tfng", "title": "Questions 1–6",
+          "instruction": "Do the following statements agree with the information given in the text on page 16? In boxes 1–6 on your answer sheet, write",
+          "note": "TRUE if the statement agrees with the information / FALSE if the statement contradicts the information / NOT GIVEN if there is no information on this",
+          "items": [
+            { "q": 1, "statement": "Only hospital patients can go on to have transition care." },
+            { "q": 2, "statement": "Transition care may be long term or short term." },
+            { "q": 3, "statement": "Everyone receiving transition care must contribute to the cost." },
+            { "q": 4, "statement": "Transition care at home is only available for patients who live alone." },
+            { "q": 5, "statement": "Transition care may be given on a hospital site." },
+            { "q": 6, "statement": "You may lose your place in a care home if you have to leave it to receive transition care." }
+          ]
+        },
+        {
+          "type": "match", "title": "Questions 7–14",
+          "instruction": "The text on page 18 has five paragraphs, A–E. Which paragraph mentions the following? Write the correct letter, A–E, in boxes 7–14 on your answer sheet.",
+          "note": "NB You may use any letter more than once.",
+          "options": [
+            { "key": "A", "label": "A" }, { "key": "B", "label": "B" }, { "key": "C", "label": "C" },
+            { "key": "D", "label": "D" }, { "key": "E", "label": "E" }
+          ],
+          "items": [
+            { "q": 7, "label": "The zips on this cabin bag may be difficult to use." },
+            { "q": 8, "label": "This cabin bag may be badly damaged if it is dropped." },
+            { "q": 9, "label": "The handles of this cabin bag have a number of different problems." },
+            { "q": 10, "label": "This cabin bag is very resistant to water." },
+            { "q": 11, "label": "There's a good choice of patterns for the fabric of this cabin bag." },
+            { "q": 12, "label": "This cabin bag isn't very easy to move around." },
+            { "q": 13, "label": "This cabin bag has just one internal zipped pocket." },
+            { "q": 14, "label": "The trolley handle of this cabin bag is adjustable." }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2, "label": "Section 2", "title": "Questions 15–27", "questionRange": [15, 27],
+      "blocks": [
+        {
+          "type": "sentences", "title": "Questions 15–20",
+          "instruction": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the text for each answer. Write your answers in boxes 15–20 on your answer sheet.",
+          "items": [
+            { "q": 15, "segments": ["Where can you buy parking permits at the college? ", { "q": 15, "placeholder": "Answer", "width": "md" }] },
+            { "q": 16, "segments": ["Which document shows the dates of term time? ", { "q": 16, "placeholder": "Answer", "width": "md" }] },
+            { "q": 17, "segments": ["What is the start date of annual parking permits? ", { "q": 17, "placeholder": "Answer", "width": "md" }] },
+            { "q": 18, "segments": ["Who is responsible for giving out parking fines if you park in the wrong place? ", { "q": 18, "placeholder": "Answer", "width": "md" }] },
+            { "q": 19, "segments": ["What do visitors need to show when parking? ", { "q": 19, "placeholder": "Answer", "width": "md" }] },
+            { "q": 20, "segments": ["Where can the nursery pick-up point be found? ", { "q": 20, "placeholder": "Answer", "width": "md" }] }
+          ]
+        },
+        {
+          "type": "sentences", "title": "Questions 21–27",
+          "instruction": "Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the text for each answer. Write your answers in boxes 21–27 on your answer sheet.",
+          "items": [
+            { "q": 21, "segments": ["What is the minimum period you must have worked for an employer in order to be eligible for SMP? ", { "q": 21, "placeholder": "Answer", "width": "md" }] },
+            { "q": 22, "segments": ["For how long is SMP payable every week as a percentage of your average weekly earnings? ", { "q": 22, "placeholder": "Answer", "width": "md" }] },
+            { "q": 23, "segments": ["What sum is payable every week as the second part of SMP entitlement? ", { "q": 23, "placeholder": "Answer", "width": "md" }] },
+            { "q": 24, "segments": ["What is the maximum length of time MA is payable? ", { "q": 24, "placeholder": "Answer", "width": "md" }] },
+            { "q": 25, "segments": ["Where can MA forms be obtained? ", { "q": 25, "placeholder": "Answer", "width": "md" }] },
+            { "q": 26, "segments": ["Apart from income, what else is considered when assessing how much Child Tax Credit is paid? ", { "q": 26, "placeholder": "Answer", "width": "md" }] },
+            { "q": 27, "segments": ["What are Sure Start Maternity Payments? ", { "q": 27, "placeholder": "Answer", "width": "md" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3, "label": "Section 3", "title": "Questions 28–40", "questionRange": [28, 40],
+      "blocks": [
+        {
+          "type": "match", "title": "Questions 28–32",
+          "instruction": "The text on pages 26 and 27 has five sections, A–E. Choose the correct heading for each section from the list of headings below. Write the correct number, i–viii, in boxes 28–32 on your answer sheet. List of Headings",
+          "options": [
+            { "key": "i", "label": "Solving the puzzle of a papyrus document" },
+            { "key": "ii", "label": "The importance of written records and different ways of recording them" },
+            { "key": "iii", "label": "The use of papyrus for a range of purposes" },
+            { "key": "iv", "label": "Suggestions for future possibilities for papyrus" },
+            { "key": "v", "label": "How papyrus was cultivated and different manufacturing methods" },
+            { "key": "vi", "label": "The decline of papyrus use" },
+            { "key": "vii", "label": "The preservation and destruction of papyrus documents" },
+            { "key": "viii", "label": "The process of papyrus production" }
+          ],
+          "items": [
+            { "q": 28, "label": "Section A" },
+            { "q": 29, "label": "Section B" },
+            { "q": 30, "label": "Section C" },
+            { "q": 31, "label": "Section D" },
+            { "q": 32, "label": "Section E" }
+          ]
+        },
+        {
+          "type": "mcq", "title": "Questions 33–37",
+          "instruction": "Choose the correct letter, A, B, C or D. Write the correct letter in boxes 33–37 on your answer sheet.",
+          "questions": [
+            { "q": 33, "prompt": "What was the problem with using animal skins and wood strips for writing on?", "options": [
+              { "key": "A", "label": "They did not last for a long time." },
+              { "key": "B", "label": "They were not easy to store." },
+              { "key": "C", "label": "They were insufficiently flexible." },
+              { "key": "D", "label": "They could be destroyed by fire." } ] },
+            { "q": 34, "prompt": "Why did papyrus manufacturers hammer the papyrus?", "options": [
+              { "key": "A", "label": "to remove water from the pith strips" },
+              { "key": "B", "label": "to join the layers of pith strips together" },
+              { "key": "C", "label": "to allow the pith strips to be easily cut" },
+              { "key": "D", "label": "to position the layers of pith strips at the correct angle" } ] },
+            { "q": 35, "prompt": "When referring to burning libraries and books, the writer is suggesting that", "options": [
+              { "key": "A", "label": "information can be used for harm as well as for good." },
+              { "key": "B", "label": "new ways must be found to ensure information is not lost." },
+              { "key": "C", "label": "cultural knowledge depends on more than written texts." },
+              { "key": "D", "label": "those in power may wish to keep others in ignorance." } ] },
+            { "q": 36, "prompt": "The writer refers to Thor Heyerdahl to illustrate the point that", "options": [
+              { "key": "A", "label": "papyrus could be used as a food on long sea voyages." },
+              { "key": "B", "label": "the ancient Egyptians already had advanced navigation skills." },
+              { "key": "C", "label": "papyrus could be used to build boats for long sea journeys." },
+              { "key": "D", "label": "the ancient Egyptians knew of the environmental benefits of papyrus." } ] },
+            { "q": 37, "prompt": "What does the writer conclude about papyrus today?", "options": [
+              { "key": "A", "label": "It is better for the environment than using paper." },
+              { "key": "B", "label": "Its significance is restricted to its role in the past." },
+              { "key": "C", "label": "It is still the best writing surface for some purposes." },
+              { "key": "D", "label": "More efforts need to be made to ensure it stays in use." } ] }
+          ]
+        },
+        {
+          "type": "summary", "title": "Questions 38–40",
+          "instruction": "Complete the summary below. Choose ONE WORD ONLY from the text for each answer. Write your answers in boxes 38–40 on your answer sheet. How papyrus documents have survived",
+          "paragraphs": [
+            ["Papyrus is rich in cellulose and in some conditions will be destroyed by fungal growths or be consumed by ", { "q": 38, "width": "md" }, ". However, it can survive for long periods in an environment that is dry. It has been found in a 5,000-year-old ", { "q": 39, "width": "md" }, " in Egypt, and in Herculaneum many papyrus documents were preserved following a huge ", { "q": 40, "width": "md" }, " in 79 CE. In the town of Oxyrhynchus, unwanted administrative documents were left on rubbish dumps which were covered with sand, preserving them for many years."]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Only hospital patients can go on to have transition care.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 2,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Transition care may be long term or short term.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 3,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Everyone receiving transition care must contribute to the cost.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 4,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Transition care at home is only available for patients who live alone.",
+      "acceptedAnswers": [
+        "not given"
+      ],
+      "displayAnswer": "NOT GIVEN",
+      "explanation": ""
+    },
+    {
+      "number": 5,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "Transition care may be given on a hospital site.",
+      "acceptedAnswers": [
+        "true"
+      ],
+      "displayAnswer": "TRUE",
+      "explanation": ""
+    },
+    {
+      "number": 6,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "True / False / Not Given",
+      "prompt": "You may lose your place in a care home if you have to leave it to receive transition care.",
+      "acceptedAnswers": [
+        "false"
+      ],
+      "displayAnswer": "FALSE",
+      "explanation": ""
+    },
+    {
+      "number": 7,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching paragraphs",
+      "prompt": "The zips on this cabin bag may be difficult to use.",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 8,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching paragraphs",
+      "prompt": "This cabin bag may be badly damaged if it is dropped.",
+      "acceptedAnswers": [
+        "e"
+      ],
+      "displayAnswer": "E",
+      "explanation": ""
+    },
+    {
+      "number": 9,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching paragraphs",
+      "prompt": "The handles of this cabin bag have a number of different problems.",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 10,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching paragraphs",
+      "prompt": "This cabin bag is very resistant to water.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 11,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching paragraphs",
+      "prompt": "There's a good choice of patterns for the fabric of this cabin bag.",
+      "acceptedAnswers": [
+        "e"
+      ],
+      "displayAnswer": "E",
+      "explanation": ""
+    },
+    {
+      "number": 12,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching paragraphs",
+      "prompt": "This cabin bag isn't very easy to move around.",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 13,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching paragraphs",
+      "prompt": "This cabin bag has just one internal zipped pocket.",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 14,
+      "part": 1,
+      "sectionLabel": "Section 1",
+      "type": "Matching paragraphs",
+      "prompt": "The trolley handle of this cabin bag is adjustable.",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 15,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "Where can you buy parking permits at the college?",
+      "acceptedAnswers": [
+        "hospitality department",
+        "the hospitality department"
+      ],
+      "displayAnswer": "Hospitality Department",
+      "explanation": ""
+    },
+    {
+      "number": 16,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "Which document shows the dates of term time?",
+      "acceptedAnswers": [
+        "academic calendar",
+        "the academic calendar"
+      ],
+      "displayAnswer": "academic calendar",
+      "explanation": ""
+    },
+    {
+      "number": 17,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "What is the start date of annual parking permits?",
+      "acceptedAnswers": [
+        "1st october",
+        "1 october"
+      ],
+      "displayAnswer": "1(st) October",
+      "explanation": ""
+    },
+    {
+      "number": 18,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "Who is responsible for giving out parking fines if you park in the wrong place?",
+      "acceptedAnswers": [
+        "nominated contractor",
+        "the nominated contractor"
+      ],
+      "displayAnswer": "nominated contractor",
+      "explanation": ""
+    },
+    {
+      "number": 19,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "What do visitors need to show when parking?",
+      "acceptedAnswers": [
+        "permits",
+        "permit",
+        "pre-arranged permits"
+      ],
+      "displayAnswer": "permits",
+      "explanation": ""
+    },
+    {
+      "number": 20,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "Where can the nursery pick-up point be found?",
+      "acceptedAnswers": [
+        "concorde building",
+        "outside concorde building"
+      ],
+      "displayAnswer": "Concorde Building",
+      "explanation": ""
+    },
+    {
+      "number": 21,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "What is the minimum period you must have worked for an employer in order to be eligible for SMP?",
+      "acceptedAnswers": [
+        "26 weeks",
+        "twenty-six weeks"
+      ],
+      "displayAnswer": "26 weeks",
+      "explanation": ""
+    },
+    {
+      "number": 22,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "For how long is SMP payable every week as a percentage of your average weekly earnings?",
+      "acceptedAnswers": [
+        "six weeks",
+        "6 weeks"
+      ],
+      "displayAnswer": "six weeks",
+      "explanation": ""
+    },
+    {
+      "number": 23,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "What sum is payable every week as the second part of SMP entitlement?",
+      "acceptedAnswers": [
+        "£112.75",
+        "112.75"
+      ],
+      "displayAnswer": "£112.75",
+      "explanation": ""
+    },
+    {
+      "number": 24,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "What is the maximum length of time MA is payable?",
+      "acceptedAnswers": [
+        "39 weeks",
+        "thirty-nine weeks"
+      ],
+      "displayAnswer": "39 weeks",
+      "explanation": ""
+    },
+    {
+      "number": 25,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "Where can MA forms be obtained?",
+      "acceptedAnswers": [
+        "antenatal clinics"
+      ],
+      "displayAnswer": "antenatal clinics",
+      "explanation": ""
+    },
+    {
+      "number": 26,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "Apart from income, what else is considered when assessing how much Child Tax Credit is paid?",
+      "acceptedAnswers": [
+        "personal circumstances"
+      ],
+      "displayAnswer": "personal circumstances",
+      "explanation": ""
+    },
+    {
+      "number": 27,
+      "part": 2,
+      "sectionLabel": "Section 2",
+      "type": "Short-answer questions",
+      "prompt": "What are Sure Start Maternity Payments?",
+      "acceptedAnswers": [
+        "grants",
+        "individual grants"
+      ],
+      "displayAnswer": "grants",
+      "explanation": ""
+    },
+    {
+      "number": 28,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching headings",
+      "prompt": "Section A",
+      "acceptedAnswers": [
+        "ii"
+      ],
+      "displayAnswer": "ii",
+      "explanation": ""
+    },
+    {
+      "number": 29,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching headings",
+      "prompt": "Section B",
+      "acceptedAnswers": [
+        "viii"
+      ],
+      "displayAnswer": "viii",
+      "explanation": ""
+    },
+    {
+      "number": 30,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching headings",
+      "prompt": "Section C",
+      "acceptedAnswers": [
+        "vii"
+      ],
+      "displayAnswer": "vii",
+      "explanation": ""
+    },
+    {
+      "number": 31,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching headings",
+      "prompt": "Section D",
+      "acceptedAnswers": [
+        "iii"
+      ],
+      "displayAnswer": "iii",
+      "explanation": ""
+    },
+    {
+      "number": 32,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Matching headings",
+      "prompt": "Section E",
+      "acceptedAnswers": [
+        "vi"
+      ],
+      "displayAnswer": "vi",
+      "explanation": ""
+    },
+    {
+      "number": 33,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "What was the problem with using animal skins and wood strips for writing on?",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "displayAnswer": "A",
+      "explanation": ""
+    },
+    {
+      "number": 34,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "Why did papyrus manufacturers hammer the papyrus?",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 35,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "When referring to burning libraries and books, the writer is suggesting that",
+      "acceptedAnswers": [
+        "d"
+      ],
+      "displayAnswer": "D",
+      "explanation": ""
+    },
+    {
+      "number": 36,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "The writer refers to Thor Heyerdahl to illustrate the point that",
+      "acceptedAnswers": [
+        "c"
+      ],
+      "displayAnswer": "C",
+      "explanation": ""
+    },
+    {
+      "number": 37,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Multiple choice",
+      "prompt": "What does the writer conclude about papyrus today?",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "displayAnswer": "B",
+      "explanation": ""
+    },
+    {
+      "number": 38,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary completion",
+      "prompt": "Papyrus is rich in cellulose and in some conditions will be destroyed by fungal growths or be consumed by ____.",
+      "acceptedAnswers": [
+        "insects"
+      ],
+      "displayAnswer": "insects",
+      "explanation": ""
+    },
+    {
+      "number": 39,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary completion",
+      "prompt": "It has been found in a 5,000-year-old ____ in Egypt.",
+      "acceptedAnswers": [
+        "tomb"
+      ],
+      "displayAnswer": "tomb",
+      "explanation": ""
+    },
+    {
+      "number": 40,
+      "part": 3,
+      "sectionLabel": "Section 3",
+      "type": "Summary completion",
+      "prompt": "In Herculaneum many papyrus documents were preserved following a huge ____ in 79 CE.",
+      "acceptedAnswers": [
+        "eruption"
+      ],
+      "displayAnswer": "eruption",
+      "explanation": ""
+    }
+  ]
+}

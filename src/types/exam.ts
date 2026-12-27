@@ -28,15 +28,6 @@ export type FontScale = 'sm' | 'md' | 'lg';
 
 export type AnswerMap = Record<number, string>;
 
-export type HighlightRange = {
-  id: string;
-  passageId: string;
-  blockId: string;
-  start: number;
-  end: number;
-  text: string;
-};
-
 export type QuestionTypeCategory =
   | 'Table Completion'
   | 'Note Completion'
@@ -50,10 +41,19 @@ export type QuestionTypeCategory =
   | 'Matching Headings'
   | 'Summary Completion';
 
+export interface HighlightRange {
+  id: string;
+  passageId: string;
+  blockId: string;
+  start: number;
+  end: number;
+  text: string;
+}
+
 export interface QuestionMeta {
   number: number;
   module: 'listening' | 'reading';
-  part: number; // Listening 1-4, Reading 1-3
+  part: number; // Listening 1-4 or Reading 1-3
   sectionLabel: string;
   type: QuestionTypeCategory;
   prompt: string;
@@ -87,12 +87,12 @@ export interface ExamAttempt {
   mode: ExamMode;
   scope: ExamScope;
   listening?: ModuleResult;
-  reading?: ModuleResult;
   listeningAnswers?: AnswerMap;
+  reading?: ModuleResult;
   readingAnswers?: AnswerMap;
+  readingHighlights?: HighlightRange[];
   writingTask1?: string;
   writingTask2?: string;
-  readingHighlights?: HighlightRange[];
   overallBand: number;
   synced?: boolean;
 }
@@ -112,15 +112,16 @@ export interface TestCatalogItem {
   title: string;
   shortTitle: string;
   subtitle: string;
+  hasReading?: boolean;
   hasWriting: boolean;
   listeningTopics: string;
-  readingTopics: string;
+  readingTopics?: string;
 }
 
 export interface TestDraft {
   listeningAnswers: AnswerMap;
-  readingAnswers: AnswerMap;
   listeningFlags: Record<number, boolean>;
+  readingAnswers: AnswerMap;
   readingFlags: Record<number, boolean>;
   readingNotes: string;
   readingHighlights: HighlightRange[];
@@ -229,7 +230,6 @@ export interface DrillRecord {
   timeSpentSeconds: number;
   timed: boolean;
   mode: DrillMode;
-  readingHighlights?: HighlightRange[];
   completedAtIso: string;
   createdAtIso?: string;
 }
@@ -247,7 +247,6 @@ export interface SaveDrillPayload {
   timeSpentSeconds: number;
   timed: boolean;
   mode: DrillMode;
-  readingHighlights?: HighlightRange[];
   completedAtIso: string;
 }
 

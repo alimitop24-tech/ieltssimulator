@@ -1,16 +1,41 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronDown, ChevronUp, Flag, Gift, Highlighter, Lock, Mail, MinusCircle, RotateCcw, Send, XCircle } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Flag,
+  Gift,
+  Lock,
+  Mail,
+  MinusCircle,
+  RotateCcw,
+  XCircle,
+} from 'lucide-react';
 import { getTestInfo } from '../../data/testCatalog';
 import { formatPrice } from '../../services/paymentService';
-import { EvaluationRecord, ExamAttempt, ExamScope, ModuleType, SaveVocabularyPayload, TestCatalogItem, TestId } from '../../types/exam';
+import {
+  EvaluationRecord,
+  ExamAttempt,
+  ExamScope,
+  FontScale,
+  ModuleType,
+  SaveVocabularyPayload,
+  TestCatalogItem,
+  TestId,
+} from '../../types/exam';
 import { computeTypeBreakdown, countWords, formatTime, getBandDescriptor } from '../../utils/scoring';
 import { getTargetBandGap, getWeakestQuestionType } from '../../utils/recommendations';
-import { PassagePane } from '../exam/PassagePane';
 import { EvaluationReportCard } from '../examiner/EvaluationReportCard';
+import { PassagePane } from '../exam/PassagePane';
 
 interface ResultsViewProps {
   attempt: ExamAttempt;
   targetBand?: number;
+  fontScale?: FontScale;
   recommendedNext?: TestCatalogItem | null;
   recommendedUnlocked?: boolean;
   priceCents?: number;
@@ -29,10 +54,10 @@ interface ResultsViewProps {
   onBackHome: () => void;
   onRetake: (scope: ExamScope) => void;
   onReviewInWorkspace?: () => void;
+  onSaveWord?: (payload: SaveVocabularyPayload) => Promise<'saved' | 'exists' | 'error'>;
   onEvaluateWithAi?: () => void;
   aiEvaluating?: boolean;
   onStartExaminerCheckout?: () => void;
-  onSaveWord?: (payload: SaveVocabularyPayload) => Promise<'saved' | 'exists' | 'error'>;
 }
 
 type ReviewFilter = 'all' | 'incorrect' | 'correct' | 'unanswered' | 'flagged';
@@ -40,6 +65,7 @@ type ReviewFilter = 'all' | 'incorrect' | 'correct' | 'unanswered' | 'flagged';
 export const ResultsView: React.FC<ResultsViewProps> = ({
   attempt,
   targetBand = 7.0,
+  fontScale = 'md',
   recommendedNext = null,
   recommendedUnlocked = true,
   priceCents = 200,
@@ -58,17 +84,18 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   onBackHome,
   onRetake,
   onReviewInWorkspace,
+  onSaveWord,
   onEvaluateWithAi,
   aiEvaluating = false,
   onStartExaminerCheckout,
-  onSaveWord,
 }) => {
   const hasWriting = Boolean(attempt.writingTask1?.trim() || attempt.writingTask2?.trim() || attempt.scope === 'writing');
   const writingScoredBand =
     evaluation?.status === 'scored' && typeof evaluation.overallBand === 'number'
       ? evaluation.overallBand
       : null;
-  const [showSampleReport, setShowSampleReport] = useState(false);
+  const [showPassageReview, setShowPassageReview] = useState(false);
+  const [reviewPassageSection, setReviewPassageSection] = useState(1);
 
   const weakestArea = useMemo(() => getWeakestQuestionType(attempt), [attempt]);
   const bandGap = attempt.overallBand > 0 ? getTargetBandGap(attempt.overallBand, targetBand) : 0;
@@ -118,25 +145,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
   const [selectedModule, setSelectedModule] = useState<ModuleType>(availableModules[0] || 'listening');
   const [filter, setFilter] = useState<ReviewFilter>('all');
-
-  const readingHighlights = attempt.readingHighlights ?? [];
-  const [reviewSection, setReviewSection] = useState<number>(1);
-  const [reviewQuestion, setReviewQuestion] = useState<number>(1);
-  const [jumpPassageId, setJumpPassageId] = useState<string | null>(
-    () => attempt.readingHighlights?.[0]?.passageId ?? null
-  );
-  const [showPassageReview, setShowPassageReview] = useState<boolean>(
-    () => (attempt.readingHighlights?.length ?? 0) > 0
-  );
-  const passageReviewRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const firstHighlightPassage = attempt.readingHighlights?.[0]?.passageId ?? null;
-    setReviewSection(1);
-    setReviewQuestion(1);
-    setJumpPassageId(firstHighlightPassage);
-    setShowPassageReview((attempt.readingHighlights?.length ?? 0) > 0);
-  }, [attempt.id, attempt.readingHighlights]);
 
   const activeResult =
     selectedModule === 'listening'
@@ -288,7 +296,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             )}
             {attempt.reading && (
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Reading (GT)</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Reading</p>
                 <p className="text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100">
                   {attempt.reading.bandScore.toFixed(1)}
                 </p>
@@ -504,90 +512,48 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
         </div>
       )}
 
-      {/* Reading Passage & Saved Highlights Review */}
-      {selectedModule === 'reading' && attempt.reading && (
-        <section
-          ref={passageReviewRef}
-          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden"
-        >
-          <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-start gap-2.5 min-w-0">
-              <Highlighter className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-              <div className="min-w-0">
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  Reading Passage &amp; Highlights
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {readingHighlights.length > 0
-                    ? `${readingHighlights.length} ${
-                        readingHighlights.length === 1 ? 'highlight' : 'highlights'
-                      } saved from this exam — select a snippet below to jump straight to that passage.`
-                    : 'No highlights were saved during this exam attempt.'}
-                </p>
-              </div>
+      {/* Collapsible Reading Passage & Highlights Review */}
+      {selectedModule === 'reading' && activeResult && (
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowPassageReview((open) => !open)}
+            className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <BookOpen className="w-4 h-4 text-[#1e3a5f] dark:text-sky-400 shrink-0" />
+              <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                Review Reading Passage &amp; Highlights
+              </span>
+              {(attempt.readingHighlights?.length ?? 0) > 0 && (
+                <span className="text-xs font-mono text-amber-700 dark:text-amber-400">
+                  ({attempt.readingHighlights!.length} saved)
+                </span>
+              )}
             </div>
-            <button
-              type="button"
-              onClick={() => setShowPassageReview((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>{showPassageReview ? 'Hide Passage' : 'Review Passage'}</span>
-              {showPassageReview ? (
-                <ChevronUp className="w-3.5 h-3.5" />
-              ) : (
-                <ChevronDown className="w-3.5 h-3.5" />
-              )}
-            </button>
-          </div>
-
+            {showPassageReview ? (
+              <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
+            )}
+          </button>
           {showPassageReview && (
-            <div className="anim-fade-in">
-              {readingHighlights.length > 0 && (
-                <div className="px-4 sm:px-5 py-2.5 bg-slate-50/70 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                  {readingHighlights.map((h) => {
-                    const snippet =
-                      h.text.length > 48 ? `${h.text.slice(0, 48).trim()}…` : h.text;
-                    const isTarget = jumpPassageId === h.passageId;
-                    return (
-                      <button
-                        key={h.id}
-                        type="button"
-                        onClick={() => setJumpPassageId(h.passageId)}
-                        title={h.text}
-                        className={`px-2.5 py-1 text-xs font-serif rounded-md border transition-colors whitespace-nowrap shrink-0 ${
-                          isTarget
-                            ? 'bg-amber-200/90 border-amber-400 text-slate-950 dark:bg-amber-500/30 dark:border-amber-500 dark:text-amber-100'
-                            : 'bg-amber-50 border-amber-200 text-amber-950 hover:bg-amber-100 dark:bg-amber-950/40 dark:border-amber-800/70 dark:text-amber-200 dark:hover:bg-amber-900/40'
-                        }`}
-                      >
-                        &ldquo;{snippet}&rdquo;
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              <div className="h-[440px] sm:h-[540px] flex flex-col overflow-hidden">
-                <PassagePane
-                  testId={attempt.testId}
-                  activeSection={reviewSection}
-                  activeQuestion={reviewQuestion}
-                  fontScale="md"
-                  notes=""
-                  highlights={readingHighlights}
-                  readOnly
-                  jumpToPassageId={jumpPassageId}
-                  onSectionChange={(sec) => {
-                    setJumpPassageId(null);
-                    setReviewSection(sec);
-                  }}
-                  onNotesChange={() => {}}
-                  onAddHighlight={() => {}}
-                  onRemoveHighlight={() => {}}
-                  onClearPassageHighlights={() => {}}
-                  onSaveWord={onSaveWord}
-                />
-              </div>
+            <div className="border-t border-slate-200 dark:border-slate-800 h-[540px] flex flex-col">
+              <PassagePane
+                testId={attempt.testId}
+                activeSection={reviewPassageSection}
+                activeQuestion={reviewPassageSection === 1 ? 1 : reviewPassageSection === 2 ? 15 : 28}
+                fontScale={fontScale}
+                notes=""
+                highlights={attempt.readingHighlights ?? []}
+                readOnly
+                onSectionChange={setReviewPassageSection}
+                onNotesChange={() => {}}
+                onAddHighlight={() => {}}
+                onRemoveHighlight={() => {}}
+                onClearPassageHighlights={() => {}}
+                onSaveWord={onSaveWord}
+              />
             </div>
           )}
         </section>
@@ -677,25 +643,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                           </p>
                           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                             <span>{r.meta.sectionLabel} · {r.meta.type}</span>
-                            {selectedModule === 'reading' && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const sec = r.meta.number <= 14 ? 1 : r.meta.number <= 27 ? 2 : 3;
-                                  setJumpPassageId(null);
-                                  setReviewSection(sec);
-                                  setReviewQuestion(r.meta.number);
-                                  setShowPassageReview(true);
-                                  passageReviewRef.current?.scrollIntoView({
-                                    behavior: 'smooth',
-                                    block: 'start',
-                                  });
-                                }}
-                                className="font-medium text-[#1e3a5f] dark:text-sky-400 hover:underline"
-                              >
-                                View passage
-                              </button>
-                            )}
                           </div>
                         </div>
                       </div>

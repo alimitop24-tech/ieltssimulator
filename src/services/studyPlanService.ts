@@ -2,16 +2,14 @@ import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 
 export const LISTENING_PLAN_ID = 'listening_10_day';
-export const READING_PLAN_ID = 'reading_10_day';
 
 const STORAGE_LOCAL_LISTENING_PLAN = 'ielts_plan_listening_10_day';
-const STORAGE_LOCAL_READING_PLAN = 'ielts_plan_reading_10_day';
 
 const MAX_TASKS_KEYS = 120;
 const MAX_NOTE_KEYS = 15;
 const MAX_NOTE_LEN = 1200;
 
-export type StudyPlanType = 'listening_10_day' | 'reading_10_day';
+export type StudyPlanType = 'listening_10_day';
 
 export interface StudyPlanProgress {
   id: string;
@@ -210,24 +208,4 @@ export function fetchListeningPlan(uid: string): Promise<StudyPlanProgress> {
 
 export function saveListeningPlan(uid: string, plan: StudyPlanProgress): Promise<StudyPlanProgress> {
   return savePlan(uid, LISTENING_PLAN_ID, 'listening_10_day', plan);
-}
-
-export function createEmptyReadingPlan(ownerId = 'local'): StudyPlanProgress {
-  return createEmptyPlan(READING_PLAN_ID, 'reading_10_day', 3, ownerId);
-}
-
-export function loadLocalReadingPlan(): StudyPlanProgress {
-  return loadLocalPlan(STORAGE_LOCAL_READING_PLAN, READING_PLAN_ID, 'reading_10_day', 3);
-}
-
-export function saveLocalReadingPlan(plan: StudyPlanProgress): void {
-  saveLocalPlan(STORAGE_LOCAL_READING_PLAN, plan);
-}
-
-export function fetchReadingPlan(uid: string): Promise<StudyPlanProgress> {
-  return fetchPlan(uid, READING_PLAN_ID, 'reading_10_day', 3);
-}
-
-export function saveReadingPlan(uid: string, plan: StudyPlanProgress): Promise<StudyPlanProgress> {
-  return savePlan(uid, READING_PLAN_ID, 'reading_10_day', plan);
 }

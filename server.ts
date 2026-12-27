@@ -1337,13 +1337,11 @@ Return valid JSON with the exact structure:
       overall > 0
         ? `<p style="margin:0 0 6px;font-size:18px;font-weight:700;color:#1e3a5f;">Overall Band: ${overall.toFixed(1)}</p>`
         : `<p style="margin:0 0 6px;font-size:16px;font-weight:700;color:#1e3a5f;">Writing Draft Saved</p>`,
-      listening || reading
-        ? `<p style="margin:0;font-size:13px;color:#475569;">${[
-            listening ? `Listening: ${listening}` : null,
-            reading ? `Reading: ${reading}` : null,
-          ]
-            .filter(Boolean)
-            .join(' · ')}</p>`
+      listening
+        ? `<p style="margin:0;font-size:13px;color:#475569;">Listening: ${listening}</p>`
+        : '',
+      reading
+        ? `<p style="margin:0;font-size:13px;color:#475569;">Reading: ${reading}</p>`
         : '',
       overall > 0 && gap > 0
         ? `<p style="margin:8px 0 0;font-size:13px;color:#334155;">You are <strong>${gap.toFixed(1)} band</strong> away from your Band ${target.toFixed(1)} target.</p>`
@@ -1466,7 +1464,12 @@ Return valid JSON with the exact structure:
       return;
     }
 
-    const moduleName = req.body.module === 'reading' ? 'reading' : req.body.module === 'listening' ? 'listening' : null;
+    const moduleName =
+      req.body.module === 'reading'
+        ? 'reading'
+        : req.body.module === 'listening'
+        ? 'listening'
+        : null;
     if (!moduleName) {
       res.status(400).json({ error: 'Invalid drill module.' });
       return;
@@ -1534,7 +1537,7 @@ Return valid JSON with the exact structure:
 
     const promptText = `Analyze these mistakes from a single IELTS General Training ${moduleName} drill${dayContext}:
 - Test: ${testTitle}
-- Section: ${moduleName === 'reading' ? 'Section' : 'Part'} ${part} (${sectionLabel})
+- Section: Part ${part} (${sectionLabel})
 - Question Type: ${questionType}
 - Score: ${rawScore}/${totalQuestions}
 
@@ -1704,6 +1707,39 @@ For "noteSnippet", write a compact single-line error log (under 320 characters) 
     }
   });
 
+  // List uploaded static reading JSON packages available under public/assets/reading
+  app.get('/api/reading/available', (_req, res) => {
+    const allowedIds = new Set([
+      'test1', 'test2', 'test3', 'test4',
+      'c15t1', 'c15t2', 'c15t3', 'c15t4',
+      'c14t1', 'c14t2', 'c14t3', 'c14t4',
+      'c16t1', 'c16t2', 'c16t3', 'c16t4',
+      'c17t1', 'c17t2', 'c17t3', 'c17t4',
+    ]);
+    const candidateDirs = [
+      path.resolve(__dirname, 'public', 'assets', 'reading'),
+      path.resolve(__dirname, 'dist', 'assets', 'reading'),
+    ];
+    const found = new Set<string>();
+    for (const dir of candidateDirs) {
+      try {
+        if (!fs.existsSync(dir)) continue;
+        for (const entry of fs.readdirSync(dir)) {
+          if (!entry.endsWith('.json')) continue;
+          const stem = entry.slice(0, -5);
+          if (!allowedIds.has(stem)) continue;
+          const fullPath = path.join(dir, entry);
+          if (fs.statSync(fullPath).isFile()) {
+            found.add(stem);
+          }
+        }
+      } catch {
+        // Ignore unreadable directories
+      }
+    }
+    res.json({ available: Array.from(found).sort() });
+  });
+
   // Explicit 404 JSON guard for unknown /api/* paths (never leak SPA HTML)
   app.all('/api/*', (_req, res) => {
     res.status(404).json({ error: 'API endpoint not found.' });
@@ -1724,7 +1760,14 @@ For "noteSnippet", write a compact single-line error log (under 320 characters) 
   });
 
   const distDir = path.resolve(__dirname, 'dist');
+  const publicAssetsDir = path.resolve(__dirname, 'public', 'assets');
   let viteLoaded = false;
+
+  // Serve static assets directly from public/assets with proper mime-types and 404 JSON fallback
+  app.use('/assets', express.static(publicAssetsDir));
+  app.use('/assets', (_req, res) => {
+    res.status(404).json({ error: 'Asset not found.' });
+  });
 
   if (process.env.NODE_ENV !== 'production') {
     try {

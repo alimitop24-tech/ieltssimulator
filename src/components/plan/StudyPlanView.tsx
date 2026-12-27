@@ -46,7 +46,6 @@ import {
   formatListeningMockMistakeNote,
 } from '../../services/drillAnalysisService';
 import { DrillRunner } from '../drills/DrillRunner';
-import { ReadingPlanPanel } from './ReadingPlanPanel';
 import { SpeakingPlanPanel } from './SpeakingPlanPanel';
 
 interface StudyPlanViewProps {
@@ -58,16 +57,11 @@ interface StudyPlanViewProps {
   progress: StudyPlanProgress;
   loading: boolean;
   error: string | null;
-  readingProgress: StudyPlanProgress;
-  readingError: string | null;
   attempts: ExamAttempt[];
   drillHistory: DrillRecord[];
   onUpdateProgress: (next: StudyPlanProgress) => void;
   onResetProgress: () => void;
-  onUpdateReadingProgress: (next: StudyPlanProgress) => void;
-  onResetReadingProgress: () => void;
   onStartListeningTest: (testId: TestId, planDayNumber?: number) => void;
-  onStartReadingTest: (testId: TestId, planDayNumber?: number) => void;
   onSaveDrill: (payload: SaveDrillPayload) => Promise<void>;
   onSaveWord?: (payload: SaveVocabularyPayload) => Promise<'saved' | 'exists' | 'error'>;
   onSignInRequest?: () => void;
@@ -75,7 +69,7 @@ interface StudyPlanViewProps {
   onOpenVocabulary: () => void;
 }
 
-type PlanSubTab = 'listening_10_day' | 'reading_10_day' | 'speaking_10_day';
+type PlanSubTab = 'listening_10_day' | 'speaking_10_day';
 
 const PHASE_STYLES: Record<ListeningPlanDay['phase'], string> = {
   Assessment:
@@ -120,16 +114,11 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
   progress,
   loading,
   error,
-  readingProgress,
-  readingError,
   attempts,
   drillHistory,
   onUpdateProgress,
   onResetProgress,
-  onUpdateReadingProgress,
-  onResetReadingProgress,
   onStartListeningTest,
-  onStartReadingTest,
   onSaveDrill,
   onSaveWord,
   onSignInRequest,
@@ -137,7 +126,6 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
   onOpenVocabulary,
 }) => {
   const [subTab, setSubTab] = useState<PlanSubTab>('listening_10_day');
-  const [readingDrillActive, setReadingDrillActive] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [activeDrill, setActiveDrill] = useState<{
     set: DrillSet;
@@ -726,103 +714,56 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
     );
   }
 
-  const isReadingDrillFullScreen = subTab === 'reading_10_day' && readingDrillActive;
-
   return (
-    <div
-      className={
-        isReadingDrillFullScreen
-          ? 'w-full flex-1 flex flex-col'
-          : 'max-w-6xl mx-auto w-full px-3.5 sm:px-6 py-5 sm:py-8 space-y-5 sm:space-y-6'
-      }
-    >
-      {/* Header (hidden when a Reading drill runner is active full-screen) */}
-      {!isReadingDrillFullScreen && (
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4 sm:pb-5">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1e3a5f] dark:text-sky-400">
-              <CalendarDays className="w-4 h-4" />
-              Study Plan
-            </div>
-            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              {subTab === 'listening_10_day'
-                ? '10-Day IELTS Listening Plan'
-                : subTab === 'reading_10_day'
-                ? '10-Day IELTS Reading Plan'
-                : '10-Day IELTS Speaking Plan'}
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-              {subTab === 'listening_10_day'
-                ? 'Step-by-step Band 8 roadmap paired with Cambridge IELTS 14 GT, 16 GT, and 15 GT practice material—section mastery, error analysis, and timed double mocks.'
-                : subTab === 'reading_10_day'
-                ? 'Question-type mastery (Days 1–6), six timed 60-minute mocks (Days 7–9), final revision (Day 10), and daily synonym focus across Cambridge 15, 16 & 14 GT.'
-                : '10 reusable Part 2 cue-card master themes—prepare one notebook sheet per day so you can frame almost any exam cue card quickly and speak with confidence.'}
-            </p>
+    <div className="max-w-6xl mx-auto w-full px-3.5 sm:px-6 py-5 sm:py-8 space-y-5 sm:space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4 sm:pb-5">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1e3a5f] dark:text-sky-400">
+            <CalendarDays className="w-4 h-4" />
+            Study Plan
           </div>
-
-          {/* Sub-tab switcher */}
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full sm:w-auto self-start overflow-x-auto no-scrollbar">
-            <button
-              type="button"
-              onClick={() => setSubTab('listening_10_day')}
-              className={`flex-1 sm:flex-none min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                subTab === 'listening_10_day'
-                  ? 'bg-white dark:bg-slate-800 text-[#1e3a5f] dark:text-sky-400 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
-              }`}
-            >
-              10-Day Listening
-            </button>
-            <button
-              type="button"
-              onClick={() => setSubTab('reading_10_day')}
-              className={`flex-1 sm:flex-none min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                subTab === 'reading_10_day'
-                  ? 'bg-white dark:bg-slate-800 text-[#1e3a5f] dark:text-sky-400 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
-              }`}
-            >
-              10-Day Reading
-            </button>
-            <button
-              type="button"
-              onClick={() => setSubTab('speaking_10_day')}
-              className={`flex-1 sm:flex-none min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                subTab === 'speaking_10_day'
-                  ? 'bg-white dark:bg-slate-800 text-[#1e3a5f] dark:text-sky-400 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
-              }`}
-            >
-              10-Day Speaking
-            </button>
-          </div>
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {subTab === 'listening_10_day'
+              ? '10-Day IELTS Listening Plan'
+              : '10-Day IELTS Speaking Plan'}
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+            {subTab === 'listening_10_day'
+              ? 'Step-by-step Band 8 roadmap paired with Cambridge IELTS 14 GT, 16 GT, and 15 GT practice material—section mastery, error analysis, and timed double mocks.'
+              : '10 reusable Part 2 cue-card master themes—prepare one notebook sheet per day so you can frame almost any exam cue card quickly and speak with confidence.'}
+          </p>
         </div>
-      )}
+
+        {/* Sub-tab switcher */}
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full sm:w-auto self-start overflow-x-auto no-scrollbar">
+          <button
+            type="button"
+            onClick={() => setSubTab('listening_10_day')}
+            className={`flex-1 sm:flex-none min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+              subTab === 'listening_10_day'
+                ? 'bg-white dark:bg-slate-800 text-[#1e3a5f] dark:text-sky-400 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+            }`}
+          >
+            10-Day Listening
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubTab('speaking_10_day')}
+            className={`flex-1 sm:flex-none min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+              subTab === 'speaking_10_day'
+                ? 'bg-white dark:bg-slate-800 text-[#1e3a5f] dark:text-sky-400 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+            }`}
+          >
+            10-Day Speaking
+          </button>
+        </div>
+      </div>
 
       {subTab === 'speaking_10_day' ? (
         <SpeakingPlanPanel />
-      ) : subTab === 'reading_10_day' ? (
-        <ReadingPlanPanel
-          isSignedIn={isSignedIn}
-          user={user}
-          fontScale={fontScale}
-          unlockedTestIds={unlockedTestIds}
-          priceCents={priceCents}
-          progress={readingProgress}
-          loading={loading}
-          error={readingError}
-          attempts={attempts}
-          drillHistory={drillHistory}
-          onUpdateProgress={onUpdateReadingProgress}
-          onResetProgress={onResetReadingProgress}
-          onStartReadingTest={onStartReadingTest}
-          onSaveDrill={onSaveDrill}
-          onSaveWord={onSaveWord}
-          onSignInRequest={onSignInRequest}
-          onUnlockTest={onUnlockTest}
-          onOpenVocabulary={onOpenVocabulary}
-          onActiveDrillChange={setReadingDrillActive}
-        />
       ) : (
         <>
           {error && (

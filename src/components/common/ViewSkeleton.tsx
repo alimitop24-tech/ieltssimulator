@@ -17,43 +17,32 @@ export const ViewSkeleton: React.FC<{ variant: SkeletonVariant }> = ({ variant }
   if (variant === 'reading') {
     return (
       <div
-        className="flex-1 grid grid-cols-1 lg:grid-cols-2 min-h-0 h-full overflow-hidden anim-fade-in"
+        className="flex-1 flex flex-col min-h-0 overflow-hidden anim-fade-in"
         role="status"
         aria-label="Loading reading exam"
       >
-        <div className="p-5 sm:p-6 lg:border-r border-slate-200 dark:border-slate-800 space-y-4 overflow-hidden">
-          <Bone className="h-4 w-28" />
-          <Bone className="h-7 w-3/4" />
-          <div className="space-y-2.5 pt-2">
-            <Bone className="h-3.5 w-full" />
-            <Bone className="h-3.5 w-11/12" />
-            <Bone className="h-3.5 w-full" />
-            <Bone className="h-3.5 w-5/6" />
-          </div>
-          <div className="space-y-2.5 pt-3">
-            <Bone className="h-3.5 w-full" />
-            <Bone className="h-3.5 w-10/12" />
-            <Bone className="h-3.5 w-full" />
-            <Bone className="h-3.5 w-4/5" />
-          </div>
-          <div className="space-y-2.5 pt-3 hidden sm:block">
-            <Bone className="h-3.5 w-full" />
-            <Bone className="h-3.5 w-9/12" />
-            <Bone className="h-3.5 w-11/12" />
-          </div>
-        </div>
-        <div className="p-5 sm:p-6 space-y-4 overflow-hidden hidden lg:block">
-          <Bone className="h-5 w-48" />
-          <Bone className="h-3.5 w-2/3" />
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3"
-            >
-              <Bone className="h-4 w-1/2" />
-              <Bone className="h-9 w-full" />
-            </div>
+        <div className="px-4 sm:px-6 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          {[0, 1, 2].map((i) => (
+            <Bone key={i} className="h-8 w-28 rounded-md" />
           ))}
+        </div>
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 min-h-0 overflow-hidden">
+          <div className="p-5 sm:p-6 lg:border-r border-slate-200 dark:border-slate-800 space-y-4">
+            <Bone className="h-6 w-56" />
+            <div className="space-y-2.5">
+              <Bone className="h-3.5 w-full" />
+              <Bone className="h-3.5 w-11/12" />
+              <Bone className="h-3.5 w-full" />
+              <Bone className="h-3.5 w-4/5" />
+              <Bone className="h-3.5 w-full" />
+              <Bone className="h-3.5 w-3/4" />
+            </div>
+          </div>
+          <div className="p-5 sm:p-6 space-y-4">
+            <Bone className="h-5 w-44" />
+            <Bone className="h-24 w-full rounded-xl" />
+            <Bone className="h-24 w-full rounded-xl" />
+          </div>
         </div>
       </div>
     );

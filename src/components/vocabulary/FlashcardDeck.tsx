@@ -291,7 +291,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
               : 'Your vocabulary deck is empty.'}
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-            Highlight any difficult word during a Reading test and click Save Word, or add entries directly in the Word Bank.
+            Highlight any difficult word during a Listening test or drill and click Save Word, or add entries directly in the Word Bank.
           </p>
           <button
             type="button"
@@ -404,7 +404,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span>
                     {activeCard.testId
-                      ? `Reading · ${getTestInfo(activeCard.testId).shortTitle}${
+                      ? `${getTestInfo(activeCard.testId).shortTitle}${
                           activeCard.passageTitle ? ` · ${activeCard.passageTitle}` : ''
                         }`
                       : 'Personal Word Bank'}
@@ -471,7 +471,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span>
                     {activeCard.testId
-                      ? `Reading · ${getTestInfo(activeCard.testId).shortTitle}${
+                      ? `${getTestInfo(activeCard.testId).shortTitle}${
                           activeCard.passageTitle ? ` · ${activeCard.passageTitle}` : ''
                         }`
                       : 'Personal Word Bank'}
