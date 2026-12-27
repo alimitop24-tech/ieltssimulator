@@ -166,19 +166,67 @@ export async function evaluateWritingWithAi(
   return res.json();
 }
 
-export async function createWritingCheckoutSession(user: User) {
+export async function createWritingCheckoutSession(
+  user: User,
+  attemptId: string,
+  testId: TestId
+) {
   const res = await fetch('/api/payments/create-writing-checkout', {
     method: 'POST',
     headers: await authHeaders(user),
+    body: JSON.stringify({ attemptId, testId }),
   });
   const data = (await res.json().catch(() => ({}))) as {
     clientSecret?: string;
     sessionId?: string;
     priceCents?: number;
+    attemptId?: string;
     error?: string;
   };
-  if (!res.ok || !data.clientSecret) {
+  if (!res.ok || !data.clientSecret || !data.sessionId) {
     throw new PaymentApiError(data.error || 'Could not start examiner review checkout.', res.status);
   }
-  return data as { clientSecret: string; sessionId: string; priceCents: number };
+  return data as { clientSecret: string; sessionId: string; priceCents: number; attemptId: string };
+}
+
+export async function verifyWritingCheckoutSession(
+  user: User,
+  sessionId: string,
+  attemptId: string
+): Promise<{
+  paid: boolean;
+  sessionId: string;
+  attemptId: string;
+  testId: TestId;
+  amountCents: number;
+  currency: string;
+}> {
+  const res = await fetch('/api/payments/verify-writing-session', {
+    method: 'POST',
+    headers: await authHeaders(user),
+    body: JSON.stringify({ sessionId, attemptId }),
+  });
+  const data = (await res.json().catch(() => ({}))) as {
+    paid?: boolean;
+    sessionId?: string;
+    attemptId?: string;
+    testId?: TestId;
+    amountCents?: number;
+    currency?: string;
+    error?: string;
+  };
+  if (!res.ok || !data.paid || !data.sessionId) {
+    throw new PaymentApiError(
+      data.error || 'Payment verification is still pending.',
+      res.status
+    );
+  }
+  return {
+    paid: true,
+    sessionId: data.sessionId,
+    attemptId: data.attemptId || attemptId,
+    testId: data.testId || 'test2',
+    amountCents: data.amountCents ?? 100,
+    currency: data.currency ?? 'cad',
+  };
 }

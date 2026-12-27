@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Clock, FileText } from 'lucide-react';
 import { getWritingTasks } from '../../data/testCatalog';
 import { FontScale, TestId } from '../../types/exam';
+import { countWords } from '../../utils/scoring';
 
 interface WritingExamProps {
   testId: TestId;
@@ -10,12 +11,6 @@ interface WritingExamProps {
   fontScale: FontScale;
   onTask1Change: (value: string) => void;
   onTask2Change: (value: string) => void;
-}
-
-export function countWords(text: string): number {
-  const trimmed = text.trim();
-  if (!trimmed) return 0;
-  return trimmed.split(/\s+/).length;
 }
 
 export const WritingExam: React.FC<WritingExamProps> = ({
@@ -84,9 +79,10 @@ export const WritingExam: React.FC<WritingExamProps> = ({
             <span>Suggested: {activeDef.timeMinutes} min</span>
           </span>
           <span
-            className={`font-mono font-semibold tabular-nums ${
+            key={meetsMin ? `met-${activeTask}` : `unmet-${activeTask}`}
+            className={`font-mono font-semibold tabular-nums transition-colors duration-200 ${
               meetsMin
-                ? 'text-emerald-700 dark:text-emerald-400'
+                ? 'text-emerald-700 dark:text-emerald-400 anim-check-pop'
                 : 'text-slate-700 dark:text-slate-300'
             }`}
           >

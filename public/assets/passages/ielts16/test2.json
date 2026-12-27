@@ -2,9 +2,12 @@
   {
     "id": "c16t2_builder",
     "section": 1,
-    "questionRange": [1, 7],
+    "questionRange": [
+      1,
+      7
+    ],
     "title": "How to choose your builder",
-    "subtitle": "Structured study summary of guidance for homeowners",
+    "subtitle": "Guidance for homeowners",
     "instruction": "Read the text below and answer Questions 1–7.",
     "pdfPage": 38,
     "blocks": [
@@ -29,9 +32,12 @@
   {
     "id": "c16t2_island",
     "section": 1,
-    "questionRange": [8, 14],
+    "questionRange": [
+      8,
+      14
+    ],
     "title": "Island adventure activities",
-    "subtitle": "Structured study summary of eight outdoor activity listings",
+    "subtitle": "Eight outdoor activity listings",
     "instruction": "Read the text below and answer Questions 8–14.",
     "pdfPage": 40,
     "blocks": [
@@ -88,9 +94,12 @@
   {
     "id": "c16t2_barrington",
     "section": 2,
-    "questionRange": [15, 20],
+    "questionRange": [
+      15,
+      20
+    ],
     "title": "Barrington Music Service: Business and Development Manager",
-    "subtitle": "Structured study summary of a job description",
+    "subtitle": "A job description",
     "instruction": "Read the text below and answer Questions 15–20.",
     "pdfPage": 42,
     "blocks": [
@@ -119,9 +128,12 @@
   {
     "id": "c16t2_health",
     "section": 2,
-    "questionRange": [21, 27],
+    "questionRange": [
+      21,
+      27
+    ],
     "title": "Health and safety in small businesses",
-    "subtitle": "Structured study summary of workplace safety issues",
+    "subtitle": "Workplace safety issues",
     "instruction": "Read the text below and answer Questions 21–27.",
     "pdfPage": 44,
     "blocks": [
@@ -158,9 +170,12 @@
   {
     "id": "c16t2_egypt",
     "section": 3,
-    "questionRange": [28, 40],
+    "questionRange": [
+      28,
+      40
+    ],
     "title": "Jobs in ancient Egypt",
-    "subtitle": "Structured study summary of labour and society in ancient Egypt",
+    "subtitle": "Labour and society in ancient Egypt",
     "instruction": "Read the text below and answer Questions 28–40.",
     "pdfPage": 46,
     "blocks": [

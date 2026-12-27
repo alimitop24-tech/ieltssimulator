@@ -2,9 +2,12 @@
   {
     "id": "c14t2_wellington_hotel",
     "section": 1,
-    "questionRange": [1, 7],
+    "questionRange": [
+      1,
+      7
+    ],
     "title": "Five reviews of the Wellington Hotel",
-    "subtitle": "Structured study summary of five guest feedback entries",
+    "subtitle": "Five guest feedback entries",
     "instruction": "Read the text below and answer Questions 1–7.",
     "pdfPage": 40,
     "blocks": [
@@ -43,9 +46,12 @@
   {
     "id": "c14t2_walking_sports",
     "section": 1,
-    "questionRange": [8, 14],
+    "questionRange": [
+      8,
+      14
+    ],
     "title": "Come and play walking football or walking netball",
-    "subtitle": "Structured study summary of a community fitness leaflet",
+    "subtitle": "A community fitness leaflet",
     "instruction": "Read the text below and answer Questions 8–14.",
     "pdfPage": 42,
     "blocks": [
@@ -70,9 +76,12 @@
   {
     "id": "c14t2_dress_regulations",
     "section": 2,
-    "questionRange": [15, 20],
+    "questionRange": [
+      15,
+      20
+    ],
     "title": "Dress regulations at work",
-    "subtitle": "Structured study summary of employee guidance on workplace clothing and PPE",
+    "subtitle": "Employee guidance on workplace clothing and PPE",
     "instruction": "Read the text below and answer Questions 15–20.",
     "pdfPage": 44,
     "blocks": [
@@ -109,9 +118,12 @@
   {
     "id": "c14t2_work_life_balance",
     "section": 2,
-    "questionRange": [21, 27],
+    "questionRange": [
+      21,
+      27
+    ],
     "title": "How to achieve a better work–life balance",
-    "subtitle": "Structured study summary of practical tips for managing work and personal life",
+    "subtitle": "Practical tips for managing work and personal life",
     "instruction": "Read the text below and answer Questions 21–27.",
     "pdfPage": 46,
     "blocks": [
@@ -132,9 +144,12 @@
   {
     "id": "c14t2_golden_gate",
     "section": 3,
-    "questionRange": [28, 40],
+    "questionRange": [
+      28,
+      40
+    ],
     "title": "San Francisco's Golden Gate Bridge",
-    "subtitle": "Structured study summary of the planning, opposition, construction and legacy of the bridge",
+    "subtitle": "The planning, opposition, construction and legacy of the bridge",
     "instruction": "Read the text below and answer Questions 28–40.",
     "pdfPage": 48,
     "blocks": [

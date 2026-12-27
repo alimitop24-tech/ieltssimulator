@@ -186,3 +186,10 @@ export function getBandDescriptor(band: number): string {
   if (band >= 3.5) return 'Extremely limited to limited';
   return 'Beginner / intermittent user';
 }
+
+export function countWords(text: string): number {
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).length;
+}
+

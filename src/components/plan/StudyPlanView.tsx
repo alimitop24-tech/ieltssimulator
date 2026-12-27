@@ -47,6 +47,7 @@ import {
 } from '../../services/drillAnalysisService';
 import { DrillRunner } from '../drills/DrillRunner';
 import { ReadingPlanPanel } from './ReadingPlanPanel';
+import { SpeakingPlanPanel } from './SpeakingPlanPanel';
 
 interface StudyPlanViewProps {
   isSignedIn: boolean;
@@ -74,7 +75,7 @@ interface StudyPlanViewProps {
   onOpenVocabulary: () => void;
 }
 
-type PlanSubTab = 'listening_10_day' | 'reading_10_day';
+type PlanSubTab = 'listening_10_day' | 'reading_10_day' | 'speaking_10_day';
 
 const PHASE_STYLES: Record<ListeningPlanDay['phase'], string> = {
   Assessment:
@@ -746,21 +747,25 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
             <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
               {subTab === 'listening_10_day'
                 ? '10-Day IELTS Listening Plan'
-                : '10-Day IELTS Reading Plan'}
+                : subTab === 'reading_10_day'
+                ? '10-Day IELTS Reading Plan'
+                : '10-Day IELTS Speaking Plan'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
               {subTab === 'listening_10_day'
                 ? 'Step-by-step Band 8 roadmap paired with Cambridge IELTS 14 GT, 16 GT, and 15 GT practice material—section mastery, error analysis, and timed double mocks.'
-                : 'Question-type mastery (Days 1–6), six timed 60-minute mocks (Days 7–9), final revision (Day 10), and daily synonym focus across Cambridge 15, 16 & 14 GT.'}
+                : subTab === 'reading_10_day'
+                ? 'Question-type mastery (Days 1–6), six timed 60-minute mocks (Days 7–9), final revision (Day 10), and daily synonym focus across Cambridge 15, 16 & 14 GT.'
+                : '10 reusable Part 2 cue-card master themes—prepare one notebook sheet per day so you can frame almost any exam cue card quickly and speak with confidence.'}
             </p>
           </div>
 
           {/* Sub-tab switcher */}
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full sm:w-auto self-start">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full sm:w-auto self-start overflow-x-auto no-scrollbar">
             <button
               type="button"
               onClick={() => setSubTab('listening_10_day')}
-              className={`flex-1 sm:flex-none min-h-[38px] px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+              className={`flex-1 sm:flex-none min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                 subTab === 'listening_10_day'
                   ? 'bg-white dark:bg-slate-800 text-[#1e3a5f] dark:text-sky-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
@@ -771,7 +776,7 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
             <button
               type="button"
               onClick={() => setSubTab('reading_10_day')}
-              className={`flex-1 sm:flex-none min-h-[38px] px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+              className={`flex-1 sm:flex-none min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                 subTab === 'reading_10_day'
                   ? 'bg-white dark:bg-slate-800 text-[#1e3a5f] dark:text-sky-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
@@ -779,11 +784,24 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
             >
               10-Day Reading
             </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('speaking_10_day')}
+              className={`flex-1 sm:flex-none min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                subTab === 'speaking_10_day'
+                  ? 'bg-white dark:bg-slate-800 text-[#1e3a5f] dark:text-sky-400 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              }`}
+            >
+              10-Day Speaking
+            </button>
           </div>
         </div>
       )}
 
-      {subTab === 'reading_10_day' ? (
+      {subTab === 'speaking_10_day' ? (
+        <SpeakingPlanPanel />
+      ) : subTab === 'reading_10_day' ? (
         <ReadingPlanPanel
           isSignedIn={isSignedIn}
           user={user}
@@ -1565,12 +1583,12 @@ export const StudyPlanView: React.FC<StudyPlanViewProps> = ({
       {/* Confirm Reset Modal */}
       {confirmReset && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4 anim-backdrop-in"
           role="dialog"
           aria-modal="true"
           aria-label="Reset 10-day listening plan"
         >
-          <div className="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-xl space-y-4">
+          <div className="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-xl space-y-4 anim-modal-in">
             <h3 className="text-base font-semibold text-slate-900 dark:text-white">
               Reset 10-Day Listening Plan?
             </h3>

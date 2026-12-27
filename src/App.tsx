@@ -1,18 +1,47 @@
-import { Component, ErrorInfo, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, ErrorInfo, lazy, ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { BookOpen, CalendarDays, ChevronDown, ClipboardCheck, Clock, Cloud, Gift, Home, LogIn, LogOut, Moon, Pause, Play, Sun, Type, X } from 'lucide-react';
 import { DashboardView } from './components/dashboard/DashboardView';
-import { ListeningExam } from './components/exam/ListeningExam';
 import { NavigatorBar } from './components/exam/NavigatorBar';
-import { ReadingExam } from './components/exam/ReadingExam';
-import { ResultsView } from './components/dashboard/ResultsView';
-import { ReferralModal } from './components/modals/ReferralModal';
-import { SignInModal } from './components/modals/SignInModal';
-import { UnlockTestModal } from './components/modals/UnlockTestModal';
-import { WritingExam, countWords } from './components/exam/WritingExam';
-import { ExaminerDeskView } from './components/examiner/ExaminerDeskView';
-import { VocabularyView } from './components/vocabulary/VocabularyView';
 import { getListeningMeta, getReadingMeta, getTestInfo } from './data/testCatalog';
+
+const ListeningExam = lazy(() =>
+  import('./components/exam/ListeningExam').then((m) => ({ default: m.ListeningExam }))
+);
+const ReadingExam = lazy(() =>
+  import('./components/exam/ReadingExam').then((m) => ({ default: m.ReadingExam }))
+);
+const WritingExam = lazy(() =>
+  import('./components/exam/WritingExam').then((m) => ({ default: m.WritingExam }))
+);
+const ResultsView = lazy(() =>
+  import('./components/dashboard/ResultsView').then((m) => ({ default: m.ResultsView }))
+);
+const ExaminerDeskView = lazy(() =>
+  import('./components/examiner/ExaminerDeskView').then((m) => ({ default: m.ExaminerDeskView }))
+);
+const VocabularyView = lazy(() =>
+  import('./components/vocabulary/VocabularyView').then((m) => ({ default: m.VocabularyView }))
+);
+const StudyPlanView = lazy(() =>
+  import('./components/plan/StudyPlanView').then((m) => ({ default: m.StudyPlanView }))
+);
+const SignInModal = lazy(() =>
+  import('./components/modals/SignInModal').then((m) => ({ default: m.SignInModal }))
+);
+const UnlockTestModal = lazy(() =>
+  import('./components/modals/UnlockTestModal').then((m) => ({ default: m.UnlockTestModal }))
+);
+const WritingReviewCheckoutModal = lazy(() =>
+  import('./components/modals/WritingReviewCheckoutModal').then((m) => ({
+    default: m.WritingReviewCheckoutModal,
+  }))
+);
+const ReferralModal = lazy(() =>
+  import('./components/modals/ReferralModal').then((m) => ({ default: m.ReferralModal }))
+);
+
+import { ModalSkeleton, ViewSkeleton } from './components/common/ViewSkeleton';
 import { auth, googleProvider } from './firebase';
 import {
   ALL_TEST_IDS,
@@ -27,7 +56,6 @@ import {
   updateUserPreferences,
 } from './services/firestoreService';
 import {
-  createWritingCheckoutSession,
   evaluateWritingWithAi,
   fetchPaymentConfig,
   fetchUserEntitlements,
@@ -93,7 +121,6 @@ import {
   extractSpellingMistakes,
   formatListeningMockMistakeNote,
 } from './services/drillAnalysisService';
-import { StudyPlanView } from './components/plan/StudyPlanView';
 import {
   AppView,
   DrillRecord,
@@ -114,7 +141,7 @@ import {
   VocabularyItem,
   VocabularyStatus,
 } from './types/exam';
-import { formatTime, gradeModule, roundIeltsBand } from './utils/scoring';
+import { countWords, formatTime, gradeModule, roundIeltsBand } from './utils/scoring';
 
 const LISTENING_SECONDS = 32 * 60; // 30 min audio + 2 min review
 const READING_SECONDS = 60 * 60;
@@ -269,6 +296,7 @@ function SimulatorApp() {
     scope: ExamScope;
     fresh: boolean;
   } | null>(null);
+  const [writingCheckoutAttempt, setWritingCheckoutAttempt] = useState<ExamAttempt | null>(null);
   const [retakePrompt, setRetakePrompt] = useState<{
     testId: TestId;
     scope: ExamScope;
@@ -414,6 +442,56 @@ function SimulatorApp() {
       // Ignore storage errors
     }
   }, [dark]);
+
+  // Manage browser history and phone back button navigation smoothly
+  const navigateTo = useCallback(
+    (nextView: AppView) => {
+      if (view !== nextView) {
+        window.history.pushState({ view: nextView }, '', window.location.href);
+      }
+      setView(nextView);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [view]
+  );
+
+  useEffect(() => {
+    window.history.replaceState({ view }, '', window.location.href);
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      if (confirmSubmitOpen) {
+        setConfirmSubmitOpen(false);
+        return;
+      }
+      if (confirmEndOpen) {
+        setConfirmEndOpen(false);
+        return;
+      }
+      if (signInModalOpen) {
+        setSignInModalOpen(false);
+        return;
+      }
+      if (referralModalOpen) {
+        setReferralModalOpen(false);
+        return;
+      }
+
+      if (view === 'exam') {
+        setConfirmEndOpen(true);
+        window.history.pushState({ view: 'exam' }, '', window.location.href);
+        return;
+      }
+
+      const targetView = (event.state as { view?: AppView })?.view || 'home';
+      setView(targetView);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [view, confirmSubmitOpen, confirmEndOpen, signInModalOpen, referralModalOpen]);
 
   // Flush pending draft saves when tab is hidden and clear timers on unmount
   useEffect(() => {
@@ -1645,26 +1723,6 @@ function SimulatorApp() {
 
   const isStaff = userRole === 'examiner' || userRole === 'admin';
 
-  const handleSubmitWritingForReview = async (attempt: ExamAttempt) => {
-    if (!user) return;
-    setSubmittingReview(true);
-    setReviewError(null);
-    try {
-      const created = await submitWritingForEvaluation(
-        user,
-        attempt,
-        profile?.displayName || user.displayName || 'IELTS Candidate'
-      );
-      setEvaluations((prev) => [created, ...prev.filter((e) => e.id !== created.id)]);
-    } catch (err) {
-      setReviewError(
-        err instanceof Error ? err.message : 'Unable to submit Writing for examiner review.'
-      );
-    } finally {
-      setSubmittingReview(false);
-    }
-  };
-
   const handleEvaluateWithAi = async (attempt: ExamAttempt) => {
     if (!user) return;
     setAiEvaluating(true);
@@ -1706,17 +1764,16 @@ function SimulatorApp() {
     }
   };
 
-  const handleStartWritingExaminerCheckout = async (attempt: ExamAttempt) => {
+  const handleStartWritingExaminerCheckout = (attempt: ExamAttempt) => {
+    if (!user) return;
+    setReviewError(null);
+    setWritingCheckoutAttempt(attempt);
+  };
+
+  const handleWritingReviewPaid = async (attempt: ExamAttempt) => {
     if (!user) return;
     setSubmittingReview(true);
     setReviewError(null);
-    try {
-      await createWritingCheckoutSession(user);
-    } catch (err) {
-      // If Stripe not configured, log or continue to queue submission directly
-      console.warn('Stripe checkout not active, submitting directly to examiner queue:', err);
-    }
-
     try {
       const created = await submitWritingForEvaluation(
         user,
@@ -1724,10 +1781,12 @@ function SimulatorApp() {
         profile?.displayName || user.displayName || 'IELTS Candidate'
       );
       setEvaluations((prev) => [created, ...prev.filter((e) => e.id !== created.id)]);
+      setWritingCheckoutAttempt(null);
     } catch (subErr) {
-      setReviewError(
-        subErr instanceof Error ? subErr.message : 'Unable to submit Writing for examiner review.'
-      );
+      const message =
+        subErr instanceof Error ? subErr.message : 'Unable to submit Writing for examiner review.';
+      setReviewError(message);
+      throw new Error(message);
     } finally {
       setSubmittingReview(false);
     }
@@ -1968,7 +2027,7 @@ function SimulatorApp() {
         >
           <button
             type="button"
-            onClick={() => setView('home')}
+            onClick={() => navigateTo('home')}
             className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
           >
             IELTS Simulator
@@ -1978,7 +2037,7 @@ function SimulatorApp() {
             <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
               <button
                 type="button"
-                onClick={() => setView('home')}
+                onClick={() => navigateTo('home')}
                 className={`transition-colors whitespace-nowrap shrink-0 ${
                   view === 'home'
                     ? 'text-[#1e3a5f] dark:text-sky-400 font-semibold'
@@ -1989,7 +2048,7 @@ function SimulatorApp() {
               </button>
               <button
                 type="button"
-                onClick={() => setView('plan')}
+                onClick={() => navigateTo('plan')}
                 className={`transition-colors whitespace-nowrap shrink-0 ${
                   view === 'plan'
                     ? 'text-[#1e3a5f] dark:text-sky-400 font-semibold'
@@ -2000,7 +2059,7 @@ function SimulatorApp() {
               </button>
               <button
                 type="button"
-                onClick={() => setView('vocabulary')}
+                onClick={() => navigateTo('vocabulary')}
                 className={`transition-colors whitespace-nowrap shrink-0 ${
                   view === 'vocabulary'
                     ? 'text-[#1e3a5f] dark:text-sky-400 font-semibold'
@@ -2017,7 +2076,7 @@ function SimulatorApp() {
                     setReviewError(null);
                     setEmailReportStatus('idle');
                     setEmailReportMessage(null);
-                    setView('results');
+                    navigateTo('results');
                   }}
                   className="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0"
                 >
@@ -2027,7 +2086,7 @@ function SimulatorApp() {
               {isStaff && (
                 <button
                   type="button"
-                  onClick={() => setView('examiner')}
+                  onClick={() => navigateTo('examiner')}
                   className={`transition-colors whitespace-nowrap shrink-0 ${
                     view === 'examiner'
                       ? 'text-[#1e3a5f] dark:text-sky-400 font-semibold'
@@ -2265,9 +2324,11 @@ function SimulatorApp() {
           </div>
 
           <div
-            className={`inline-flex items-center gap-1 sm:gap-2 font-mono text-[11px] sm:text-sm font-semibold tabular-nums px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md border shrink-0 ${
+            className={`inline-flex items-center gap-1 sm:gap-2 font-mono text-[11px] sm:text-sm font-semibold tabular-nums px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md border transition-colors duration-300 shrink-0 ${
               isUrgent
-                ? 'bg-rose-50 border-rose-300 text-rose-700 dark:bg-rose-950/60 dark:border-rose-800 dark:text-rose-300'
+                ? `bg-rose-50 border-rose-300 text-rose-700 dark:bg-rose-950/60 dark:border-rose-800 dark:text-rose-300${
+                    timerPaused ? '' : ' anim-timer-urgent'
+                  }`
                 : 'bg-slate-50 border-slate-200 text-slate-900 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100'
             }`}
           >
@@ -2333,7 +2394,7 @@ function SimulatorApp() {
 
       {/* Main Content */}
       {view === 'home' && (
-        <div className="flex-1">
+        <div className="flex-1 anim-page-enter">
           <DashboardView
             isSignedIn={Boolean(user)}
             profile={profile}
@@ -2370,10 +2431,11 @@ function SimulatorApp() {
       )}
 
       {view === 'exam' && Boolean(user) && (FREE_TEST_IDS.has(activeTestId) || unlockedTestIds.has(activeTestId)) && (
-        <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+        <div key={activeModule} className="flex-1 flex flex-col min-h-0 overflow-hidden anim-page-enter">
           {activeModule === 'listening' ? (
             <div className="flex-1 overflow-y-auto exam-scroll">
-              <ListeningExam
+              <Suspense fallback={<ViewSkeleton variant="listening" />}>
+                <ListeningExam
                 testId={activeTestId}
                 activePart={activePart}
                 activeQuestion={activeQuestion}
@@ -2398,11 +2460,13 @@ function SimulatorApp() {
                   }))
                 }
                 onSaveWord={handleAddVocabularyWord}
-              />
+                />
+              </Suspense>
             </div>
           ) : activeModule === 'reading' ? (
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-              <ReadingExam
+              <Suspense fallback={<ViewSkeleton variant="reading" />}>
+                <ReadingExam
                 testId={activeTestId}
                 activeSection={activePart}
                 activeQuestion={activeQuestion}
@@ -2460,11 +2524,13 @@ function SimulatorApp() {
                   )
                 }
                 onSaveWord={handleAddVocabularyWord}
-              />
+                />
+              </Suspense>
             </div>
           ) : (
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-              <WritingExam
+              <Suspense fallback={<ViewSkeleton variant="writing" />}>
+                <WritingExam
                 testId={activeTestId}
                 task1Text={activeDraft.writingTask1}
                 task2Text={activeDraft.writingTask2}
@@ -2475,7 +2541,8 @@ function SimulatorApp() {
                 onTask2Change={(val) =>
                   updateActiveDraft((prev) => ({ ...prev, writingTask2: val }))
                 }
-              />
+                />
+              </Suspense>
             </div>
           )}
 
@@ -2513,8 +2580,9 @@ function SimulatorApp() {
       )}
 
       {view === 'results' && activeAttempt && (
-        <div className="flex-1">
-          <ResultsView
+        <div className="flex-1 anim-page-enter">
+          <Suspense fallback={<ViewSkeleton variant="results" />}>
+            <ResultsView
             attempt={activeAttempt}
             targetBand={profile?.targetBand ?? 7.0}
             recommendedNext={recommendedNextTest}
@@ -2527,7 +2595,6 @@ function SimulatorApp() {
             evaluation={evaluationsByAttempt[activeAttempt.id]}
             submittingReview={submittingReview}
             reviewError={reviewError}
-            onSubmitForReview={() => void handleSubmitWritingForReview(activeAttempt)}
             onWithdrawReview={(evalId) => void handleWithdrawEvaluation(evalId)}
             onStartNextTest={(nextId, nextScope) => {
               pendingPlanMockDayRef.current = null;
@@ -2551,85 +2618,92 @@ function SimulatorApp() {
             aiEvaluating={aiEvaluating}
             onStartExaminerCheckout={() => void handleStartWritingExaminerCheckout(activeAttempt)}
             onSaveWord={handleAddVocabularyWord}
-          />
+            />
+          </Suspense>
         </div>
       )}
 
       {view === 'examiner' && user && isStaff && (
-        <div className="flex-1 flex flex-col">
-          <ExaminerDeskView
-            userUid={user.uid}
-            userName={profile?.displayName || user.displayName || 'Examiner'}
-            role={userRole}
-            firebaseUser={user}
-            onBackHome={() => setView('home')}
-          />
+        <div className="flex-1 flex flex-col anim-page-enter">
+          <Suspense fallback={<ViewSkeleton variant="examiner" />}>
+            <ExaminerDeskView
+              userUid={user.uid}
+              userName={profile?.displayName || user.displayName || 'Examiner'}
+              role={userRole}
+              firebaseUser={user}
+              onBackHome={() => setView('home')}
+            />
+          </Suspense>
         </div>
       )}
 
       {view === 'vocabulary' && user && (
-        <div className="flex-1 flex flex-col">
-          <VocabularyView
-            items={vocabItems}
-            attempts={attempts}
-            loading={vocabLoading}
-            error={vocabError}
-            onAddWord={handleAddVocabularyWord}
-            onUpdateWord={handleUpdateVocabularyWord}
-            onReviewWord={handleReviewVocabularyWord}
-            onDeleteWord={handleDeleteVocabularyWord}
-            onBackHome={() => setView('home')}
-          />
+        <div className="flex-1 flex flex-col anim-page-enter">
+          <Suspense fallback={<ViewSkeleton variant="vocabulary" />}>
+            <VocabularyView
+              items={vocabItems}
+              attempts={attempts}
+              loading={vocabLoading}
+              error={vocabError}
+              onAddWord={handleAddVocabularyWord}
+              onUpdateWord={handleUpdateVocabularyWord}
+              onReviewWord={handleReviewVocabularyWord}
+              onDeleteWord={handleDeleteVocabularyWord}
+              onBackHome={() => setView('home')}
+            />
+          </Suspense>
         </div>
       )}
 
       {view === 'plan' && (
-        <div className="flex-1 flex flex-col">
-          <StudyPlanView
-            isSignedIn={Boolean(user)}
-            user={user}
-            fontScale={fontScale}
-            unlockedTestIds={unlockedTestIds}
-            priceCents={paymentConfig?.priceCents ?? 200}
-            progress={listeningPlan}
-            loading={planLoading}
-            error={planError}
-            readingProgress={readingPlan}
-            readingError={readingPlanError}
-            attempts={attempts}
-            drillHistory={drillHistory}
-            onUpdateProgress={handleUpdateListeningPlan}
-            onResetProgress={handleResetListeningPlan}
-            onUpdateReadingProgress={handleUpdateReadingPlan}
-            onResetReadingProgress={handleResetReadingPlan}
-            onStartListeningTest={(testId, planDayNumber) => {
-              pendingPlanReadingMockDayRef.current = null;
-              pendingPlanMockDayRef.current = planDayNumber ?? null;
-              startExam(testId, 'listening', false);
-            }}
-            onStartReadingTest={(testId, planDayNumber) => {
-              pendingPlanMockDayRef.current = null;
-              pendingPlanReadingMockDayRef.current = planDayNumber ?? null;
-              startExam(testId, 'reading', false);
-            }}
-            onSaveDrill={handleSaveDrill}
-            onSaveWord={user ? handleAddVocabularyWord : undefined}
-            onSignInRequest={() => setSignInModalOpen(true)}
-            onUnlockTest={handleRequestUnlock}
-            onOpenVocabulary={() => setView('vocabulary')}
-          />
+        <div className="flex-1 flex flex-col anim-page-enter">
+          <Suspense fallback={<ViewSkeleton variant="plan" />}>
+            <StudyPlanView
+              isSignedIn={Boolean(user)}
+              user={user}
+              fontScale={fontScale}
+              unlockedTestIds={unlockedTestIds}
+              priceCents={paymentConfig?.priceCents ?? 200}
+              progress={listeningPlan}
+              loading={planLoading}
+              error={planError}
+              readingProgress={readingPlan}
+              readingError={readingPlanError}
+              attempts={attempts}
+              drillHistory={drillHistory}
+              onUpdateProgress={handleUpdateListeningPlan}
+              onResetProgress={handleResetListeningPlan}
+              onUpdateReadingProgress={handleUpdateReadingPlan}
+              onResetReadingProgress={handleResetReadingPlan}
+              onStartListeningTest={(testId, planDayNumber) => {
+                pendingPlanReadingMockDayRef.current = null;
+                pendingPlanMockDayRef.current = planDayNumber ?? null;
+                startExam(testId, 'listening', false);
+              }}
+              onStartReadingTest={(testId, planDayNumber) => {
+                pendingPlanMockDayRef.current = null;
+                pendingPlanReadingMockDayRef.current = planDayNumber ?? null;
+                startExam(testId, 'reading', false);
+              }}
+              onSaveDrill={handleSaveDrill}
+              onSaveWord={user ? handleAddVocabularyWord : undefined}
+              onSignInRequest={() => setSignInModalOpen(true)}
+              onUnlockTest={handleRequestUnlock}
+              onOpenVocabulary={() => setView('vocabulary')}
+            />
+          </Suspense>
         </div>
       )}
 
       {/* Confirm Submit Modal */}
       {confirmSubmitOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4 anim-backdrop-in"
           role="dialog"
           aria-modal="true"
           aria-label="Confirm submission"
         >
-          <div className="w-full max-w-md bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-xl p-5 sm:p-6 pb-6 safe-pb shadow-xl space-y-4">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-xl p-5 sm:p-6 pb-6 safe-pb shadow-xl space-y-4 anim-sheet-up sm:anim-modal-in">
             <div className="sm:hidden w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
               {activeModule === 'listening' && scope === 'full'
@@ -2689,12 +2763,12 @@ function SimulatorApp() {
       {/* Confirm End Exam Modal */}
       {confirmEndOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4 anim-backdrop-in"
           role="dialog"
           aria-modal="true"
           aria-label="Confirm ending exam"
         >
-          <div className="w-full max-w-md bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-xl p-5 sm:p-6 pb-6 safe-pb shadow-xl space-y-4">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-xl p-5 sm:p-6 pb-6 safe-pb shadow-xl space-y-4 anim-sheet-up sm:anim-modal-in">
             <div className="sm:hidden w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
               End this exam session?
@@ -2733,12 +2807,12 @@ function SimulatorApp() {
       {/* Retake Free Test Nudge Modal */}
       {retakePrompt && recommendedNextTest && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4 anim-backdrop-in"
           role="dialog"
           aria-modal="true"
           aria-label="Try an unseen exam"
         >
-          <div className="w-full max-w-md bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-xl p-5 sm:p-6 pb-6 safe-pb shadow-xl space-y-4">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-xl p-5 sm:p-6 pb-6 safe-pb shadow-xl space-y-4 anim-sheet-up sm:anim-modal-in">
             <div className="sm:hidden w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1" aria-hidden="true" />
             <div className="space-y-1">
               <p className="text-xs font-medium text-[#1e3a5f] dark:text-sky-400">
@@ -2785,67 +2859,87 @@ function SimulatorApp() {
       )}
 
       {/* Sign-In Modal for guest attempts / unlocks */}
-      {!user && (
-        <SignInModal
-          open={signInModalOpen}
-          loading={authLoading}
-          error={syncError}
-          pendingTestId={pendingAuthAction?.testId ?? null}
-          pendingScope={pendingAuthAction?.scope ?? null}
-          hasPendingReferral={hasPendingReferral}
-          onClose={() => {
-            setSignInModalOpen(false);
-            setPendingAuthAction(null);
-          }}
-          onSignIn={() => void handleSignIn()}
-        />
+      {!user && signInModalOpen && (
+        <Suspense fallback={<ModalSkeleton />}>
+          <SignInModal
+            open={signInModalOpen}
+            loading={authLoading}
+            error={syncError}
+            pendingTestId={pendingAuthAction?.testId ?? null}
+            pendingScope={pendingAuthAction?.scope ?? null}
+            hasPendingReferral={hasPendingReferral}
+            onClose={() => {
+              setSignInModalOpen(false);
+              setPendingAuthAction(null);
+            }}
+            onSignIn={() => void handleSignIn()}
+          />
+        </Suspense>
       )}
 
       {/* $2 Test Unlock Checkout Modal */}
       {checkoutTarget && user && (
-        <UnlockTestModal
-          open={Boolean(checkoutTarget)}
-          user={user}
-          testId={checkoutTarget.testId}
-          targetScope={checkoutTarget.scope}
-          paymentConfig={paymentConfig}
-          referralSummary={referralSummary}
-          onRedeemReferral={(unlockedId) =>
-            handleRedeemReferral(unlockedId, {
-              scope: checkoutTarget.scope,
-              fresh: checkoutTarget.fresh,
-            })
-          }
-          onOpenReferral={() => {
-            setCheckoutTarget(null);
-            handleOpenReferral();
-          }}
-          onClose={() => setCheckoutTarget(null)}
-          onUnlocked={(unlockedId) => {
-            const target = checkoutTarget;
-            setUnlockedTestIds((prev) => {
-              const next = new Set(prev);
-              next.add(unlockedId);
-              return next;
-            });
-            setCheckoutTarget(null);
-            launchExamSession(unlockedId, target.scope, target.fresh);
-          }}
-        />
+        <Suspense fallback={<ModalSkeleton />}>
+          <UnlockTestModal
+            open={Boolean(checkoutTarget)}
+            user={user}
+            testId={checkoutTarget.testId}
+            targetScope={checkoutTarget.scope}
+            paymentConfig={paymentConfig}
+            referralSummary={referralSummary}
+            onRedeemReferral={(unlockedId) =>
+              handleRedeemReferral(unlockedId, {
+                scope: checkoutTarget.scope,
+                fresh: checkoutTarget.fresh,
+              })
+            }
+            onOpenReferral={() => {
+              setCheckoutTarget(null);
+              handleOpenReferral();
+            }}
+            onClose={() => setCheckoutTarget(null)}
+            onUnlocked={(unlockedId) => {
+              const target = checkoutTarget;
+              setUnlockedTestIds((prev) => {
+                const next = new Set(prev);
+                next.add(unlockedId);
+                return next;
+              });
+              setCheckoutTarget(null);
+              launchExamSession(unlockedId, target.scope, target.fresh);
+            }}
+          />
+        </Suspense>
+      )}
+
+      {/* Official Examiner Review Payment Modal ($1.00 CAD) */}
+      {user && writingCheckoutAttempt && (
+        <Suspense fallback={<ModalSkeleton />}>
+          <WritingReviewCheckoutModal
+            open={Boolean(writingCheckoutAttempt)}
+            user={user}
+            attempt={writingCheckoutAttempt}
+            paymentConfig={paymentConfig}
+            onClose={() => setWritingCheckoutAttempt(null)}
+            onPaid={handleWritingReviewPaid}
+          />
+        </Suspense>
       )}
 
       {/* Refer a Friend Modal */}
-      {user && (
-        <ReferralModal
-          open={referralModalOpen}
-          loading={referralLoading}
-          summary={referralSummary}
-          unlockedTestIds={unlockedTestIds}
-          redeemingTestId={redeemingTestId}
-          error={referralError}
-          onClose={() => setReferralModalOpen(false)}
-          onRedeemForTest={(testId) => handleRedeemReferral(testId)}
-        />
+      {user && referralModalOpen && (
+        <Suspense fallback={<ModalSkeleton />}>
+          <ReferralModal
+            open={referralModalOpen}
+            loading={referralLoading}
+            summary={referralSummary}
+            unlockedTestIds={unlockedTestIds}
+            redeemingTestId={redeemingTestId}
+            error={referralError}
+            onClose={() => setReferralModalOpen(false)}
+            onRedeemForTest={(testId) => handleRedeemReferral(testId)}
+          />
+        </Suspense>
       )}
       {/* Mobile Account Sheet (opened from floating bottom dock avatar) */}
       {user && view !== 'exam' && accountMenuOpen && (
@@ -2854,7 +2948,7 @@ function SimulatorApp() {
           role="dialog"
           aria-modal="true"
           aria-label="Account settings"
-          className="md:hidden fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] max-w-sm mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-4 space-y-4 z-50 max-h-[75dvh] overflow-y-auto"
+          className="md:hidden fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] max-w-sm mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-4 space-y-4 z-50 max-h-[75dvh] overflow-y-auto anim-sheet-up"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -3027,7 +3121,7 @@ function SimulatorApp() {
               aria-label="Home"
               onClick={() => {
                 setAccountMenuOpen(false);
-                setView('home');
+                navigateTo('home');
               }}
               className={`flex-1 h-11 rounded-full flex items-center justify-center transition-colors ${
                 (view === 'home' || view === 'results') && !accountMenuOpen && !referralModalOpen
@@ -3055,7 +3149,7 @@ function SimulatorApp() {
               aria-label="Study Plan"
               onClick={() => {
                 setAccountMenuOpen(false);
-                setView('plan');
+                navigateTo('plan');
               }}
               className={`flex-1 h-11 rounded-full flex items-center justify-center transition-colors ${
                 view === 'plan' && !accountMenuOpen && !referralModalOpen
@@ -3074,7 +3168,7 @@ function SimulatorApp() {
               aria-label="Vocabulary"
               onClick={() => {
                 setAccountMenuOpen(false);
-                setView('vocabulary');
+                navigateTo('vocabulary');
               }}
               className={`flex-1 h-11 rounded-full flex items-center justify-center transition-colors ${
                 view === 'vocabulary' && !accountMenuOpen && !referralModalOpen
@@ -3094,7 +3188,7 @@ function SimulatorApp() {
                 aria-label="Examiner Desk"
                 onClick={() => {
                   setAccountMenuOpen(false);
-                  setView('examiner');
+                  navigateTo('examiner');
                 }}
                 className={`flex-1 h-11 rounded-full flex items-center justify-center transition-colors ${
                   view === 'examiner' && !accountMenuOpen && !referralModalOpen

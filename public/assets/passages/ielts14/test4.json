@@ -2,9 +2,12 @@
   {
     "id": "c14t4_travel_wallets",
     "section": 1,
-    "questionRange": [1, 8],
+    "questionRange": [
+      1,
+      8
+    ],
     "title": "The best travel wallets",
-    "subtitle": "Structured study summary comparing seven document holders",
+    "subtitle": "Seven document holders",
     "instruction": "Read the text below and answer Questions 1–8.",
     "pdfPage": 85,
     "blocks": [
@@ -55,9 +58,12 @@
   {
     "id": "c14t4_rail_delays",
     "section": 1,
-    "questionRange": [9, 14],
+    "questionRange": [
+      9,
+      14
+    ],
     "title": "UK rail services — how to claim for delayed trains",
-    "subtitle": "Structured study summary of passenger compensation rules",
+    "subtitle": "Passenger compensation rules",
     "instruction": "Read the text below and answer Questions 9–14.",
     "pdfPage": 87,
     "blocks": [
@@ -82,9 +88,12 @@
   {
     "id": "c14t4_kitchen_vacancy",
     "section": 2,
-    "questionRange": [15, 19],
+    "questionRange": [
+      15,
+      19
+    ],
     "title": "Vacancy for food preparation assistant",
-    "subtitle": "Structured study summary of a catering job advertisement",
+    "subtitle": "A catering job advertisement",
     "instruction": "Read the text below and answer Questions 15–19.",
     "pdfPage": 89,
     "blocks": [
@@ -105,9 +114,12 @@
   {
     "id": "c14t4_business_partnership",
     "section": 2,
-    "questionRange": [20, 27],
+    "questionRange": [
+      20,
+      27
+    ],
     "title": "Setting up a business partnership in the UK",
-    "subtitle": "Structured study summary of legal, naming and tax obligations for partners",
+    "subtitle": "Legal, naming and tax obligations for partners",
     "instruction": "Read the text below and answer Questions 20–27.",
     "pdfPage": 91,
     "blocks": [
@@ -128,9 +140,12 @@
   {
     "id": "c14t4_swiss_postbus",
     "section": 3,
-    "questionRange": [28, 40],
+    "questionRange": [
+      28,
+      40
+    ],
     "title": "The role of the Swiss Postbus",
-    "subtitle": "Structured study summary of Switzerland's iconic yellow coach network",
+    "subtitle": "Switzerland's iconic yellow coach network",
     "instruction": "Read the text below and answer Questions 28–40.",
     "pdfPage": 93,
     "blocks": [

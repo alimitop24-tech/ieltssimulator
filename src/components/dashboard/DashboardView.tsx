@@ -173,13 +173,25 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Session timing
           </span>
-          <div className="inline-flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800">
+          <div
+            role="radiogroup"
+            aria-label="Session timing mode"
+            className="relative grid grid-cols-2 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800"
+          >
+            <span
+              aria-hidden="true"
+              className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-md bg-white dark:bg-slate-900 shadow-sm transition-transform duration-200 ease-out ${
+                mode === 'practice' ? 'translate-x-full' : 'translate-x-0'
+              }`}
+            />
             <button
               type="button"
+              role="radio"
+              aria-checked={mode === 'exam'}
               onClick={() => onModeChange('exam')}
-              className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              className={`relative z-10 px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-200 whitespace-nowrap shrink-0 ${
                 mode === 'exam'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                  ? 'text-slate-900 dark:text-slate-100'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -187,10 +199,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </button>
             <button
               type="button"
+              role="radio"
+              aria-checked={mode === 'practice'}
               onClick={() => onModeChange('practice')}
-              className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              className={`relative z-10 px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-200 whitespace-nowrap shrink-0 ${
                 mode === 'practice'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                  ? 'text-slate-900 dark:text-slate-100'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -547,14 +561,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onStartExam(test.id, 'full')}
-                        className="px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] hover:bg-[#162d4b] text-white dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0"
+                        className="btn-tactile px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] hover:bg-[#162d4b] text-white dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 whitespace-nowrap shrink-0"
                       >
                         Start Full Exam
                       </button>
                       <button
                         type="button"
                         onClick={() => onStartExam(test.id, 'listening')}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                        className="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
                       >
                         <Headphones className="w-3.5 h-3.5" />
                         <span>Listening</span>
@@ -562,7 +576,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onStartExam(test.id, 'reading')}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                        className="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Reading</span>
@@ -571,7 +585,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onStartExam(test.id, 'writing')}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                          className="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
                         >
                           <PenLine className="w-3.5 h-3.5" />
                           <span>Writing</span>
@@ -584,7 +598,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         type="button"
                         disabled={entitlementsLoading}
                         onClick={() => onUnlockTest(test.id, 'full')}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] hover:bg-[#162d4b] text-white dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-[background-color,transform] active:scale-95 whitespace-nowrap shrink-0 disabled:opacity-50"
+                        className="btn-tactile inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-[#1e3a5f] hover:bg-[#162d4b] text-white dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 whitespace-nowrap shrink-0 disabled:opacity-50"
                       >
                         {(referralSummary?.usableCredits ?? 0) > 0 ? (
                           <>
@@ -602,7 +616,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         type="button"
                         disabled={entitlementsLoading}
                         onClick={() => onUnlockTest(test.id, 'listening')}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
+                        className="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 disabled:opacity-50"
                       >
                         <Headphones className="w-3.5 h-3.5" />
                         <span>Listening</span>
@@ -640,9 +654,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {isSignedIn && (
         <>
           <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <div className="anim-fade-up stagger-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Average Band</p>
-              <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100">
+              <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100 transition-all duration-300">
                 {stats.avgBand !== null ? stats.avgBand.toFixed(1) : '—'}
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
@@ -650,25 +664,25 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <div className="anim-fade-up stagger-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Best Listening</p>
-              <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100">
+              <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100 transition-all duration-300">
                 {stats.bestListening !== null ? stats.bestListening.toFixed(1) : '—'}
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Out of 9.0</p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <div className="anim-fade-up stagger-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Best Reading (GT)</p>
-              <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100">
+              <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100 transition-all duration-300">
                 {stats.bestReading !== null ? stats.bestReading.toFixed(1) : '—'}
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Out of 9.0</p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <div className="anim-fade-up stagger-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Attempts Completed</p>
-              <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100">
+              <p className="mt-1.5 text-3xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100 transition-all duration-300">
                 {stats.totalAttempts}
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -990,20 +1004,20 @@ const BandTrendChart: React.FC<BandTrendChartProps> = ({ data, targetBand }) => 
         />
 
         {listeningPts.length > 1 && (
-          <path d={buildPath(listeningPts)} fill="none" stroke="#059669" strokeWidth={2} />
+          <path pathLength={100} d={buildPath(listeningPts)} fill="none" stroke="#059669" strokeWidth={2} className="anim-chart-line" />
         )}
         {readingPts.length > 1 && (
-          <path d={buildPath(readingPts)} fill="none" stroke="#d97706" strokeWidth={2} />
+          <path pathLength={100} d={buildPath(readingPts)} fill="none" stroke="#d97706" strokeWidth={2} className="anim-chart-line stagger-1" />
         )}
         {overallPts.length > 1 && (
-          <path d={buildPath(overallPts)} fill="none" stroke="#1e3a5f" strokeWidth={2.5} className="dark:stroke-sky-400" />
+          <path pathLength={100} d={buildPath(overallPts)} fill="none" stroke="#1e3a5f" strokeWidth={2.5} className="dark:stroke-sky-400 anim-chart-line stagger-2" />
         )}
 
         {listeningPts.map((p, i) => (
-          <circle key={`l-${i}`} cx={p.x} cy={p.y} r={3.5} fill="#059669" />
+          <circle key={`l-${i}`} cx={p.x} cy={p.y} r={3.5} fill="#059669" className="anim-chart-dot" />
         ))}
         {readingPts.map((p, i) => (
-          <circle key={`r-${i}`} cx={p.x} cy={p.y} r={3.5} fill="#d97706" />
+          <circle key={`r-${i}`} cx={p.x} cy={p.y} r={3.5} fill="#d97706" className="anim-chart-dot" />
         ))}
         {overallPts.map((p, i) => (
           <circle
@@ -1012,7 +1026,7 @@ const BandTrendChart: React.FC<BandTrendChartProps> = ({ data, targetBand }) => 
             cy={p.y}
             r={4.5}
             fill="#1e3a5f"
-            className="dark:fill-sky-400"
+            className="dark:fill-sky-400 anim-chart-dot"
           />
         ))}
 

@@ -356,7 +356,7 @@ export const StructuredBlocksView: React.FC<
                   return (
                     <label
                       key={opt.key}
-                      className={`flex items-start gap-3 px-3 py-2 rounded-md border cursor-pointer transition-colors ${
+                      className={`btn-tactile flex items-start gap-3 px-3 py-2 rounded-md border cursor-pointer ${
                         active
                           ? 'bg-[#1e3a5f]/5 border-[#1e3a5f] text-slate-900 dark:bg-sky-500/10 dark:border-sky-400 dark:text-slate-100'
                           : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'
@@ -373,7 +373,13 @@ export const StructuredBlocksView: React.FC<
                         className="mt-0.5 accent-[#1e3a5f] dark:accent-sky-400"
                       />
                       <span className="font-semibold font-mono w-4 shrink-0">{opt.key}</span>
-                      <span>{opt.label}</span>
+                      <span className="flex-1">{opt.label}</span>
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="anim-check-pop w-2 h-2 rounded-full bg-[#1e3a5f] dark:bg-sky-400 mt-1.5 shrink-0"
+                        />
+                      )}
                     </label>
                   );
                 })}
@@ -428,7 +434,7 @@ export const StructuredBlocksView: React.FC<
             return (
               <label
                 key={opt.key}
-                className={`flex items-start gap-3 px-3 py-2 rounded-md border cursor-pointer transition-colors ${
+                className={`btn-tactile flex items-start gap-3 px-3 py-2 rounded-md border cursor-pointer ${
                   active
                     ? 'bg-[#1e3a5f]/5 border-[#1e3a5f] text-slate-900 dark:bg-sky-500/10 dark:border-sky-400 dark:text-slate-100'
                     : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'
@@ -441,7 +447,13 @@ export const StructuredBlocksView: React.FC<
                   className="mt-0.5 accent-[#1e3a5f] dark:accent-sky-400"
                 />
                 <span className="font-semibold font-mono w-4 shrink-0">{opt.key}</span>
-                <span>{opt.label}</span>
+                <span className="flex-1">{opt.label}</span>
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="anim-check-pop w-2 h-2 rounded-full bg-[#1e3a5f] dark:bg-sky-400 mt-1.5 shrink-0"
+                  />
+                )}
               </label>
             );
           })}

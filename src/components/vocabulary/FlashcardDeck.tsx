@@ -78,7 +78,6 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
   const [orderIds, setOrderIds] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [hasFlipped, setHasFlipped] = useState(false);
   const [slideDir, setSlideDir] = useState<'next' | 'prev' | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [reviewedCount, setReviewedCount] = useState(0);
@@ -140,7 +139,6 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     setOrderIds(doShuffle ? shuffleIds(ids) : ids);
     setIndex(0);
     setFlipped(false);
-    setHasFlipped(false);
     setSlideDir(null);
     setShowHint(false);
     setReviewedCount(0);
@@ -149,7 +147,6 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
   }, [deckFilter, items]);
 
   const toggleFlip = useCallback(() => {
-    setHasFlipped(true);
     setFlipped((f) => !f);
   }, []);
 
@@ -166,7 +163,6 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
           setMasteredThisSession((c) => c + 1);
         }
         setFlipped(false);
-        setHasFlipped(false);
         setSlideDir('next');
         setShowHint(false);
         if (safeIndex + 1 >= deckItems.length) {
@@ -185,7 +181,6 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     if (deckItems.length === 0) return;
     setSessionDone(false);
     setFlipped(false);
-    setHasFlipped(false);
     setSlideDir('prev');
     setShowHint(false);
     setIndex((prev) => (prev - 1 + deckItems.length) % deckItems.length);
@@ -195,7 +190,6 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
     if (deckItems.length === 0) return;
     setSessionDone(false);
     setFlipped(false);
-    setHasFlipped(false);
     setSlideDir('next');
     setShowHint(false);
     setIndex((prev) => (prev + 1) % deckItems.length);
@@ -358,143 +352,180 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
             />
           </div>
 
-          {/* Interactive Card */}
+          {/* Interactive Card (3D Y-axis flip) */}
           <div
             key={activeCard.id}
-            role="button"
-            tabIndex={0}
-            aria-label={flipped ? 'Show word front' : 'Flip card to see meaning and context'}
-            onClick={toggleFlip}
-            onTouchStart={(e) => {
-              if (e.touches.length !== 1) return;
-              touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-            }}
-            onTouchEnd={(e) => {
-              const start = touchStartRef.current;
-              touchStartRef.current = null;
-              if (!start || e.changedTouches.length !== 1 || deckItems.length <= 1) return;
-              const target = e.target as HTMLElement | null;
-              if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT')) return;
-              const dx = e.changedTouches[0].clientX - start.x;
-              const dy = e.changedTouches[0].clientY - start.y;
-              if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-                if (dx < 0) goNext();
-                else goPrev();
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === ' ' || e.key === 'Enter') {
-                e.preventDefault();
-                toggleFlip();
-              }
-            }}
-            className={`min-h-[260px] sm:min-h-[340px] rounded-xl border p-5 sm:p-9 flex flex-col justify-between cursor-pointer select-none transition-colors duration-200 ${
+            className={`flashcard-scene ${
               slideDir === 'next'
                 ? 'anim-flashcard-next'
                 : slideDir === 'prev'
                 ? 'anim-flashcard-prev'
                 : 'anim-fade-up'
-            } ${
-              flipped
-                ? 'bg-slate-50 dark:bg-slate-900 border-[#1e3a5f]/40 dark:border-sky-500/40'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
             }`}
           >
-            <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <span>
-                {activeCard.testId
-                  ? `Reading · ${getTestInfo(activeCard.testId).shortTitle}${
-                      activeCard.passageTitle ? ` · ${activeCard.passageTitle}` : ''
-                    }`
-                  : 'Personal Word Bank'}
-              </span>
-              <span className="font-medium">{flipped ? 'Answer' : 'Prompt'}</span>
-            </div>
-
-            {!flipped ? (
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label={flipped ? 'Show word front' : 'Flip card to see meaning and context'}
+              data-flipped={flipped ? 'true' : 'false'}
+              onClick={toggleFlip}
+              onTouchStart={(e) => {
+                if (e.touches.length !== 1) return;
+                touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+              }}
+              onTouchEnd={(e) => {
+                const start = touchStartRef.current;
+                touchStartRef.current = null;
+                if (!start || e.changedTouches.length !== 1 || deckItems.length <= 1) return;
+                const target = e.target as HTMLElement | null;
+                if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT')) return;
+                const dx = e.changedTouches[0].clientX - start.x;
+                const dy = e.changedTouches[0].clientY - start.y;
+                if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                  if (dx < 0) goNext();
+                  else goPrev();
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.preventDefault();
+                  toggleFlip();
+                }
+              }}
+              className="flashcard-3d grid cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a5f] dark:focus-visible:ring-sky-400 rounded-xl"
+            >
+              {/* Front Face */}
               <div
-                key="front"
-                className={`py-8 text-center space-y-5 ${hasFlipped ? 'anim-flashcard-flip' : ''}`}
+                aria-hidden={flipped}
+                className={`flashcard-face col-start-1 row-start-1 min-h-[260px] sm:min-h-[340px] rounded-xl border p-5 sm:p-9 flex flex-col justify-between bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors ${
+                  flipped ? 'pointer-events-none' : ''
+                }`}
               >
-                <h2 className="text-3xl sm:text-4xl font-bold font-serif tracking-tight text-slate-900 dark:text-slate-100 break-words">
-                  {activeCard.word}
-                </h2>
-
-                {activeCard.context && (
-                  <div className="space-y-2.5 max-w-lg mx-auto">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setShowHint((h) => !h);
-                      }}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1e3a5f] dark:text-sky-400 hover:underline"
-                    >
-                      {showHint ? (
-                        <>
-                          <EyeOff className="w-3.5 h-3.5" />
-                          <span>Hide sentence hint</span>
-                        </>
-                      ) : (
-                        <>
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>Show sentence hint</span>
-                        </>
-                      )}
-                    </button>
-                    {showHint && (
-                      <p className="anim-fade-in text-sm font-serif leading-relaxed text-slate-600 dark:text-slate-300">
-                        {renderContextWithTarget(activeCard.context, activeCard.word, true)}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div
-                key="back"
-                className="py-5 space-y-5 anim-flashcard-flip"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="space-y-1">
-                  <p className="text-lg font-bold font-serif text-slate-900 dark:text-slate-100">
-                    {activeCard.word}
-                  </p>
-                  <label className="block space-y-1 pt-1">
-                    <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                      Meaning, synonym, or study note
-                    </span>
-                    <textarea
-                      rows={2}
-                      maxLength={600}
-                      value={meaningDraft}
-                      onChange={(e) => setMeaningDraft(e.target.value)}
-                      placeholder="Write a short definition or synonym to lock it in memory..."
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 dark:focus:ring-sky-400/30 resize-none"
-                    />
-                  </label>
+                <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span>
+                    {activeCard.testId
+                      ? `Reading · ${getTestInfo(activeCard.testId).shortTitle}${
+                          activeCard.passageTitle ? ` · ${activeCard.passageTitle}` : ''
+                        }`
+                      : 'Personal Word Bank'}
+                  </span>
+                  <span className="font-medium">Prompt</span>
                 </div>
 
-                {activeCard.context && (
-                  <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
-                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      Original context
-                    </p>
-                    <p className="text-sm font-serif leading-relaxed text-slate-700 dark:text-slate-300">
-                      {renderContextWithTarget(activeCard.context, activeCard.word, false)}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
+                <div className="py-8 text-center space-y-5">
+                  <h2 className="text-3xl sm:text-4xl font-bold font-serif tracking-tight text-slate-900 dark:text-slate-100 break-words">
+                    {activeCard.word}
+                  </h2>
 
-            <div className="flex sm:hidden items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
-              <span>{flipped ? 'Tap header to flip back' : 'Tap card to reveal'}</span>
-              {deckItems.length > 1 && <span>Swipe left / right</span>}
-            </div>
-            <div className="hidden sm:flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
-              <span>{flipped ? 'Click header or press Space to flip back' : 'Click card or press Space to reveal'}</span>
-              <span>{flipped ? 'Keys: 1 Learning · 2 Mastered' : 'Keys: ← / → navigate'}</span>
+                  {activeCard.context && (
+                    <div className="space-y-2.5 max-w-lg mx-auto">
+                      <button
+                        type="button"
+                        tabIndex={flipped ? -1 : 0}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setShowHint((h) => !h);
+                        }}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1e3a5f] dark:text-sky-400 hover:underline"
+                      >
+                        {showHint ? (
+                          <>
+                            <EyeOff className="w-3.5 h-3.5" />
+                            <span>Hide sentence hint</span>
+                          </>
+                        ) : (
+                          <>
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>Show sentence hint</span>
+                          </>
+                        )}
+                      </button>
+                      {showHint && (
+                        <p className="anim-fade-in text-sm font-serif leading-relaxed text-slate-600 dark:text-slate-300">
+                          {renderContextWithTarget(activeCard.context, activeCard.word, true)}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <div className="flex sm:hidden items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
+                    <span>Tap card to reveal</span>
+                    {deckItems.length > 1 && <span>Swipe left / right</span>}
+                  </div>
+                  <div className="hidden sm:flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
+                    <span>Click card or press Space to reveal</span>
+                    <span>Keys: ← / → navigate</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Back Face */}
+              <div
+                aria-hidden={!flipped}
+                className={`flashcard-face flashcard-face-back col-start-1 row-start-1 min-h-[260px] sm:min-h-[340px] rounded-xl border p-5 sm:p-9 flex flex-col justify-between bg-slate-50 dark:bg-slate-900 border-[#1e3a5f]/40 dark:border-sky-500/40 ${
+                  !flipped ? 'pointer-events-none' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span>
+                    {activeCard.testId
+                      ? `Reading · ${getTestInfo(activeCard.testId).shortTitle}${
+                          activeCard.passageTitle ? ` · ${activeCard.passageTitle}` : ''
+                        }`
+                      : 'Personal Word Bank'}
+                  </span>
+                  <span className="font-medium">Answer</span>
+                </div>
+
+                <div
+                  className="py-5 space-y-5"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="space-y-1">
+                    <p className="text-lg font-bold font-serif text-slate-900 dark:text-slate-100">
+                      {activeCard.word}
+                    </p>
+                    <label className="block space-y-1 pt-1">
+                      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        Meaning, synonym, or study note
+                      </span>
+                      <textarea
+                        rows={2}
+                        maxLength={600}
+                        tabIndex={flipped ? 0 : -1}
+                        value={meaningDraft}
+                        onChange={(e) => setMeaningDraft(e.target.value)}
+                        placeholder="Write a short definition or synonym to lock it in memory..."
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 dark:focus:ring-sky-400/30 resize-none"
+                      />
+                    </label>
+                  </div>
+
+                  {activeCard.context && (
+                    <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+                      <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        Original context
+                      </p>
+                      <p className="text-sm font-serif leading-relaxed text-slate-700 dark:text-slate-300">
+                        {renderContextWithTarget(activeCard.context, activeCard.word, false)}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <div className="flex sm:hidden items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
+                    <span>Tap header to flip back</span>
+                    {deckItems.length > 1 && <span>Swipe left / right</span>}
+                  </div>
+                  <div className="hidden sm:flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
+                    <span>Click header or press Space to flip back</span>
+                    <span>Keys: 1 Learning · 2 Mastered</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 

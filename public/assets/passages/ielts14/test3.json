@@ -2,9 +2,12 @@
   {
     "id": "c14t3_westhaven",
     "section": 1,
-    "questionRange": [1, 7],
+    "questionRange": [
+      1,
+      7
+    ],
     "title": "Your guide to entertainment in Westhaven",
-    "subtitle": "Structured study summary of five local attraction listings",
+    "subtitle": "Five local attraction listings",
     "instruction": "Read the text below and answer Questions 1–7.",
     "pdfPage": 61,
     "blocks": [
@@ -43,9 +46,12 @@
   {
     "id": "c14t3_dosoco",
     "section": 1,
-    "questionRange": [8, 14],
+    "questionRange": [
+      8,
+      14
+    ],
     "title": "Funding for community music projects (The Dosoco Foundation)",
-    "subtitle": "Structured study summary of a charitable grant announcement",
+    "subtitle": "A charitable grant announcement",
     "instruction": "Read the text below and answer Questions 8–14.",
     "pdfPage": 64,
     "blocks": [
@@ -70,36 +76,60 @@
   {
     "id": "c14t3_monitoring",
     "section": 2,
-    "questionRange": [15, 21],
+    "questionRange": [
+      15,
+      21
+    ],
     "title": "Guide to employees on workplace monitoring",
-    "subtitle": "Structured study summary of legal rules governing employer monitoring",
+    "subtitle": "Legal rules governing employer monitoring",
     "instruction": "Read the text below and answer Questions 15–21.",
     "pdfPage": 66,
     "blocks": [
       {
         "type": "subheading_inline",
-        "text": "Scope and data protection rules"
+        "title": "What is workplace monitoring?",
+        "text": ""
       },
       {
         "type": "paragraph",
-        "text": "Employers may monitor staff through CCTV recordings, opening letters, automated checking of work emails, recording phone calls, and reviewing website logs. Data protection law allows workplace monitoring but sets strict rules. Prior to starting monitoring, an employer must evaluate potential negative impacts on employees through an impact assessment."
+        "text": "Employers have the right to monitor your activities in many situations at work. For example, your activities may be recorded on CCTV cameras, and your letters may be opened and read. In addition, your employer may use an automated software programme to check the emails you receive at work. Phone calls may be listened to and recorded, and the log of websites you use may be checked."
+      },
+      {
+        "type": "paragraph",
+        "text": "All of these forms of monitoring are covered by data protection law. Data protection law doesn't prevent monitoring in the workplace. However, it does set down rules about the circumstances and the way in which monitoring should be carried out."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before deciding whether to introduce monitoring, your employer should identify any negative effects the monitoring may have on staff. This is called an impact assessment."
       },
       {
         "type": "subheading_inline",
-        "text": "Electronic communications"
+        "title": "Monitoring electronic communications at work",
+        "text": ""
       },
       {
         "type": "paragraph",
-        "text": "Legal monitoring must relate to the business and involve equipment supplied partly or fully for work. Employers must normally notify workers that monitoring occurs, what is checked, and why. Provided these conditions hold, employee consent is unnecessary for specific aims: confirming business facts, evaluating work quality (e.g. call checks), preventing or detecting crime, keeping systems safe from threats like computer viruses, and listening to calls to confidential helplines (though recording helpline calls is prohibited)."
+        "text": "Your employer can legally monitor your use of electronic communications in the workplace if the monitoring relates to the business and the equipment being monitored is provided partly or wholly for work."
+      },
+      {
+        "type": "paragraph",
+        "text": "Except in extremely limited circumstances, employers must take reasonable steps to let staff know that monitoring is happening, what is being monitored, and why it is necessary. As long as your employer sticks to these rules, they don't need to get your consent before they monitor your electronic communications, but only if the monitoring is for specific reasons. These may be to establish facts which are relevant to the business, to check standards (for example, listening in to phone calls to assess the quality of your work), or to prevent and detect crime."
+      },
+      {
+        "type": "paragraph",
+        "text": "Your employer is also allowed to check for computer viruses and to listen in to any calls you make to confidential helplines, but in this case, he or she is not allowed to record these calls."
       }
     ]
   },
   {
     "id": "c14t3_iec",
     "section": 2,
-    "questionRange": [22, 27],
+    "questionRange": [
+      22,
+      27
+    ],
     "title": "International Experience Canada: application process",
-    "subtitle": "Structured study summary of temporary work-and-travel visa steps",
+    "subtitle": "Temporary work-and-travel visa steps",
     "instruction": "Read the text below and answer Questions 22–27.",
     "pdfPage": 68,
     "blocks": [
@@ -120,9 +150,12 @@
   {
     "id": "c14t3_africa_agriculture",
     "section": 3,
-    "questionRange": [28, 40],
+    "questionRange": [
+      28,
+      40
+    ],
     "title": "Research on improving agricultural yields in Africa",
-    "subtitle": "Structured study summary of three collaborative crop and livestock studies",
+    "subtitle": "Three collaborative crop and livestock studies",
     "instruction": "Read the text below and answer Questions 28–40.",
     "pdfPage": 70,
     "blocks": [

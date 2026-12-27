@@ -1499,12 +1499,12 @@ export const ReadingPlanPanel: React.FC<ReadingPlanPanelProps> = ({
       {/* Confirm Reset Modal */}
       {confirmReset && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4 anim-backdrop-in"
           role="dialog"
           aria-modal="true"
           aria-label="Reset 10-day reading plan"
         >
-          <div className="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-xl space-y-4">
+          <div className="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-xl space-y-4 anim-modal-in">
             <h3 className="text-base font-semibold text-slate-900 dark:text-white">
               Reset 10-Day Reading Plan?
             </h3>

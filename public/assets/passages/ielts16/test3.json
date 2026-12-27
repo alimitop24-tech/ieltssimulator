@@ -2,9 +2,12 @@
   {
     "id": "c16t3_walks",
     "section": 1,
-    "questionRange": [1, 5],
+    "questionRange": [
+      1,
+      5
+    ],
     "title": "Maps showing walks starting from Bingham Town Hall",
-    "subtitle": "Structured study summary of five local walking routes",
+    "subtitle": "Five local walking routes",
     "instruction": "Read the text below and answer Questions 1–5.",
     "pdfPage": 60,
     "blocks": [
@@ -38,9 +41,12 @@
   {
     "id": "c16t3_scarecrow",
     "section": 1,
-    "questionRange": [6, 14],
+    "questionRange": [
+      6,
+      14
+    ],
     "title": "The Maplehampton scarecrow competition – a great success!",
-    "subtitle": "Structured study summary of a village competition report",
+    "subtitle": "A village competition report",
     "instruction": "Read the text below and answer Questions 6–14.",
     "pdfPage": 62,
     "blocks": [
@@ -69,9 +75,12 @@
   {
     "id": "c16t3_barista",
     "section": 2,
-    "questionRange": [15, 22],
+    "questionRange": [
+      15,
+      22
+    ],
     "title": "Qualities that make a great barista",
-    "subtitle": "Structured study summary on espresso preparation and service",
+    "subtitle": "Espresso preparation and service",
     "instruction": "Read the text below and answer Questions 15–22.",
     "pdfPage": 64,
     "blocks": [
@@ -96,9 +105,12 @@
   {
     "id": "c16t3_meeting",
     "section": 2,
-    "questionRange": [23, 27],
+    "questionRange": [
+      23,
+      27
+    ],
     "title": "Running a meeting",
-    "subtitle": "Structured study summary for first-time chairpersons",
+    "subtitle": "First-time chairpersons",
     "instruction": "Read the text below and answer Questions 23–27.",
     "pdfPage": 66,
     "blocks": [
@@ -127,9 +139,12 @@
   {
     "id": "c16t3_feathers",
     "section": 3,
-    "questionRange": [28, 40],
+    "questionRange": [
+      28,
+      40
+    ],
     "title": "Feathers as decoration in European history",
-    "subtitle": "Structured study summary of sections A–F",
+    "subtitle": "Sections A–F",
     "instruction": "Read the text below and answer Questions 28–40.",
     "pdfPage": 69,
     "blocks": [

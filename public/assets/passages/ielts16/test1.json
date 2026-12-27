@@ -2,9 +2,12 @@
   {
     "id": "c16t1_subjects",
     "section": 1,
-    "questionRange": [1, 6],
+    "questionRange": [
+      1,
+      6
+    ],
     "title": "Helping pupils to choose optional subjects when they're aged 14–15: what some pupils say",
-    "subtitle": "Structured study summary of five student comments",
+    "subtitle": "Five student comments",
     "instruction": "Read the text below and answer Questions 1–6.",
     "pdfPage": 16,
     "blocks": [
@@ -43,9 +46,12 @@
   {
     "id": "c16t1_ripton",
     "section": 1,
-    "questionRange": [7, 14],
+    "questionRange": [
+      7,
+      14
+    ],
     "title": "It's almost time for the next Ripton Festival!",
-    "subtitle": "Structured study summary of an annual town event notice",
+    "subtitle": "An annual town event notice",
     "instruction": "Read the text below and answer Questions 7–14.",
     "pdfPage": 18,
     "blocks": [
@@ -70,9 +76,12 @@
   {
     "id": "c16t1_farm",
     "section": 2,
-    "questionRange": [15, 20],
+    "questionRange": [
+      15,
+      20
+    ],
     "title": "Reducing injuries on the farm",
-    "subtitle": "Structured study summary on manual handling risks",
+    "subtitle": "Manual handling risks",
     "instruction": "Read the text below and answer Questions 15–20.",
     "pdfPage": 20,
     "blocks": [
@@ -97,9 +106,12 @@
   {
     "id": "c16t1_retail",
     "section": 2,
-    "questionRange": [21, 27],
+    "questionRange": [
+      21,
+      27
+    ],
     "title": "Good customer service in retail",
-    "subtitle": "Structured study summary for shop staff",
+    "subtitle": "Shop staff",
     "instruction": "Read the text below and answer Questions 21–27.",
     "pdfPage": 22,
     "blocks": [
@@ -132,9 +144,12 @@
   {
     "id": "c16t1_plastic",
     "section": 3,
-    "questionRange": [28, 40],
+    "questionRange": [
+      28,
+      40
+    ],
     "title": "Plastic is no longer fantastic",
-    "subtitle": "Structured study summary of sections A–G",
+    "subtitle": "Sections A–G",
     "instruction": "Read the text below and answer Questions 28–40.",
     "pdfPage": 25,
     "blocks": [

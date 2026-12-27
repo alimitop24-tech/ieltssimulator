@@ -24,7 +24,7 @@ import {
   UserRole,
   WritingTaskScore,
 } from '../types/exam';
-import { countWords } from '../components/exam/WritingExam';
+import { countWords } from '../utils/scoring';
 
 function roundToHalfBand(value: number): number {
   const clamped = Math.max(0, Math.min(9, value));
@@ -146,30 +146,6 @@ export async function submitWritingForEvaluation(
   const task2Words = Math.min(5000, countWords(t2));
   const path = `evaluations/${evalId}`;
   const ref = doc(db, 'evaluations', evalId);
-
-  try {
-    const token = await user.getIdToken();
-    const serverResp = await fetch('/api/writing/submit-examiner', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        task1: t1,
-        task2: t2,
-        attemptId: safeAttemptId,
-        testId: attempt.testId,
-        candidateName,
-      }),
-    });
-    if (serverResp.ok) {
-      const data = await serverResp.json();
-      return data as EvaluationRecord;
-    }
-  } catch (serverErr) {
-    console.warn('Server submission failed, trying direct Firestore:', serverErr);
-  }
 
   try {
     const directSnap = await getDoc(ref);

@@ -2,9 +2,12 @@
   {
     "id": "c15t3_fashion",
     "section": 1,
-    "questionRange": [1, 7],
+    "questionRange": [
+      1,
+      7
+    ],
     "title": "Young Fashion Designer UK competition",
-    "subtitle": "Structured study summary of competition rules and judging details",
+    "subtitle": "Competition rules and judging details",
     "instruction": "Read the text below and answer Questions 1–7.",
     "pdfPage": 60,
     "blocks": [
@@ -33,9 +36,12 @@
   {
     "id": "c15t3_keyboards",
     "section": 1,
-    "questionRange": [8, 14],
+    "questionRange": [
+      8,
+      14
+    ],
     "title": "Which keyboard should you buy?",
-    "subtitle": "Structured study summary of six keyboard reviews (A–F)",
+    "subtitle": "Six keyboard reviews (A–F)",
     "instruction": "Read the text below and answer Questions 8–14.",
     "pdfPage": 62,
     "blocks": [
@@ -80,9 +86,12 @@
   {
     "id": "c15t3_smallco",
     "section": 2,
-    "questionRange": [15, 20],
+    "questionRange": [
+      15,
+      20
+    ],
     "title": "Working for a small company may be better than you think",
-    "subtitle": "Structured study summary on career advantages in smaller firms",
+    "subtitle": "Career advantages in smaller firms",
     "instruction": "Read the text below and answer Questions 15–20.",
     "pdfPage": 64,
     "blocks": [
@@ -111,9 +120,12 @@
   {
     "id": "c15t3_newjob",
     "section": 2,
-    "questionRange": [21, 27],
+    "questionRange": [
+      21,
+      27
+    ],
     "title": "Starting a new job",
-    "subtitle": "Structured study summary of sections A–G",
+    "subtitle": "Reading text across sections A–G",
     "instruction": "Read the text below and answer Questions 21–27.",
     "pdfPage": 66,
     "blocks": [
@@ -157,9 +169,12 @@
   {
     "id": "c15t3_animals",
     "section": 3,
-    "questionRange": [28, 40],
+    "questionRange": [
+      28,
+      40
+    ],
     "title": "How animals keep fit",
-    "subtitle": "Structured study summary of biological research on wildlife fitness vs human physiology",
+    "subtitle": "Biological research on wildlife fitness vs human physiology",
     "instruction": "Read the text below and answer Questions 28–40.",
     "pdfPage": 68,
     "blocks": [

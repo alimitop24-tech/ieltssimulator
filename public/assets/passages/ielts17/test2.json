@@ -2,9 +2,12 @@
   {
     "id": "c17t2_rent_property",
     "section": 1,
-    "questionRange": [1, 5],
+    "questionRange": [
+      1,
+      5
+    ],
     "title": "Want to rent a property?",
-    "subtitle": "Structured study summary of five rental property agencies, A–E",
+    "subtitle": "Five rental property agencies, A–E",
     "instruction": "Read the text below and answer Questions 1–5.",
     "pdfPage": 40,
     "blocks": [
@@ -43,9 +46,12 @@
   {
     "id": "c17t2_cycle_lights",
     "section": 1,
-    "questionRange": [6, 14],
+    "questionRange": [
+      6,
+      14
+    ],
     "title": "Cycle lights",
-    "subtitle": "Structured study summary of legal lighting requirements for cyclists",
+    "subtitle": "Legal lighting requirements for cyclists",
     "instruction": "Read the text below and answer Questions 6–14.",
     "pdfPage": 42,
     "blocks": [
@@ -70,9 +76,12 @@
   {
     "id": "c17t2_computer_env",
     "section": 2,
-    "questionRange": [15, 20],
+    "questionRange": [
+      15,
+      20
+    ],
     "title": "Maintaining a safe environment for employees working on computers",
-    "subtitle": "Structured study summary of minimum workplace requirements",
+    "subtitle": "Minimum workplace requirements",
     "instruction": "Read the text below and answer Questions 15–20.",
     "pdfPage": 44,
     "blocks": [
@@ -96,9 +105,12 @@
   {
     "id": "c17t2_portable_ladders",
     "section": 2,
-    "questionRange": [21, 27],
+    "questionRange": [
+      21,
+      27
+    ],
     "title": "Using portable ladders",
-    "subtitle": "Structured study summary on outdoor ladder inspection and setup",
+    "subtitle": "Outdoor ladder inspection and setup",
     "instruction": "Read the text below and answer Questions 21–27.",
     "pdfPage": 46,
     "blocks": [
@@ -123,9 +135,12 @@
   {
     "id": "c17t2_fosbury_flop",
     "section": 3,
-    "questionRange": [28, 40],
+    "questionRange": [
+      28,
+      40
+    ],
     "title": "The story of the Fosbury Flop",
-    "subtitle": "Structured study summary of sections A–G",
+    "subtitle": "Sections A–G",
     "instruction": "Read the text below and answer Questions 28–40.",
     "pdfPage": 48,
     "blocks": [

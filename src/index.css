@@ -258,12 +258,52 @@ textarea:focus-visible {
   }
 }
 
+@keyframes ieltsTimerPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.28);
+  }
+  50% {
+    opacity: 0.86;
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0);
+  }
+}
+
+@keyframes ieltsChartLine {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ieltsCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @utility anim-fade-in {
   animation: ieltsFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @utility anim-fade-up {
   animation: ieltsFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility anim-page-enter {
+  animation: ieltsFadeUp 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @utility anim-sheet-up {
@@ -287,6 +327,24 @@ textarea:focus-visible {
   animation: ieltsBarGrow 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@utility anim-chart-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: ieltsChartLine 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility anim-chart-dot {
+  animation: ieltsFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+@utility anim-check-pop {
+  animation: ieltsCheckPop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility anim-timer-urgent {
+  animation: ieltsTimerPulse 2.2s ease-in-out infinite;
+}
+
 @utility anim-flashcard-next {
   animation: ieltsFlashcardNext 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -300,28 +358,103 @@ textarea:focus-visible {
   animation: ieltsFlashcardFlip 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@utility btn-tactile {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+.flashcard-scene {
+  perspective: 1200px;
+}
+
+.flashcard-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard-3d[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-face-back {
+  transform: rotateY(180deg);
+}
+
 @utility stagger-1 {
-  animation-delay: 25ms;
+  animation-delay: 45ms;
 }
 
 @utility stagger-2 {
-  animation-delay: 50ms;
+  animation-delay: 90ms;
 }
 
 @utility stagger-3 {
-  animation-delay: 75ms;
+  animation-delay: 135ms;
 }
 
 @utility stagger-4 {
-  animation-delay: 100ms;
+  animation-delay: 180ms;
 }
 
 @utility stagger-5 {
-  animation-delay: 125ms;
+  animation-delay: 225ms;
 }
 
 @utility stagger-6 {
-  animation-delay: 150ms;
+  animation-delay: 270ms;
+}
+
+@keyframes ieltsShimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.dark .skeleton-shimmer {
+  background-color: #1e293b;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: ieltsShimmer 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(148, 163, 184, 0.14) 50%,
+    transparent 100%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

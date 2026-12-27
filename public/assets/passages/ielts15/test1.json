@@ -2,10 +2,13 @@
   {
     "id": "consumer",
     "section": 1,
-    "questionRange": [1, 6],
+    "questionRange": [
+      1,
+      6
+    ],
     "title": "Consumer advice",
-    "subtitle": "Structured study summary: What to do if an order has not arrived",
-    "instruction": "Read the study guide below and answer Questions 1–6.",
+    "subtitle": "What to do if an order has not arrived",
+    "instruction": "Read the text below and answer Questions 1–6.",
     "pdfPage": 7,
     "blocks": [
       {
@@ -36,9 +39,12 @@
   {
     "id": "ricecookers",
     "section": 1,
-    "questionRange": [7, 14],
+    "questionRange": [
+      7,
+      14
+    ],
     "title": "Rice cookers",
-    "subtitle": "Structured product guide for five reviewed models (A–E)",
+    "subtitle": "Product guide for five reviewed models (A–E)",
     "instruction": "Read the product summaries A–E below and answer Questions 7–14.",
     "pdfPage": 9,
     "blocks": [
@@ -77,10 +83,13 @@
   {
     "id": "roofs",
     "section": 2,
-    "questionRange": [15, 22],
+    "questionRange": [
+      15,
+      22
+    ],
     "title": "Safety when working on roofs",
-    "subtitle": "Structured workplace safety summary (WorkSafe New Zealand)",
-    "instruction": "Read the study guide below and answer Questions 15–22.",
+    "subtitle": "Workplace safety guidelines (WorkSafe New Zealand)",
+    "instruction": "Read the text below and answer Questions 15–22.",
     "pdfPage": 11,
     "blocks": [
       {
@@ -104,10 +113,13 @@
   {
     "id": "maternity",
     "section": 2,
-    "questionRange": [23, 27],
+    "questionRange": [
+      23,
+      27
+    ],
     "title": "Maternity Allowance for working women",
-    "subtitle": "Structured eligibility and claims overview",
-    "instruction": "Read the study guide below and answer Questions 23–27.",
+    "subtitle": "Eligibility and claims overview",
+    "instruction": "Read the text below and answer Questions 23–27.",
     "pdfPage": 13,
     "blocks": [
       {
@@ -134,9 +146,12 @@
   {
     "id": "goldrush",
     "section": 3,
-    "questionRange": [28, 40],
+    "questionRange": [
+      28,
+      40
+    ],
     "title": "The California Gold Rush of 1849",
-    "subtitle": "Structured historical reading guide across sections A–G",
+    "subtitle": "Historical reading text across sections A–G",
     "instruction": "Read sections A–G below and answer Questions 28–40.",
     "pdfPage": 15,
     "blocks": [

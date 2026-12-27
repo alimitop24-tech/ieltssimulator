@@ -4,7 +4,6 @@ import type { NextFunction, Request, Response } from 'express';
 import fs from 'fs';
 import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import type { DecodedIdToken } from 'firebase-admin/auth';
 import path from 'path';
 import Stripe from 'stripe';
@@ -158,9 +157,6 @@ if (getApps().length === 0) {
 }
 
 const adminAuth = getAuth();
-const adminDb = firebaseAppConfig.firestoreDatabaseId
-  ? getFirestore(firebaseAppConfig.firestoreDatabaseId)
-  : getFirestore();
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -771,14 +767,11 @@ async function startServer() {
 
     const task1 = typeof req.body.task1 === 'string' ? req.body.task1.trim().slice(0, 15000) : '';
     const task2 = typeof req.body.task2 === 'string' ? req.body.task2.trim().slice(0, 20000) : '';
-    const attemptId = typeof req.body.attemptId === 'string' ? req.body.attemptId.trim() : '';
     const rawTestId = req.body.testId;
     if (rawTestId !== undefined && !isValidTestId(rawTestId)) {
       res.status(400).json({ error: 'Invalid testId.' });
       return;
     }
-    const testId = isValidTestId(rawTestId) ? rawTestId : 'test2';
-    const name = (typeof req.authUser?.name === 'string' ? req.authUser.name : 'IELTS Candidate').trim().slice(0, 120);
 
     if (!task1 && !task2) {
       res.status(400).json({ error: 'Please enter a response for Task 1 or Task 2.' });
@@ -874,137 +867,7 @@ Return valid JSON with the exact structure:
       console.warn('AI evaluation API call encountered billing or quota error, using heuristic fallback:', err);
     }
 
-    try {
-      const cleanAttemptId = (attemptId || `manual-${uid.slice(0, 12)}`).replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 120);
-      const evalId = `eval-ai-${cleanAttemptId}`.slice(0, 128);
-      const docRef = adminDb.collection('evaluations').doc(evalId);
-      const existingSnap = await docRef.get();
-      if (existingSnap.exists && existingSnap.data()?.candidateId && existingSnap.data()?.candidateId !== uid) {
-        res.status(403).json({ error: 'Not authorized to modify this evaluation.' });
-        return;
-      }
-
-      const evalRecord = {
-        id: evalId,
-        candidateId: uid,
-        candidateName: name,
-        attemptId: cleanAttemptId,
-        testId,
-        module: 'writing',
-        status: 'scored',
-        writingTask1: task1,
-        writingTask2: task2,
-        task1Words: Math.min(5000, task1 ? task1.split(/\s+/).length : 0),
-        task2Words: Math.min(5000, task2 ? task2.split(/\s+/).length : 0),
-        assignedExaminerName: 'Gemini AI Examiner',
-        overallBand: evaluationResult.overallBand,
-        overallComment: evaluationResult.overallComment,
-        task1Score: evaluationResult.task1Score,
-        task2Score: evaluationResult.task2Score,
-        scoredAt: FieldValue.serverTimestamp(),
-        createdAt: existingSnap.exists ? existingSnap.data()?.createdAt ?? FieldValue.serverTimestamp() : FieldValue.serverTimestamp(),
-        updatedAt: FieldValue.serverTimestamp(),
-      };
-      await docRef.set(evalRecord, { merge: true });
-    } catch (dbErr) {
-      console.warn('Skipping Firestore save for AI evaluation (database not initialized or offline):', dbErr);
-    }
-
     res.json(evaluationResult);
-  });
-
-  // Submit Writing for Official Examiner Review (persisted reliably via adminDb)
-  app.post('/api/writing/submit-examiner', requireVerifiedUser, async (req: AuthenticatedRequest, res) => {
-    if (!isPlainObject(req.body)) {
-      res.status(400).json({ error: 'Invalid request body.' });
-      return;
-    }
-    const uid = req.authUser?.uid;
-    if (!uid) {
-      res.status(401).json({ error: 'Authentication required.' });
-      return;
-    }
-
-    const task1 = typeof req.body.task1 === 'string' ? req.body.task1.trim().slice(0, 15000) : '';
-    const task2 = typeof req.body.task2 === 'string' ? req.body.task2.trim().slice(0, 20000) : '';
-    const attemptId = typeof req.body.attemptId === 'string' ? req.body.attemptId.trim() : '';
-    const rawTestId = req.body.testId;
-    if (rawTestId !== undefined && !isValidTestId(rawTestId)) {
-      res.status(400).json({ error: 'Invalid testId.' });
-      return;
-    }
-    const testId = isValidTestId(rawTestId) ? rawTestId : 'test2';
-    const candidateName = (
-      typeof req.body.candidateName === 'string' && req.body.candidateName.trim()
-        ? req.body.candidateName.trim()
-        : typeof req.authUser?.name === 'string' && req.authUser.name.trim()
-        ? req.authUser.name.trim()
-        : 'IELTS Candidate'
-    ).slice(0, 120);
-
-    if (!task1 && !task2) {
-      res.status(400).json({ error: 'Please enter a response for Task 1 or Task 2 before submitting.' });
-      return;
-    }
-
-    const cleanAttemptId = (attemptId || `manual-${uid.slice(0, 12)}`).replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 120);
-    const evalId = `eval-${cleanAttemptId}`.slice(0, 128);
-
-    try {
-      const docRef = adminDb.collection('evaluations').doc(evalId);
-      const existingSnap = await docRef.get();
-      if (existingSnap.exists) {
-        const existingData = existingSnap.data() || {};
-        if (existingData.candidateId && existingData.candidateId !== uid) {
-          res.status(403).json({ error: 'Not authorized to modify this evaluation.' });
-          return;
-        }
-        if (existingData.status === 'claimed' || existingData.status === 'scored') {
-          res.status(409).json({ error: 'This writing submission is already under review or scored.' });
-          return;
-        }
-      }
-
-      const nowIso = new Date().toISOString();
-      const task1Words = Math.min(5000, task1 ? task1.split(/\s+/).length : 0);
-      const task2Words = Math.min(5000, task2 ? task2.split(/\s+/).length : 0);
-      const evalDoc = {
-        id: evalId,
-        candidateId: uid,
-        candidateName,
-        attemptId: cleanAttemptId,
-        testId,
-        module: 'writing',
-        status: 'submitted',
-        writingTask1: task1,
-        writingTask2: task2,
-        task1Words,
-        task2Words,
-        createdAt: existingSnap.exists ? existingSnap.data()?.createdAt ?? FieldValue.serverTimestamp() : FieldValue.serverTimestamp(),
-        updatedAt: FieldValue.serverTimestamp(),
-      };
-
-      await docRef.set(evalDoc, { merge: true });
-
-      res.json({
-        id: evalId,
-        candidateId: uid,
-        candidateName,
-        attemptId: cleanAttemptId,
-        testId,
-        module: 'writing',
-        status: 'submitted',
-        writingTask1: task1,
-        writingTask2: task2,
-        task1Words,
-        task2Words,
-        createdAtIso: nowIso,
-        updatedAtIso: nowIso,
-      });
-    } catch (err) {
-      console.error('Failed to submit writing for examiner review:', err);
-      res.status(500).json({ error: 'Could not submit evaluation to examiner queue.' });
-    }
   });
 
   // Official Examiner Review Checkout ($1.00 CAD)
@@ -1019,6 +882,20 @@ Return valid JSON with the exact structure:
       res.status(401).json({ error: 'Authentication required.' });
       return;
     }
+
+    const rawAttemptId = typeof req.body?.attemptId === 'string' ? req.body.attemptId.trim() : '';
+    const attemptId = rawAttemptId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
+    if (!attemptId) {
+      res.status(400).json({ error: 'A valid writing attemptId is required.' });
+      return;
+    }
+
+    const rawTestId = req.body?.testId;
+    if (!isValidTestId(rawTestId)) {
+      res.status(400).json({ error: 'A valid testId is required.' });
+      return;
+    }
+    const testId = rawTestId;
 
     const stripe = getStripeClient();
     const publishableKey = getPublishableKey();
@@ -1044,6 +921,8 @@ Return valid JSON with the exact structure:
         metadata: {
           uid,
           product: WRITING_PRODUCT_TAG,
+          attemptId,
+          testId,
         },
         line_items: [
           {
@@ -1069,10 +948,105 @@ Return valid JSON with the exact structure:
         clientSecret: session.client_secret,
         sessionId: session.id,
         priceCents: WRITING_REVIEW_PRICE_CENTS,
+        attemptId,
       });
     } catch (err) {
       console.error('Failed to create examiner checkout:', err);
       res.status(502).json({ error: 'Could not start Stripe checkout for examiner review.' });
+    }
+  });
+
+  app.post('/api/payments/verify-writing-session', requireVerifiedUser, async (req: AuthenticatedRequest, res) => {
+    const uid = req.authUser?.uid;
+    if (!uid) {
+      res.status(401).json({ error: 'Authentication required.' });
+      return;
+    }
+
+    const sessionId = typeof req.body?.sessionId === 'string' ? req.body.sessionId.trim() : '';
+    if (!/^cs_[a-zA-Z0-9_]{8,200}$/.test(sessionId)) {
+      res.status(400).json({ error: 'A valid Stripe checkout sessionId is required.' });
+      return;
+    }
+
+    const requestedAttemptId =
+      typeof req.body?.attemptId === 'string'
+        ? req.body.attemptId.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128)
+        : '';
+
+    const stripe = getStripeClient();
+    if (!stripe) {
+      res.status(503).json({
+        error: 'Payments are not configured yet. Add STRIPE_SECRET_KEY and STRIPE_PUBLISHABLE_KEY in Settings -> Secrets.',
+      });
+      return;
+    }
+
+    try {
+      const session = await stripe.checkout.sessions.retrieve(sessionId);
+      const meta = session.metadata || {};
+
+      if (meta.uid !== uid || (session.client_reference_id && session.client_reference_id !== uid)) {
+        res.status(403).json({ error: 'This payment session does not belong to your account.' });
+        return;
+      }
+
+      if (meta.product !== WRITING_PRODUCT_TAG) {
+        res.status(400).json({ error: 'This checkout session is not for an Official Examiner Review.' });
+        return;
+      }
+
+      const sessionAttemptId = typeof meta.attemptId === 'string' ? meta.attemptId : '';
+      if (requestedAttemptId && sessionAttemptId && requestedAttemptId !== sessionAttemptId) {
+        res.status(403).json({ error: 'This payment session is tied to a different writing attempt.' });
+        return;
+      }
+
+      const resolvedAttemptId = sessionAttemptId || requestedAttemptId;
+      if (!resolvedAttemptId) {
+        res.status(400).json({ error: 'Writing attempt metadata is missing from this payment session.' });
+        return;
+      }
+
+      if (meta.consumedAttemptId && meta.consumedAttemptId !== resolvedAttemptId) {
+        res.status(409).json({ error: 'This payment has already been used for another writing review.' });
+        return;
+      }
+
+      if (session.status !== 'complete' || session.payment_status !== 'paid') {
+        res.status(402).json({ error: 'Payment has not completed yet. Please finish checkout first.' });
+        return;
+      }
+
+      if (
+        session.amount_total !== WRITING_REVIEW_PRICE_CENTS ||
+        (session.currency || '').toLowerCase() !== CURRENCY
+      ) {
+        res.status(400).json({ error: 'Payment amount or currency does not match the review fee.' });
+        return;
+      }
+
+      if (!meta.consumedAttemptId) {
+        await stripe.checkout.sessions.update(session.id, {
+          metadata: {
+            ...meta,
+            consumedAttemptId: resolvedAttemptId,
+            consumedAt: new Date().toISOString(),
+          },
+        });
+      }
+
+      res.json({
+        paid: true,
+        sessionId: session.id,
+        attemptId: resolvedAttemptId,
+        testId: isValidTestId(meta.testId) ? meta.testId : 'test2',
+        amountCents: session.amount_total,
+        currency: (session.currency || CURRENCY).toLowerCase(),
+      });
+    } catch (err) {
+      console.error('Failed to verify examiner checkout session:', err);
+      res.status(502).json({ error: 'Could not verify your Stripe payment right now. Please retry.' });
     }
   });
 

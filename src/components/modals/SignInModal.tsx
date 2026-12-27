@@ -50,12 +50,12 @@ export const SignInModal: React.FC<SignInModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-0 sm:p-4 anim-backdrop-in"
       role="dialog"
       aria-modal="true"
       aria-label="Sign in with Google"
     >
-      <div className="w-full max-w-lg bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-800 rounded-t-3xl sm:rounded-2xl shadow-2xl relative flex flex-col max-h-[92dvh] sm:max-h-[90vh] overflow-hidden">
+      <div className="w-full max-w-lg bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-800 rounded-t-3xl sm:rounded-2xl shadow-2xl relative flex flex-col max-h-[92dvh] sm:max-h-[90vh] overflow-hidden anim-sheet-up sm:anim-modal-in">
         <div className="sm:hidden w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mt-2.5 shrink-0" aria-hidden="true" />
         <button
           type="button"

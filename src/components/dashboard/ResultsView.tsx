@@ -3,9 +3,8 @@ import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronDown, ChevronUp, Fla
 import { getTestInfo } from '../../data/testCatalog';
 import { formatPrice } from '../../services/paymentService';
 import { EvaluationRecord, ExamAttempt, ExamScope, ModuleType, SaveVocabularyPayload, TestCatalogItem, TestId } from '../../types/exam';
-import { computeTypeBreakdown, formatTime, getBandDescriptor } from '../../utils/scoring';
+import { computeTypeBreakdown, countWords, formatTime, getBandDescriptor } from '../../utils/scoring';
 import { getTargetBandGap, getWeakestQuestionType } from '../../utils/recommendations';
-import { countWords } from '../exam/WritingExam';
 import { PassagePane } from '../exam/PassagePane';
 import { EvaluationReportCard } from '../examiner/EvaluationReportCard';
 
@@ -18,7 +17,6 @@ interface ResultsViewProps {
   evaluation?: EvaluationRecord;
   submittingReview?: boolean;
   reviewError?: string | null;
-  onSubmitForReview?: () => void;
   onWithdrawReview?: (evalId: string) => void;
   onStartNextTest?: (testId: TestId, scope: ExamScope) => void;
   onUnlockNextTest?: (testId: TestId, scope: ExamScope) => void;
@@ -48,7 +46,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   evaluation,
   submittingReview = false,
   reviewError = null,
-  onSubmitForReview,
   onWithdrawReview,
   onStartNextTest,
   onUnlockNextTest,
@@ -467,7 +464,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 <button
                   type="button"
                   disabled={submittingReview || (!attempt.writingTask1?.trim() && !attempt.writingTask2?.trim())}
-                  onClick={onStartExaminerCheckout || onSubmitForReview}
+                  onClick={onStartExaminerCheckout}
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 disabled:opacity-50 transition-colors"
                 >
                   <span>Request Examiner Review ($1.00)</span>
